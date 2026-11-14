@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudut Guru</title>
+<meta name="description" content="Peta DSKP, alat bilik darjah dan cadangan PdP untuk Teknologi dan Digital Tingkatan 1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<style>
+  .big-timer { font-family: var(--mono); font-size: clamp(3rem, 12vw, 7rem); font-weight: 600; text-align: center; letter-spacing: .02em; line-height: 1.1; }
+  .big-timer.end { color: var(--bad); animation: blink 1s steps(1) infinite; }
+  .picked { font-size: clamp(1.8rem, 6vw, 3.2rem); font-weight: 800; text-align: center; min-height: 1.4em; color: var(--accent); }
+  .groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .groups .card { padding: 12px; }
+  .score-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .score-row input { flex: 1; }
+  .score-row b { width: 44px; text-align: center; font-size: 1.3rem; }
+  .ptab td:first-child { white-space: nowrap; font-family: var(--mono); font-size: .82rem; }
+</style>
+</head>
+<body>
+<section class="hero hero-proj">
+  <div class="wrap">
+    <div class="kicker">Untuk guru</div>
+    <h1>🎓 Sudut Guru</h1>
+    <p class="lead">Peta Standard Pembelajaran (DSKP 2025) kepada aktiviti dalam laman ini, alat bilik darjah sedia guna, dan cadangan aliran PdP mengikut fasa projek.</p>
+    <div class="row mt"><a class="btn" href="#alat">Alat bilik darjah</a><a class="btn ghost" href="#peta">Peta DSKP</a><a class="btn ghost" href="#pdp">Cadangan PdP</a></div>
+  </div>
+</section>
+<main class="wrap">
+
+<section class="section" id="alat">
+  <h2>🧰 Alat bilik darjah</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>⏱️ Pemasa aktiviti</h3>
+      <div class="big-timer" id="tm">05:00</div>
+      <div class="row" style="justify-content:center"><button class="btn sm soft" data-m="1">1 min</button><button class="btn sm soft" data-m="3">3 min</button><button class="btn sm soft" data-m="5">5 min</button><button class="btn sm soft" data-m="10">10 min</button><button class="btn sm soft" data-m="15">15 min</button><button class="btn sm soft" data-m="30">30 min</button></div>
+      <div class="row mt" style="justify-content:center"><button class="btn" id="tGo">▶ Mula</button><button class="btn gray" id="tRe">↺ Set semula</button><button class="btn gray" id="tFs">⛶ Skrin penuh</button></div>
+    </div>
+    <div class="card">
+      <h3>🎯 Pemilih nama rawak</h3>
+      <div class="picked" id="picked">?</div>
+      <div class="row" style="justify-content:center"><button class="btn" id="pick">🎲 Pilih</button><label class="check" style="margin:0"><input type="checkbox" id="noRepeat" checked> Jangan ulang</label></div>
+      <p class="small muted center" id="left"></p>
+    </div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card">
+      <h3>👥 Senarai murid & penjana kumpulan</h3>
+      <label for="names">Nama murid (satu baris satu nama) — disimpan dalam pelayar ini sahaja</label>
+      <textarea id="names" rows="8" placeholder="Ali&#10;Bavani&#10;Chong&#10;…"></textarea>
+      <div class="row mt"><label style="margin:0">Bilangan kumpulan:</label><input type="number" id="gn" value="4" min="2" max="12" style="width:80px"><button class="btn" id="mk">Jana kumpulan</button><button class="btn gray sm" id="demo">Nama contoh</button></div>
+      <div class="groups mt" id="groups"></div>
+    </div>
+    <div class="card">
+      <h3>🏆 Papan mata kumpulan</h3>
+      <div id="board"></div>
+      <div class="row mt"><button class="btn soft sm" id="addT">+ Kumpulan</button><button class="btn gray sm" id="rstT">Set semula mata</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="peta">
+  <h2>🗺️ Peta DSKP → aktiviti laman</h2>
+  <p class="muted">Klik pautan untuk terus ke aktiviti. Pentaksiran mata pelajaran ini melalui <b>PBD Projek</b> menggunakan rubrik pelaksanaan projek — rujuk <i>Buku Panduan Pengurusan Projek Teknologi dan Digital Tingkatan 1</i> (laman sesawang BPK).</p>
+  <div data-tabs>
+    <div class="tabs"><button class="tab on">Projek 1: Penyiasat Muda</button><button class="tab">Projek 2: Promo Saji</button><button class="tab">Projek 3: Adiwira Digital</button></div>
+    <div class="tab-panel on"><div class="table-wrap"><table class="ptab"><thead><tr><th>SP</th><th>Standard pembelajaran (ringkas)</th><th>Aktiviti dalam laman</th></tr></thead><tbody>
+      <tr><td>1.1.1–1.1.2</td><td>Maksud teknologi & kelestarian; amalan kelestarian sekolah</td><td><a href="projek1.html#pengenalan">Kad balik + contoh amalan</a></td></tr>
+      <tr><td>1.1.3–1.1.4</td><td>Hasilkan borang digital & rekod data kerosakan</td><td><a href="projek1.html#detektif">Detektif Kerosakan (10 kerosakan)</a></td></tr>
+      <tr><td>1.1.5</td><td>Analisis data kerosakan (hamparan elektronik)</td><td><a href="projek1.html#analisis">Carta automatik + eksport CSV</a></td></tr>
+      <tr><td>1.2.1–1.2.2</td><td>Aspek keselamatan; kerosakan perlu dibaik pulih</td><td><a href="projek1.html#keselamatan">Pakai PPE + isih langkah keselamatan</a></td></tr>
+      <tr><td>1.2.3–1.2.4</td><td>Kemahiran; bahan & alatan</td><td><a href="projek1.html#alatan">Galeri 47 bahan/alatan + "Siapa Saya?"</a></td></tr>
+      <tr><td>1.2.5–1.2.6</td><td>Rancang proses; anggaran kos</td><td><a href="projek1.html#meja">7 aturan proses</a> • <a href="projek1.html#kos">Kalkulator kos</a></td></tr>
+      <tr><td>1.3.1–1.3.2</td><td>Baik pulih & uji mengikut prosedur keselamatan</td><td><a href="projek1.html#penaujian">Pena ujian</a> • <a href="projek1.html#plag">Plag 3 pin</a> • <a href="projek1.html#paip">Paip PVC</a> • <a href="projek1.html#meja">Meja</a></td></tr>
+      <tr><td>1.3.3</td><td>Penilaian & rumusan</td><td><a href="projek1.html#laporan">Senarai semak kefungsian</a></td></tr>
+      <tr><td>1.4.1</td><td>Cadangan inovasi (AI)</td><td><a href="projek1.html#laporan">Magis inovasi</a> • <a href="ai.html#prompt">Pembina prompt</a></td></tr>
+      <tr><td>1.5.1</td><td>Laporan kerja baik pulih</td><td><a href="projek1.html#laporan">Penjana laporan (.doc / PDF)</a></td></tr>
+    </tbody></table></div></div>
+    <div class="tab-panel"><div class="table-wrap"><table class="ptab"><thead><tr><th>SP</th><th>Standard pembelajaran (ringkas)</th><th>Aktiviti dalam laman</th></tr></thead><tbody>
+      <tr><td>2.1.1, 2.1.3</td><td>Maksud & ciri makanan sihat</td><td><a href="projek2.html#sihat">7 nutrien + 4 ciri</a> • <a href="projek2.html#pinggan">Simulasi Pinggan Sihat</a></td></tr>
+      <tr><td>2.1.2, 2.1.4</td><td>Keselamatan & sanitasi makanan</td><td><a href="projek2.html#keselamatan">Pencari bahaya dapur (fizikal/kimia/biologi)</a></td></tr>
+      <tr><td>2.2.1–2.2.2</td><td>Rancang resipi; kenal pasti bahan</td><td><a href="projek2.html#menu">Cef Muda: penganalisis menu</a></td></tr>
+      <tr><td>2.2.3</td><td>Peralatan & fungsi</td><td><a href="projek2.html#peralatan">Arena Dapur (padanan)</a></td></tr>
+      <tr><td>2.2.4</td><td>Kira kos bahan</td><td><a href="projek2.html#kos">Kalkulator kos seunit</a></td></tr>
+      <tr><td>2.2.5–2.2.6</td><td>Etika digital (hak cipta); media kreatif</td><td><a href="projek2.html#promosi">Pilih media + etika</a></td></tr>
+      <tr><td>2.3.1–2.3.3</td><td>Sedia, masak & hidang kreatif</td><td><a href="projek2.html#sandwic">Aksi Dapur: sandwic telur</a></td></tr>
+      <tr><td>2.3.4–2.3.5</td><td>Hasil & persembah bahan promosi beretika</td><td><a href="projek2.html#promosi">Studio poster (PNG)</a></td></tr>
+      <tr><td>2.4.1</td><td>Inovasi pemakanan dengan AI</td><td><a href="projek2.html#maklumbalas">Peranan AI vs murid</a> • <a href="ai.html#prompt">Pembina prompt</a></td></tr>
+      <tr><td>2.5.1–2.5.2</td><td>Kumpul & analisis maklum balas</td><td><a href="projek2.html#maklumbalas">Isih komen + skala Likert</a></td></tr>
+    </tbody></table></div></div>
+    <div class="tab-panel"><div class="table-wrap"><table class="ptab"><thead><tr><th>SP</th><th>Standard pembelajaran (ringkas)</th><th>Aktiviti dalam laman</th></tr></thead><tbody>
+      <tr><td>3.1.1</td><td>Konsep permainan digital interaktif</td><td><a href="projek3.html#konsep">5 konsep + isih Model MDA</a></td></tr>
+      <tr><td>3.1.2, 3.1.4</td><td>Contoh, perkakasan, perisian, jenis & sasaran</td><td><a href="projek3.html#jenis">Padanan jenis permainan + jadual</a></td></tr>
+      <tr><td>3.1.3</td><td>Etika & amalan sihat</td><td><a href="projek3.html#etika">Simulator masa skrin + isihan</a></td></tr>
+      <tr><td>3.1.5</td><td>Input, proses, output</td><td><a href="projek3.html#ipo">Simulator IPO</a></td></tr>
+      <tr><td>3.2.1</td><td>Dokumen reka bentuk permainan</td><td><a href="projek3.html#gdd">Pembina GDD (.doc)</a></td></tr>
+      <tr><td>3.2.2</td><td>Algoritma (pseudokod & carta alir)</td><td><a href="projek3.html#algoritma">Penjejak jujukan / ulangan / pilihan</a></td></tr>
+      <tr><td>3.2.3</td><td>UI & UX</td><td><a href="projek3.html#uiux">Lakaran UI Tangkap Bintang</a></td></tr>
+      <tr><td>3.3.1</td><td>Bangunkan kod arahan</td><td><a href="projek3.html#kod">Teka-teki kod blok</a> • <a href="projek3.html#main">Tangkap Pisang + kod</a></td></tr>
+      <tr><td>3.3.2</td><td>Kesan & baiki ralat</td><td><a href="projek3.html#ralat">Pemburu pepijat (7 kes)</a></td></tr>
+      <tr><td>3.4.1–3.4.2</td><td>Pasang & guna aplikasi; manual</td><td><a href="projek3.html#lancar">Langkah perkongsian + penjana manual</a></td></tr>
+      <tr><td>3.5.1–3.5.2</td><td>Kumpul & analisis maklum balas</td><td><a href="projek3.html#lancar">Borang Likert + analisis automatik</a></td></tr>
+    </tbody></table></div></div>
+  </div>
+</section>
+
+<section class="section" id="pdp">
+  <h2>📅 Cadangan aliran PdP (setiap sesi)</h2>
+  <div class="grid g3">
+    <div class="card"><span class="pill">5–10 min</span><h3 class="mt">1. Set induksi</h3><p class="small">Paparkan simulasi di skrin besar (mod <b>A+</b>). Contoh: Detektif Kerosakan, Pinggan Sihat atau main Tangkap Pisang. Tanya soalan pencetus.</p></div>
+    <div class="card"><span class="pill">20–40 min</span><h3 class="mt">2. Aktiviti utama</h3><p class="small">Murid meneroka simulasi secara berpasangan, kemudian melaksanakan <b>Misi Pasukan</b> (selari buku teks) dalam kumpulan yang dijana di atas. Guna pemasa.</p></div>
+    <div class="card"><span class="pill">5–10 min</span><h3 class="mt">3. Penutup & refleksi</h3><p class="small">Kuiz kendiri di hujung projek, pemilih nama rawak untuk soal jawab, refleksi: masalah → punca → tindakan → hasil.</p></div>
+  </div>
+  <div class="card flat mt">
+    <h4>💡 Petua penggunaan</h4>
+    <ul class="small">
+      <li><b>Mod Guru 🎓</b> memaparkan kotak nota guru dalam halaman projek.</li>
+      <li>Kemajuan & skor kuiz disimpan dalam pelayar setiap peranti — murid boleh tunjukkan bar kemajuan sebagai bukti aktiviti.</li>
+      <li>Fail yang dijana (CSV, .doc, PNG) boleh dimuat naik ke storan awan/Google Classroom seperti dikehendaki DSKP.</li>
+      <li>Laman ini berfungsi pada telefon pintar — sesuai untuk pembelajaran luar bilik darjah dan kajian lapangan.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <h2>📈 Kemajuan pada peranti ini</h2>
+  <div class="grid g3" id="myProg"></div>
+</section>
+</main>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  /* Pemasa */
+  let total = 300, left = 300, iv = null;
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  const show = () => { $("#tm").textContent = fmt(left); $("#tm").classList.toggle("end", left === 0); };
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { clearInterval(iv); iv = null; $("#tGo").textContent = "▶ Mula"; total = left = +b.dataset.m * 60; show(); });
+  $("#tGo").onclick = () => {
+    if (iv) { clearInterval(iv); iv = null; $("#tGo").textContent = "▶ Sambung"; return; }
+    if (left === 0) left = total;
+    $("#tGo").textContent = "⏸ Jeda";
+    iv = setInterval(() => { left = Math.max(0, left - 1); show(); if (left <= 3 && left > 0) TD.beep("tick"); if (left === 0) { clearInterval(iv); iv = null; $("#tGo").textContent = "▶ Mula"; TD.beep("win"); setTimeout(() => TD.beep("win"), 300); TD.toast("⏰ Masa tamat!"); } }, 1000);
+  };
+  $("#tRe").onclick = () => { clearInterval(iv); iv = null; left = total; $("#tGo").textContent = "▶ Mula"; show(); };
+  $("#tFs").onclick = () => { const el = $("#tm").parentElement; (el.requestFullscreen ? el.requestFullscreen() : Promise.reject()).catch(() => TD.toast("Skrin penuh tidak disokong.")); };
+  show();
+
+  /* Nama */
+  const ta = $("#names");
+  ta.value = TD.store.get("names", "");
+  const names = () => ta.value.split("\n").map(s => s.trim()).filter(Boolean);
+  let pool = [];
+  const refill = () => { pool = TD.shuffle(names()); updLeft(); };
+  const updLeft = () => $("#left").textContent = names().length ? `${pool.length} nama belum dipilih` : "Masukkan nama murid di bawah.";
+  ta.oninput = () => { TD.store.set("names", ta.value); refill(); };
+  $("#demo").onclick = () => { ta.value = ["Aiman", "Bavani", "Chong Wei", "Damia", "Elysha", "Farhan", "Gopal", "Hana", "Irfan", "Jia Hui", "Khairul", "Lavanya", "Mei Ling", "Nurul", "Omar", "Priya"].join("\n"); ta.oninput(); };
+  $("#pick").onclick = () => {
+    const all = names(); if (!all.length) return TD.toast("Masukkan nama murid dahulu.");
+    if ($("#noRepeat").checked && !pool.length) refill();
+    let n = 0; const spin = setInterval(() => { $("#picked").textContent = all[Math.floor(Math.random() * all.length)]; TD.beep("tick"); if (++n > 14) {
+      clearInterval(spin); let pickName;
+      if ($("#noRepeat").checked) pickName = pool.pop(); else pickName = all[Math.floor(Math.random() * all.length)];
+      $("#picked").textContent = "🎉 " + pickName; TD.beep("win"); updLeft(); } }, 70);
+  };
+  refill();
+  $("#mk").onclick = () => {
+    const all = TD.shuffle(names()), g = Math.max(2, Math.min(12, +$("#gn").value || 4)); if (all.length < 2) return TD.toast("Masukkan sekurang-kurangnya 2 nama.");
+    const gs = Array.from({ length: g }, () => []); all.forEach((n, i) => gs[i % g].push(n));
+    $("#groups").innerHTML = gs.map((m, i) => `<div class="card flat"><b>Kumpulan ${i + 1}</b><ol class="small" style="margin:6px 0 0;padding-left:18px">${m.map(x => `<li>${x.replace(/[<>&]/g, "")}</li>`).join("")}</ol></div>`).join("");
+    teams = gs.map((_, i) => ({ n: "Kumpulan " + (i + 1), s: 0 })); saveT();
+  };
+
+  /* Papan mata */
+  let teams = TD.store.get("teams", [{ n: "Kumpulan 1", s: 0 }, { n: "Kumpulan 2", s: 0 }, { n: "Kumpulan 3", s: 0 }, { n: "Kumpulan 4", s: 0 }]);
+  function saveT() { TD.store.set("teams", teams); drawT(); }
+  function drawT() {
+    const max = Math.max(...teams.map(t => t.s));
+    $("#board").innerHTML = teams.map((t, i) => `<div class="score-row"><span>${t.s === max && max > 0 ? "👑" : "▫️"}</span><input type="text" value="${t.n.replace(/"/g, "&quot;")}" data-i="${i}"><button class="icon-btn" data-d="-1" data-i="${i}" aria-label="Tolak mata">−</button><b>${t.s}</b><button class="icon-btn" data-d="1" data-i="${i}" aria-label="Tambah mata">+</button></div>`).join("");
+    document.querySelectorAll("#board input").forEach(inp => inp.onchange = () => { teams[+inp.dataset.i].n = inp.value; TD.store.set("teams", teams); });
+    document.querySelectorAll("#board [data-d]").forEach(b => b.onclick = () => { teams[+b.dataset.i].s += +b.dataset.d; TD.beep(+b.dataset.d > 0 ? "ok" : "bad"); saveT(); });
+  }
+  $("#addT").onclick = () => { teams.push({ n: "Kumpulan " + (teams.length + 1), s: 0 }); saveT(); };
+  $("#rstT").onclick = () => { teams.forEach(t => t.s = 0); saveT(); };
+  drawT();
+
+  /* Kemajuan */
+  const P = [["p1", "🔧 Penyiasat Muda", 12, "p1quiz", "projek1.html"], ["p2", "🥪 Promo Saji", 10, "p2quiz", "projek2.html"], ["p3", "🎮 Adiwira Digital", 12, "p3quiz", "projek3.html"]];
+  $("#myProg").innerHTML = P.map(p => { const n = TD.progress.count(p[0]), q = TD.store.get("quiz:" + p[3], null);
+    return `<a class="card" href="${p[4]}" style="text-decoration:none;color:inherit"><h3>${p[1]}</h3><div class="prog"><div class="prog-bar"><span style="width:${Math.min(100, n / p[2] * 100)}%"></span></div><span class="small">${Math.min(n, p[2])}/${p[2]}</span></div><p class="small muted mt">Skor kuiz terbaik: <b>${q === null ? "belum dicuba" : q + "%"}</b></p></a>`; }).join("");
+})();
+</script>
+</body>
+</html>

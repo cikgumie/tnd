@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promo Saji</title>
+<meta name="description" content="Projek 2 Teknologi dan Digital T1: makanan sihat, keselamatan & sanitasi makanan dan promosi media kreatif digital beretika.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥗</text></svg>">
+<style>
+  .plate-wrap { position: relative; max-width: 380px; margin: 0 auto; }
+  .plate-wrap svg { display: block; width: 100%; height: auto; }
+  .plate-zone { position: absolute; border-radius: 12px; border: 2px dashed transparent; }
+  .plate-zone.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); }
+  .on-plate { position: absolute; font-size: 26px; pointer-events: none; animation: pop .3s; }
+  .meter { margin-bottom: 8px; }
+  .meter .bar { height: 12px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+  .meter .bar span { display: block; height: 100%; border-radius: 99px; transition: width .4s; }
+  .glasses { display: flex; gap: 4px; flex-wrap: wrap; }
+  .glass { width: 26px; height: 34px; border: 2px solid #64b5f6; border-top: 0; border-radius: 0 0 8px 8px; position: relative; cursor: pointer; background: transparent; padding: 0; }
+  .glass.full::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 75%; background: #64b5f6; border-radius: 0 0 6px 6px; animation: fill .4s; }
+  @keyframes fill { from { height: 0; } }
+  .hz { cursor: pointer; }
+  .hz:hover > *:first-child, .hz:focus > *:first-child { filter: drop-shadow(0 0 6px var(--p2)); }
+  .fly { animation: fly 3s ease-in-out infinite; transform-box: view-box; }
+  @keyframes fly { 0%,100% { transform: translate(0,0);} 25% { transform: translate(8px,-6px);} 50% { transform: translate(-6px,-10px);} 75% { transform: translate(-8px,4px);} }
+  .menu-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .menu-pick button { border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px; padding: 10px 8px; cursor: pointer; font: inherit; color: var(--text); font-size: .85rem; text-align: center; }
+  .menu-pick button .emo { font-size: 28px; display: block; }
+  .menu-pick button.on { border-color: var(--accent); background: var(--accent-soft); }
+  .menu-pick button small { color: var(--muted); display: block; }
+  .poster-tools { display: grid; gap: 10px; }
+  .emoji-row button { font-size: 22px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; width: 42px; height: 42px; cursor: pointer; }
+  .swatches button { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line); cursor: pointer; }
+  #posterCanvas { width: 100%; max-width: 420px; height: auto; border-radius: 14px; box-shadow: var(--shadow); display: block; margin: 0 auto; touch-action: none; cursor: grab; }
+  .situ { padding: 14px; border-radius: 14px; background: var(--surface-2); font-weight: 600; margin-bottom: 10px; }
+</style>
+</head>
+<body class="p2" data-page="p2">
+
+<section class="hero hero-proj">
+  <div class="wrap">
+    <div class="kicker">Projek 2 • Teknologi Makanan</div>
+    <h1>🥪 Promo Saji</h1>
+    <p class="lead">Sediakan makanan sihat yang selamat, kemudian promosikannya dengan media kreatif digital secara beretika. Gunakan AI sebagai sumber inspirasi — tetapi anda yang membuat keputusan akhir!</p>
+    <div class="prog mt" data-prog="p2" data-total="10" style="max-width:420px"><div class="prog-bar"><span></span></div><span class="small prog-txt"></span></div>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="Bahagian projek"><div class="subnav-in">
+  <a href="#sihat">1. Makanan Sihat</a><a href="#pinggan">2. Pinggan Sihat</a><a href="#keselamatan">3. Keselamatan & Sanitasi</a>
+  <a href="#menu">4. Rancang Menu</a><a href="#peralatan">5. Arena Dapur</a><a href="#kos">6. Kira Kos</a>
+  <a href="#sandwic">7. Aksi Dapur</a><a href="#promosi">8. Promosi Beretika</a><a href="#maklumbalas">9. Inovasi & Maklum Balas</a><a href="#kuiz">10. Kuiz</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section class="section" id="sihat">
+  <span class="sp-tag">SP 2.1.1 • 2.1.3</span>
+  <h2>Makanan sihat & nutrien</h2>
+  <div class="grid g2">
+    <div class="card"><h3>🍽️ Apakah makanan sihat?</h3><p>Makanan yang <b>segar dan lengkap</b>, membekalkan semua nutrien yang diperlukan, <b>tanpa</b> lemak, kolesterol, gula dan garam yang berlebihan. <span class="small muted">(KKM)</span></p>
+      <h4>Fungsi makanan</h4><ul class="small"><li>⚡ Membekalkan tenaga untuk bergerak dan berfikir</li><li>🧱 Membantu pertumbuhan & membaiki tisu</li><li>🛡️ Menjaga kesihatan, sistem pertahanan & pencernaan</li></ul></div>
+    <div class="card"><h3>✅ Ciri-ciri makanan sihat</h3>
+      <div class="grid g2" style="gap:10px">
+        <div class="card flat"><b>🌈 Pelbagai</b><div class="small muted">Pelbagai jenis makanan setiap hari.</div></div>
+        <div class="card flat"><b>🔋 Mencukupi</b><div class="small muted">Tenaga & nutrien ikut keperluan individu.</div></div>
+        <div class="card flat"><b>⚖️ Seimbang</b><div class="small muted">Gabungan nutrien dalam nisbah sesuai.</div></div>
+        <div class="card flat"><b>🤏 Sederhana</b><div class="small muted">Kuantiti betul — tidak berlebihan.</div></div>
+      </div></div>
+  </div>
+  <h3 class="mt">7 kelas nutrien — balikkan semua kad</h3>
+  <div class="grid g4" data-flipgroup="sihat">
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🍚</div><b>Karbohidrat</b></div><div class="flip-b"><b>Sumber tenaga utama.</b><span class="small">Nasi, roti, mi, ubi, bijirin</span></div></div></div>
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🍗</div><b>Protein</b></div><div class="flip-b"><b>Pertumbuhan & membaiki tisu.</b><span class="small">Ikan, ayam, telur, daging, kekacang, susu</span></div></div></div>
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🧈</div><b>Lemak</b></div><div class="flip-b"><b>Tenaga, lindungi organ & serap vitamin.</b><span class="small">Minyak, kacang tanah, mentega</span></div></div></div>
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🍊</div><b>Vitamin</b></div><div class="flip-b"><b>Mengekalkan kesihatan.</b><span class="small">Buah-buahan, sayur-sayuran</span></div></div></div>
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🥛</div><b>Mineral</b></div><div class="flip-b"><b>Mengawal atur proses badan.</b><span class="small">Susu, ikan, sayur, kekacang</span></div></div></div>
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🥦</div><b>Serat</b></div><div class="flip-b"><b>Bantu pencernaan, cegah sembelit.</b><span class="small">Buah, sayur, bijirin</span></div></div></div>
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">💧</div><b>Air</b></div><div class="flip-b"><b>Hidrasi & fungsi tubuh optimum.</b><span class="small">Air kosong 6–8 gelas sehari</span></div></div></div>
+  </div>
+  <div class="misi mt"><h4>🎯 Misi Pasukan: Jejak Nutrisi</h4><ol><li>Nyatakan maksud makanan sihat & huraikan 4 cirinya.</li><li>Pilih beberapa makanan; guna enjin carian / AI untuk cari nutrien utamanya.</li><li>Bentang dalam slaid digital dan muat naik ke storan awan.</li></ol></div>
+</section>
+
+<!-- 2 -->
+<section class="section" id="pinggan">
+  <span class="sp-tag">SP 2.1.3 • 2.2.1</span>
+  <h2>🍽️ Simulasi Pinggan Sihat Malaysia — Suku-Suku Separuh</h2>
+  <p class="muted">Seret makanan ke bahagian pinggan yang betul: <b>½ sayur-sayuran & buah-buahan</b>, <b>¼ karbohidrat</b>, <b>¼ protein</b>. Jangan lupa air kosong!</p>
+  <div class="sim">
+    <div class="sim-head"><h3>Bina pinggan anda</h3><button class="btn sm gray" id="plateReset" style="margin-left:auto">↺ Kosongkan</button></div>
+    <div class="sim-body sim-split">
+      <div>
+        <div class="sim-stage" style="padding:12px">
+          <div class="plate-wrap" id="plateWrap">
+            <svg viewBox="0 0 300 300">
+              <circle cx="150" cy="150" r="146" fill="#fff" stroke="#cfd8dc" stroke-width="4"/>
+              <circle cx="150" cy="150" r="124" fill="#fafafa" stroke="#eceff1" stroke-width="2"/>
+              <path d="M150 26 A124 124 0 0 0 150 274 Z" fill="#c8e6c9" id="secV"/>
+              <path d="M150 26 A124 124 0 0 1 274 150 L150 150 Z" fill="#fff3c4" id="secK"/>
+              <path d="M274 150 A124 124 0 0 1 150 274 L150 150 Z" fill="#ffd6cc" id="secP"/>
+              <line x1="150" y1="26" x2="150" y2="274" stroke="#fff" stroke-width="4"/><line x1="150" y1="150" x2="274" y2="150" stroke="#fff" stroke-width="4"/>
+              <text x="85" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">½ Sayur &amp; Buah</text>
+              <text x="205" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#a07800">¼ Karbohidrat</text>
+              <text x="205" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">¼ Protein</text>
+            </svg>
+            <div class="plate-zone" data-z="V" style="left:5%;top:10%;width:45%;height:80%"></div>
+            <div class="plate-zone" data-z="K" style="left:51%;top:10%;width:42%;height:39%"></div>
+            <div class="plate-zone" data-z="P" style="left:51%;top:51%;width:42%;height:39%"></div>
+            <div class="plate-zone" data-z="X" style="left:85%;top:0;width:15%;height:15%;display:none"></div>
+          </div>
+        </div>
+        <div class="pool mt" id="foodPool"></div>
+      </div>
+      <div>
+        <div class="meter"><div class="row" style="justify-content:space-between"><b>🥦 Sayur & buah</b><span class="small" id="mV">0/2</span></div><div class="bar"><span id="bV" style="background:#43a047;width:0"></span></div></div>
+        <div class="meter"><div class="row" style="justify-content:space-between"><b>🍚 Karbohidrat</b><span class="small" id="mK">0/1</span></div><div class="bar"><span id="bK" style="background:#f9a825;width:0"></span></div></div>
+        <div class="meter"><div class="row" style="justify-content:space-between"><b>🍗 Protein</b><span class="small" id="mP">0/1</span></div><div class="bar"><span id="bP" style="background:#e53935;width:0"></span></div></div>
+        <div class="field mt"><label>💧 Air kosong hari ini (klik gelas)</label><div class="glasses" id="glasses"></div><div class="small muted" id="glassTxt">0 gelas</div></div>
+        <div class="status" id="plateStatus">Seret makanan ke pinggan.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="section" id="keselamatan">
+  <span class="sp-tag">SP 2.1.2 • 2.1.4</span>
+  <h2>🧼 Keselamatan terjamin, sanitasi terjaga</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Keselamatan makanan</h3><p class="small">Makanan yang <b>bebas daripada semua bahaya</b> yang boleh memudaratkan kesihatan pengguna (WHO).</p>
+      <ul class="small"><li><b>🔩 Pencemaran fizikal</b> — objek asing: kaca, rambut, kuku, plastik</li><li><b>🧪 Pencemaran kimia</b> — racun perosak, bahan pencuci, logam berat</li><li><b>🦠 Pencemaran biologi</b> — bakteria, virus, parasit</li></ul></div>
+    <div class="card"><h3>Sanitasi makanan</h3><p class="small">Semua langkah memastikan makanan <b>selamat, bersih & berkualiti</b> dari pengeluaran hingga dimakan.</p>
+      <ul class="small"><li><b>Kebersihan diri</b> pengendali makanan</li><li><b>Tempat penyediaan</b>: premis, peralatan, kawalan serangga & perosak</li><li><b>Kaedah pengendalian</b>: masak sempurna, elak pencemaran silang, suhu betul, bahan segar & air bersih</li></ul></div>
+  </div>
+  <div class="sim mt">
+    <div class="sim-head"><h3>🔎 Misi: Eh, Selamatkah Keadaan Itu?</h3><span class="pill">Ditemui: <span id="hzN">0</span>/8</span></div>
+    <div class="sim-body">
+      <p class="small muted" style="margin-top:0">Klik setiap amalan <b>tidak selamat</b> di dapur ini dan kenal pasti jenis bahayanya.</p>
+      <div class="sim-stage" style="overflow:visible" id="kitchen">
+        <svg viewBox="0 0 800 380" id="kitSvg" style="display:block;width:100%;border-radius:14px">
+          <rect width="800" height="380" fill="#e8f5e9"/><rect y="250" width="800" height="130" fill="#c5b49a"/>
+          <rect x="0" y="200" width="800" height="54" fill="#8d6e63"/><rect x="0" y="196" width="800" height="8" fill="#a1887f"/>
+          <rect x="560" y="30" width="180" height="110" fill="#b3e5fc" stroke="#795548" stroke-width="6"/>
+          <!-- elok: sinki bersih -->
+          <g class="hz" data-h="ok1" tabindex="0" role="button" aria-label="Singki bersih"><g><rect x="600" y="176" width="120" height="24" rx="4" fill="#cfd8dc"/><path d="M660 176 v-30 h20" stroke="#90a4ae" stroke-width="7" fill="none"/></g></g>
+          <!-- lalat atas makanan terdedah -->
+          <g class="hz" data-h="lalat" tabindex="0" role="button" aria-label="Makanan terdedah dengan lalat"><g><ellipse cx="110" cy="190" rx="60" ry="12" fill="#eee" stroke="#bbb"/><path d="M60 188 q50 -40 100 0" fill="#ffb74d"/>
+            <g class="fly"><circle cx="100" cy="150" r="5" fill="#222"/><ellipse cx="96" cy="145" rx="5" ry="3" fill="#bbb" opacity=".8"/><ellipse cx="104" cy="145" rx="5" ry="3" fill="#bbb" opacity=".8"/></g>
+            <g class="fly" style="animation-delay:-1.4s"><circle cx="128" cy="160" r="4" fill="#222"/><ellipse cx="125" cy="156" rx="4" ry="2" fill="#bbb"/></g></g></g>
+          <!-- ayam mentah atas landas yang sama dengan sayur -->
+          <g class="hz" data-h="silang" tabindex="0" role="button" aria-label="Ayam mentah dan salad di landas sama"><g><rect x="200" y="178" width="120" height="20" rx="4" fill="#fff" stroke="#bbb"/>
+            <path d="M215 180 q15 -22 35 -5 q8 8 -6 14 z" fill="#f8bbd0" stroke="#e57373"/><circle cx="285" cy="181" r="12" fill="#81c784"/><circle cx="300" cy="184" r="9" fill="#a5d6a7"/></g></g>
+          <!-- bahan pencuci sebelah makanan -->
+          <g class="hz" data-h="pencuci" tabindex="0" role="button" aria-label="Bahan pencuci di sebelah makanan"><g><rect x="345" y="140" width="30" height="58" rx="6" fill="#4fc3f7"/><rect x="352" y="128" width="16" height="14" fill="#0288d1"/><text x="360" y="175" text-anchor="middle" font-size="10" fill="#fff" font-weight="800">☠</text>
+            <ellipse cx="410" cy="192" rx="26" ry="8" fill="#fff" stroke="#bbb"/><circle cx="405" cy="186" r="9" fill="#ef5350"/><circle cx="418" cy="187" r="8" fill="#ffa726"/></g></g>
+          <!-- serpihan kaca -->
+          <g class="hz" data-h="kaca" tabindex="0" role="button" aria-label="Serpihan kaca berhampiran makanan"><g><ellipse cx="490" cy="192" rx="34" ry="9" fill="#fff" stroke="#bbb"/><path d="M470 186 q20 -16 40 0" fill="#fff59d"/>
+            <path d="M520 196 l10 -10 l4 12 z M534 198 l6 -7 l3 8 z" fill="#b2ebf2" stroke="#4dd0e1"/></g></g>
+          <!-- rambut dalam sup (pengendali tak pakai penutup kepala) -->
+          <g class="hz" data-h="rambut" tabindex="0" role="button" aria-label="Pengendali makanan tanpa penutup kepala"><g><circle cx="200" cy="80" r="26" fill="#f1c27d"/><path d="M172 72 q28 -40 56 0 q4 30 -6 50" fill="#3e2723"/><rect x="180" y="106" width="40" height="70" rx="12" fill="#90caf9"/>
+            <path d="M206 120 q8 30 -4 55" stroke="#3e2723" fill="none" stroke-width="1.5"/></g></g>
+          <!-- tikus -->
+          <g class="hz" data-h="tikus" tabindex="0" role="button" aria-label="Tikus di lantai dapur"><g><ellipse cx="660" cy="320" rx="26" ry="14" fill="#9e9e9e"/><circle cx="684" cy="312" r="10" fill="#9e9e9e"/><circle cx="688" cy="304" r="5" fill="#bdbdbd"/><circle cx="690" cy="312" r="2" fill="#000"/><path d="M634 322 q-30 6 -40 -10" stroke="#9e9e9e" fill="none" stroke-width="3"/></g></g>
+          <!-- racun serangga atas rak bersama tepung -->
+          <g class="hz" data-h="racun" tabindex="0" role="button" aria-label="Racun serangga bersama bahan makanan"><g><rect x="380" y="40" width="140" height="8" fill="#795548"/><rect x="390" y="0" width="40" height="40" rx="4" fill="#fff8e1" stroke="#bbb"/><text x="410" y="26" text-anchor="middle" font-size="10" fill="#795548">TEPUNG</text>
+            <rect x="440" y="6" width="24" height="34" rx="6" fill="#e53935"/><rect x="446" y="0" width="12" height="8" fill="#555"/><text x="452" y="28" text-anchor="middle" font-size="9" fill="#fff" font-weight="800">RACUN</text></g></g>
+          <!-- telur retak di luar peti sejuk lama -->
+          <g class="hz" data-h="mentah" tabindex="0" role="button" aria-label="Ikan mentah dibiar di luar peti sejuk"><g><path d="M40 300 q40 -26 90 0 q-40 22 -90 0 z" fill="#90a4ae"/><path d="M130 300 l18 -12 v24 z" fill="#90a4ae"/><circle cx="58" cy="296" r="3" fill="#000"/>
+            <text x="90" y="345" text-anchor="middle" font-size="12" fill="#5d4037">☀️ 4 jam di luar</text></g></g>
+          <g id="hzTags"></g>
+        </svg>
+        <div id="hzPop" class="card hide" style="position:absolute;z-index:5;width:min(300px,calc(100% - 20px));padding:14px"></div>
+      </div>
+      <div class="status" id="hzStatus">Mulakan pemeriksaan.</div>
+    </div>
+  </div>
+  <div class="misi mt"><h4>🎯 Misi Pasukan</h4><ol><li>Guna aplikasi AI untuk "mengimbas" gambar situasi dapur dan kenal pasti aspek keselamatan & sanitasi.</li><li>Bincang sama ada dapatan AI itu tepat — beri justifikasi anda sendiri.</li></ol></div>
+</section>
+
+<!-- 4 -->
+<section class="section" id="menu">
+  <span class="sp-tag">SP 2.2.1 • 2.2.2</span>
+  <h2>👩‍🍳 Cef Muda: rancang satu hidangan lengkap</h2>
+  <p class="muted">Pilih hidangan untuk satu waktu makan. Penganalisis menu menyemak nutrien, Suku-Suku Separuh, kaedah masakan dan anggaran kos.</p>
+  <div class="grid g2">
+    <div>
+      <div class="field"><label>Anggaran perbelanjaan setiap orang (RM)</label><input type="number" id="budget" value="8" min="1" step="0.5"></div>
+      <div class="menu-pick" id="menuPick"></div>
+    </div>
+    <div class="card">
+      <h3>📊 Analisis menu</h3>
+      <div id="nutBars"></div>
+      <div class="status mt" id="menuStatus">Pilih sekurang-kurangnya satu hidangan.</div>
+      <details class="mt"><summary><b>Faktor pemilihan menu</b></summary><ul class="small"><li>Sensitiviti <b>agama</b> & <b>budaya</b> (cth. halal, pantang larang)</li><li><b>Lokaliti</b> — bahan segar & mudah didapati</li><li><b>Kegemaran</b>, alahan & sekatan diet</li><li><b>Keperluan nutrisi</b> & <b>kos</b></li></ul></details>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="section" id="peralatan">
+  <span class="sp-tag">SP 2.2.3 • 2.3.1</span>
+  <h2>🍳 Arena Dapur — peralatan sandwic telur</h2>
+  <p class="muted">Seret setiap peralatan ke fungsi yang betul.</p>
+  <div class="pool" id="eqPool"></div>
+  <div class="grid g2 mt" id="eqDrops"></div>
+  <div class="status" id="eqStatus">0 / 8 dipadankan.</div>
+  <div class="card flat mt"><b>🎨 Landas cincang berkod warna</b><p class="small" style="margin:6px 0 0">🟩 <b>Hijau</b> untuk sayur-sayuran (salad, timun, tomato) • ⬜ <b>Putih</b> untuk roti — elak pencemaran silang!</p></div>
+</section>
+
+<!-- 6 -->
+<section class="section" id="kos">
+  <span class="sp-tag">SP 2.2.4</span>
+  <h2>🧮 Kira kos menu sihat</h2>
+  <p class="muted">Kos seunit = Harga runcit ÷ kuantiti dalam pek. Kos bahan = kuantiti diguna × kos seunit. Ubah nilai untuk resipi anda.</p>
+  <div class="row mb"><label style="margin:0">Bilangan hidangan:</label><input type="number" id="serv" value="1" min="1" style="width:90px"></div>
+  <div class="table-wrap"><table id="fcTable"><thead><tr><th>Bahan</th><th>Harga runcit (RM)</th><th>Kuantiti pek</th><th>Unit</th><th>Kos seunit</th><th>Diguna / hidangan</th><th>Kos (RM)</th></tr></thead><tbody></tbody>
+    <tfoot><tr><th colspan="6" style="text-align:right">Jumlah kos bahan</th><th id="fcTotal">0.00</th></tr></tfoot></table></div>
+  <div class="row mt"><button class="btn soft sm" id="fcAdd">+ Tambah bahan</button><button class="btn gray sm" id="fcCsv">⬇️ Eksport CSV</button></div>
+  <div class="status mt" id="fcVerdict"></div>
+</section>
+
+<!-- 7 -->
+<section class="section" id="sandwic">
+  <span class="sp-tag">SP 2.3.1 • 2.3.2 • 2.3.3</span>
+  <h2>🥪 Aksi Dapur Sihat: sandwic telur</h2>
+  <p class="muted">Ikut resipi dan amalan sanitasi. Pilih langkah seterusnya yang betul.</p>
+  <div class="sim" id="sandSim"></div>
+  <h3 class="mt">✨ Sentuhan kreatif, sajian memikat</h3>
+  <div class="grid g4">
+    <div class="card flat"><div style="font-size:30px">🌈</div><b>Pinggan Variasi Warna</b><p class="small muted">Susun buah & sayur mengikut warna.</p></div>
+    <div class="card flat"><div style="font-size:30px">🍱</div><b>Bento Sihat</b><p class="small muted">Hidangan lengkap dalam bekas bertema.</p></div>
+    <div class="card flat"><div style="font-size:30px">🍉</div><b>Gubahan Buah Potong</b><p class="small muted">Buah dipotong pelbagai bentuk.</p></div>
+    <div class="card flat"><div style="font-size:30px">⭐</div><b>Sandwic Bentuk Kreatif</b><p class="small muted">Dibentuk & dihias menarik.</p></div>
+    <div class="card flat"><div style="font-size:30px">🫙</div><b>Salad dalam Balang</b><p class="small muted">Lapisan warna dalam balang jernih.</p></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="section" id="promosi">
+  <span class="sp-tag">SP 2.2.5 • 2.2.6 • 2.3.4 • 2.3.5</span>
+  <h2>📣 Promosi digital beretika</h2>
+  <div data-tabs>
+    <div class="tabs"><button class="tab on">A. Pilih media</button><button class="tab">B. Studio poster</button><button class="tab">Etika & hak cipta</button></div>
+    <div class="tab-panel on">
+      <p class="muted">Baca situasi dan pilih media kreatif digital yang <b>paling sesuai</b>.</p>
+      <div class="card" style="max-width:720px"><div class="situ" id="mediaQ"></div><div class="menu-pick" id="mediaOpts"></div><div class="status hide" id="mediaStatus"></div></div>
+    </div>
+    <div class="tab-panel">
+      <div class="grid g2">
+        <div><canvas id="posterCanvas" width="600" height="800" aria-label="Pratonton poster"></canvas><p class="small muted center">Seret ikon makanan pada poster untuk mengalihkannya.</p></div>
+        <div class="poster-tools card">
+          <div class="field"><label>Tajuk</label><input type="text" id="pTitle" value="Sandwic Telur Sihat"></div>
+          <div class="field"><label>Kapsyen ringkas & kreatif</label><input type="text" id="pCap" value="Sarapan bertenaga, sedap & seimbang!"></div>
+          <div class="field"><label>Maklumat nutrien / harga</label><input type="text" id="pInfo" value="Karbohidrat • Protein • Vitamin  |  RM3.09 sahaja"></div>
+          <div class="field"><label>Warna latar</label><div class="row swatches" id="pBg"></div></div>
+          <div class="field"><label>Tambah ikon (klik)</label><div class="row emoji-row" id="pEmo"></div></div>
+          <div class="field"><label>Kredit / sumber (wajib jika guna bahan orang lain)</label><input type="text" id="pCredit" value="Foto & reka bentuk: Kumpulan 1 Ibnu Sina"></div>
+          <div class="card flat"><b>Semakan etika sebelum terbit</b>
+            <label class="check"><input type="checkbox" class="eth"> Semua gambar/audio milik sendiri atau bebas hak cipta</label>
+            <label class="check"><input type="checkbox" class="eth"> Sumber dinyatakan</label>
+            <label class="check"><input type="checkbox" class="eth"> Maklumat tepat & sahih (tiada dakwaan palsu)</label>
+            <label class="check"><input type="checkbox" class="eth"> Hormati privasi — tiada wajah orang tanpa izin</label>
+            <label class="check"><input type="checkbox" class="eth"> Kandungan sesuai & tidak memudaratkan</label></div>
+          <div class="row"><button class="btn" id="pDl" disabled>⬇️ Muat turun PNG</button><button class="btn gray sm" id="pClear">Buang ikon</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel">
+      <div class="grid g2">
+        <div class="card"><h3>Etika penghasilan kandungan digital</h3><ul class="small"><li>Hormati hak cipta & harta intelek</li><li>Nyatakan sumber</li><li>Pastikan ketepatan & kesahihan maklumat</li><li>Hormati privasi</li><li>Hasilkan kandungan yang sesuai & tidak memudaratkan</li></ul></div>
+        <div class="card"><h3>Kenapa jaga hak cipta? <span class="small muted">(Akta Hak Cipta 1987)</span></h3><ol class="small"><li>Mengelakkan plagiat</li><li>Menghormati usaha & kreativiti pencipta asal</li><li>Menghasilkan kandungan yang jujur & berkualiti</li><li>Memupuk integriti dalam dunia digital</li><li>Membudayakan penggunaan media yang bertanggungjawab</li></ol></div>
+      </div>
+      <h3 class="mt">Langkah menghasilkan bahan promosi</h3>
+      <ol class="steps-list" style="max-width:700px"><li><b>Perancangan</b> — tentukan menu, mesej utama, sasaran; sediakan papan cerita & draf</li><li><b>Penghasilan</b> — rakam video / ambil gambar secara kreatif</li><li><b>Penyuntingan</b> — tambah teks, audio, grafik</li><li><b>Penilaian etika</b> — semak hak cipta, tiada plagiat</li><li><b>Penerbitan</b> — format akhir & pilih pelantar</li><li><b>Persembahan & pengedaran</b> — kapsyen menarik di pelantar sesuai</li></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="section" id="maklumbalas">
+  <span class="sp-tag">SP 2.4.1 • 2.5.1 • 2.5.2</span>
+  <h2>🤖 Inovasi pintar & 📊 penilaian berimpak</h2>
+  <div data-tabs>
+    <div class="tabs"><button class="tab on">Peranan AI vs murid</button><button class="tab">Analisis maklum balas</button></div>
+    <div class="tab-panel on">
+      <p class="muted">AI hanya memberi idea asas — penilaian akhir tetap milik anda. Isih setiap tugas.</p>
+      <div class="pool" id="roleP"></div>
+      <div class="grid g2 mt"><div class="drop" data-r="ai"><h4>🤖 Peranan aplikasi AI</h4></div><div class="drop" data-r="murid"><h4>🧑‍🎓 Peranan murid</h4></div></div>
+      <div class="status" id="roleS">0 / 7</div>
+      <div class="card flat mt"><b>Contoh inovasi: Capati Kerabu Mangga Ayam 🌯</b><p class="small" style="margin:6px 0 0">Capati (karbohidrat) + ayam (protein) + kerabu mangga (vitamin & mineral) — gabungan tradisional & moden yang seimbang. Cuba bina prompt anda di <a href="ai.html">Misi AI</a>.</p></div>
+    </div>
+    <div class="tab-panel">
+      <p class="muted">Seret setiap komen pengguna ke kategori yang betul, kemudian lihat rumusan analisis.</p>
+      <div class="pool" id="fbP"></div>
+      <div class="grid g2 mt"><div class="drop" data-f="pos"><h4>👍 Aspek positif (kekuatan)</h4></div><div class="drop" data-f="imp"><h4>🛠️ Aspek penambahbaikan</h4></div></div>
+      <div class="grid g2 mt"><div class="card"><h4>Skala Likert: "Saya faham mesej poster ini"</h4><div id="likert"></div><p class="small muted">Data contoh 30 responden borang soal selidik digital.</p></div><div class="card" id="fbSum"><h4>Rumusan</h4><p class="muted small">Isih semua komen dahulu.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="section" id="kuiz">
+  <h2>✅ Kuiz Promo Saji</h2>
+  <div class="card" id="quizBox"></div>
+</section>
+</main>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/p2.js"></script>
+</body>
+</html>

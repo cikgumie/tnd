@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penyiasat Muda</title>
+<meta name="description" content="Projek 1 Teknologi dan Digital T1: kerja baik pulih elektrik, perpaipan dan perabot dengan simulasi interaktif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<style>
+  .scene { overflow: visible !important; }
+  .scene svg { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .hot { cursor: pointer; }
+  .hot:hover > *:first-child, .hot:focus > *:first-child { filter: drop-shadow(0 0 6px var(--p1)); }
+  .hot.found { cursor: default; }
+  .tag-found { pointer-events: none; animation: pop .35s; }
+  .wob { animation: wob 1.2s ease-in-out infinite; transform-origin: 610px 345px; transform-box: view-box; }
+  @keyframes wob { 0%,100% { transform: rotate(-2deg);} 50% { transform: rotate(2deg);} }
+  .drip { animation: drip 1.4s ease-in infinite; }
+  @keyframes drip { 0% { transform: translateY(0); opacity: 1;} 90% { opacity: 1;} 100% { transform: translateY(46px); opacity: 0;} }
+  .flick { animation: flick 1.8s steps(1) infinite; }
+  @keyframes flick { 0%,40%,60%,100% { opacity: .15;} 45%,55% { opacity: .9;} }
+  .fan { animation: spin 1s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes spin { to { transform: rotate(360deg);} }
+  .popup { position: absolute; z-index: 5; width: min(320px, calc(100% - 20px)); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 14px; animation: pop .2s; }
+  .counter { font-size: 2rem; font-weight: 800; color: var(--accent); }
+  .ppe-drop { position: absolute; border: 2px dashed transparent; border-radius: 12px; }
+  .ppe-drop.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, transparent); }
+  .wear { position: absolute; font-size: 30px; pointer-events: none; animation: pop .3s; }
+  .tool-card { text-align: center; padding: 14px; }
+  .tool-card .emo { font-size: 40px; }
+  .pick { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .pick button { padding: 14px 10px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); font: inherit; color: var(--text); cursor: pointer; font-weight: 700; }
+  .pick button .emo { font-size: 30px; display: block; }
+  .pick button.right { border-color: var(--ok); background: var(--ok-soft); }
+  .pick button.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .sim-split { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; }
+  @media (max-width: 860px) { .sim-split { grid-template-columns: 1fr; } }
+  .plug-wrap { position: relative; max-width: 420px; margin: 0 auto; }
+  .plug-wrap svg { display: block; width: 100%; height: auto; }
+  .term { position: absolute; width: 22%; height: 15%; transform: translate(-50%, -50%); border-radius: 50%; border: 2px dashed transparent; }
+  .term.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .term.ready { border-color: color-mix(in srgb, var(--accent) 55%, transparent); animation: pulse 1.4s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent);} }
+  .wire-chip[data-c="coklat"] { border-color: #8b5a2b; }
+  .wire-chip[data-c="biru"] { border-color: #2563eb; }
+  .wire-chip[data-c="hijau"] { border-color: #16a34a; }
+  .swatch { width: 18px; height: 10px; border-radius: 3px; display: inline-block; }
+  .stage-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .next-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; }
+  .next-cards button { text-align: left; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font: inherit; color: var(--text); cursor: pointer; font-size: .92rem; }
+  .next-cards button:hover { border-color: var(--accent); }
+  .next-cards button.wrong { border-color: var(--bad); background: var(--bad-soft); animation: shake .35s; }
+  .seq-art svg { width: 100%; height: auto; display: block; }
+  .water { stroke-dasharray: 10 8; animation: flow .6s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -18; } }
+  .neon-on { fill: #ff5a1f; filter: drop-shadow(0 0 8px #ff7b00); }
+  .steam { animation: steam 1.6s ease-out infinite; }
+  @keyframes steam { 0% { transform: translateY(0); opacity: .8;} 100% { transform: translateY(-30px); opacity: 0;} }
+  .melt { animation: melt .8s forwards; }
+  @keyframes melt { to { fill: #333; opacity: .5; } }
+  .report-preview { background: #fff; color: #111; padding: 24px; border-radius: 12px; border: 1px solid var(--line); font-family: "Times New Roman", serif; }
+  .report-preview h2 { font-family: inherit; font-size: 1.2rem; text-align: center; }
+  .report-preview h4 { margin: 12px 0 4px; font-family: Arial, sans-serif; font-size: .85rem; letter-spacing: .05em; }
+  .report-preview table td, .report-preview table th { border: 1px solid #999; color: #111; background: #fff; }
+</style>
+</head>
+<body class="p1" data-page="p1">
+
+<section class="hero hero-proj">
+  <div class="wrap">
+    <div class="kicker">Projek 1 • Teknologi Kelestarian</div>
+    <h1>🔧 Penyiasat Muda</h1>
+    <p class="lead">"Jika boleh dibaiki, tentu boleh digunakan lagi." Anda ialah penyiasat muda: kenal pasti dan rekod kerosakan peralatan elektrik, perpaipan dan perabot di sekolah, baik pulih dengan selamat, kemudian laporkan hasilnya.</p>
+    <div class="prog mt" data-prog="p1" data-total="12" style="max-width:420px"><div class="prog-bar"><span></span></div><span class="small prog-txt"></span></div>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="Bahagian projek"><div class="subnav-in">
+  <a href="#pengenalan">1. Pengenalan</a><a href="#detektif">2. Detektif Kerosakan</a><a href="#analisis">3. Analisis Data</a>
+  <a href="#keselamatan">4. Keselamatan</a><a href="#alatan">5. Kit Alatan</a><a href="#penaujian">6. Pena Ujian</a>
+  <a href="#plag">7. Plag 3 Pin</a><a href="#paip">8. Paip PVC</a><a href="#meja">9. Meja Murid</a>
+  <a href="#kos">10. Kos Bahan</a><a href="#laporan">11. Nilai & Lapor</a><a href="#kuiz">12. Kuiz</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- 1. PENGENALAN -->
+<section class="section" id="pengenalan">
+  <span class="sp-tag">SP 1.1.1 • 1.1.2</span>
+  <h2>Teknologi, kelestarian & kerja baik pulih</h2>
+  <p class="muted">Klik setiap kad untuk membalikkannya. Balikkan semua kad untuk menandakan bahagian ini selesai.</p>
+  <div class="grid g3" data-flipgroup="pengenalan">
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">⚙️</div><h3>Teknologi</h3><div class="flip-hint">Klik untuk lihat maksud</div></div>
+      <div class="flip-b"><b>Teknologi</b>Penggunaan ilmu sains untuk mencipta alat, sistem atau kaedah yang menyelesaikan masalah dan memudahkan urusan harian manusia. <span class="small muted">(Kamus Dewan)</span></div></div></div>
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🌱</div><h3>Kelestarian</h3><div class="flip-hint">Klik untuk lihat maksud</div></div>
+      <div class="flip-b"><b>Kelestarian</b>Amalan memelihara dan memulihkan persekitaran secara berterusan supaya sumber digunakan dengan bijak — untuk kita dan generasi akan datang. <span class="small muted">(WCED, 1987)</span></div></div></div>
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🔁</div><h3>Apa kaitannya?</h3><div class="flip-hint">Klik untuk lihat</div></div>
+      <div class="flip-b"><b>Baik pulih = amalan lestari</b>Teknologi membolehkan peralatan rosak dibaiki dan digunakan semula. Kurang barang dibuang → kurang sisa → alam sekitar terpelihara.</div></div></div>
+  </div>
+
+  <h3 class="mt">Contoh amalan kelestarian di sekolah</h3>
+  <div class="grid g4 mt">
+    <div class="card flat"><div style="font-size:28px">🏷️</div><b>Label & laporan digital</b><p class="small muted">Setiap peralatan berlabel nombor; kerosakan dilapor melalui borang dalam talian.</p></div>
+    <div class="card flat"><div style="font-size:28px">🩺</div><b>Kelab "Doktor Gajet"</b><p class="small muted">Murid belajar membaiki kerosakan kecil dengan video panduan & bimbingan guru.</p></div>
+    <div class="card flat"><div style="font-size:28px">♻️</div><b>Asingkan e-sisa</b><p class="small muted">Rekod sisa elektronik yang tidak boleh dibaiki dan hantar ke pusat kitar semula.</p></div>
+    <div class="card flat"><div style="font-size:28px">🖨️</div><b>Cetakan 3D</b><p class="small muted">Reka dan cetak alat ganti ringkas atau penyambung untuk peralatan rosak.</p></div>
+    <div class="card flat"><div style="font-size:28px">💧</div><b>Selenggara siraman automatik</b><p class="small muted">Periksa penderia dan tiub sistem siraman / hidroponik untuk jimat air.</p></div>
+    <div class="card flat"><div style="font-size:28px">🗺️</div><b>Peta kerosakan digital</b><p class="small muted">Ambil gambar kerosakan dan tanda lokasinya pada peta digital sekolah.</p></div>
+  </div>
+  <div class="misi mt"><h4>🎯 Misi Pasukan: Cari, Fikir dan Kongsi</h4>
+    <ol><li>Cari maksud <i>teknologi</i> dan <i>kelestarian</i> menggunakan enjin carian (pastikan sumber sahih).</li>
+    <li>Bina poster digital amalan kelestarian di sekolah.</li><li>Bentangkan dan muat naik ke storan awan.</li></ol></div>
+  <div class="teacher-only mt"><div class="teacher-note"><b>Nota guru:</b> Set induksi — tunjukkan satu barang rosak sebenar (cth. plag pecah) dan tanya: "Buang atau baiki? Apa kesannya kepada bumi?" Bincang konsep 3R + Repair.</div></div>
+</section>
+
+<!-- 2. DETEKTIF KEROSAKAN -->
+<section class="section" id="detektif">
+  <span class="sp-tag">SP 1.1.3 • 1.1.4</span>
+  <h2>🕵️ Detektif Kerosakan</h2>
+  <p class="muted">Gunakan tiga langkah: <b>👀 Lihat</b> keadaan fizikal → <b>🧠 Nilai</b> jenis kerosakan → <b>📝 Lapor</b> dalam borang digital. Terdapat <b>10 kerosakan</b> tersembunyi di bengkel ini — dan beberapa peralatan yang elok. Klik objek untuk menyiasat.</p>
+  <div class="sim">
+    <div class="sim-head"><h3>Kajian lapangan: Bengkel & kelas</h3><span class="pill">Ditemui: <span id="foundN">0</span>/10</span></div>
+    <div class="sim-body">
+      <div class="sim-stage scene" id="scene" style="touch-action:auto">
+        <svg viewBox="0 0 800 420" id="sceneSvg" aria-label="Pemandangan bengkel sekolah">
+          <defs>
+            <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fdf3e3"/><stop offset="1" stop-color="#f6e4c8"/></linearGradient>
+            <pattern id="tiles" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#d9cdb8"/><path d="M0 0H40V40" fill="none" stroke="#c7b99f" stroke-width="2"/></pattern>
+          </defs>
+          <rect width="800" height="300" fill="url(#wall)"/>
+          <rect y="300" width="800" height="120" fill="url(#tiles)"/>
+          <rect x="300" y="40" width="160" height="90" rx="6" fill="#bfe3f5" stroke="#8a6d4b" stroke-width="6"/>
+          <line x1="380" y1="40" x2="380" y2="130" stroke="#8a6d4b" stroke-width="4"/>
+          <text x="380" y="160" text-anchor="middle" font-size="13" fill="#8a6d4b" font-family="sans-serif">BENGKEL RBT</text>
+          <!-- kipas (elok) -->
+          <g class="hot" data-id="kipas" tabindex="0" role="button" aria-label="Kipas siling">
+            <g><line x1="560" y1="0" x2="560" y2="30" stroke="#666" stroke-width="4"/>
+            <g class="fan"><ellipse cx="560" cy="34" rx="48" ry="6" fill="#9aa"/><ellipse cx="560" cy="34" rx="6" ry="20" fill="#9aa" transform="rotate(90 560 34)" opacity=".0"/></g>
+            <circle cx="560" cy="34" r="8" fill="#555"/></g></g>
+          <!-- lampu kalimantang berkelip -->
+          <g class="hot" data-id="lampu" tabindex="0" role="button" aria-label="Lampu kalimantang">
+            <g><rect x="120" y="14" width="140" height="16" rx="8" fill="#eee" stroke="#aaa"/><rect class="flick" x="124" y="18" width="132" height="8" rx="4" fill="#fffbd1"/></g></g>
+          <!-- soket retak -->
+          <g class="hot" data-id="soket" tabindex="0" role="button" aria-label="Soket dinding">
+            <g><rect x="60" y="200" width="56" height="56" rx="6" fill="#fff" stroke="#999" stroke-width="2"/>
+            <rect x="83" y="210" width="10" height="14" fill="#333"/><rect x="70" y="232" width="8" height="14" fill="#333"/><rect x="98" y="232" width="8" height="14" fill="#333"/>
+            <path d="M64 206 L80 222 L76 236 L92 252" fill="none" stroke="#c0392b" stroke-width="2.4"/></g></g>
+          <!-- suis longgar -->
+          <g class="hot" data-id="suis" tabindex="0" role="button" aria-label="Suis dinding">
+            <g transform="rotate(14 160 210)"><rect x="140" y="186" width="40" height="50" rx="5" fill="#fff" stroke="#999" stroke-width="2"/><rect x="153" y="198" width="14" height="24" rx="3" fill="#ddd" stroke="#888"/></g>
+            <line x1="152" y1="238" x2="158" y2="252" stroke="#e67e22" stroke-width="2"/></g>
+          <!-- kabel terdedah -->
+          <g class="hot" data-id="kabel" tabindex="0" role="button" aria-label="Kabel sambungan">
+            <g><path d="M30 380 C80 360 130 400 190 372" fill="none" stroke="#333" stroke-width="9" stroke-linecap="round"/>
+            <path d="M190 372 L205 366" stroke="#8b5a2b" stroke-width="3"/><path d="M190 374 L206 376" stroke="#2563eb" stroke-width="3"/>
+            <path d="M205 366 l8 -3 M206 376 l8 1" stroke="#d4890f" stroke-width="2.5"/>
+            <rect x="214" y="356" width="34" height="26" rx="5" fill="#222"/><path d="M220 360 q6 6 0 14" stroke="#555" fill="none" stroke-width="3"/>
+            <circle cx="236" cy="369" r="6" fill="#4a2f1a" opacity=".8"/></g></g>
+          <!-- singki, pili bocor, tersumbat, paip bocor -->
+          <rect x="300" y="250" width="160" height="14" rx="4" fill="#cfd8dc"/>
+          <g class="hot" data-id="pili" tabindex="0" role="button" aria-label="Pili air">
+            <g><path d="M372 222 v-18 h28 v8" fill="none" stroke="#90a4ae" stroke-width="8" stroke-linecap="round"/><rect x="364" y="194" width="20" height="8" rx="3" fill="#78909c"/>
+            <circle class="drip" cx="400" cy="222" r="4" fill="#3ba3e8"/></g></g>
+          <g class="hot" data-id="singki" tabindex="0" role="button" aria-label="Singki">
+            <g><path d="M310 264 h140 l-14 40 h-112 z" fill="#eceff1" stroke="#b0bec5" stroke-width="2"/>
+            <ellipse cx="380" cy="272" rx="58" ry="6" fill="#8d6e63" opacity=".55"/><ellipse cx="380" cy="271" rx="40" ry="3" fill="#a1887f"/></g></g>
+          <g class="hot" data-id="paip" tabindex="0" role="button" aria-label="Paip PVC di bawah singki">
+            <g><rect x="372" y="304" width="16" height="70" fill="#e0e0e0" stroke="#9e9e9e"/><path d="M372 374 q8 22 40 10" fill="none" stroke="#9e9e9e" stroke-width="16"/>
+            <path d="M376 330 l8 4 l-6 4" stroke="#555" fill="none" stroke-width="1.5"/>
+            <circle class="drip" cx="389" cy="336" r="3.5" fill="#3ba3e8" style="animation-delay:.5s"/>
+            <ellipse cx="392" cy="402" rx="22" ry="5" fill="#3ba3e8" opacity=".5"/></g></g>
+          <!-- kerusi bergoyang -->
+          <g class="hot" data-id="kerusi" tabindex="0" role="button" aria-label="Kerusi">
+            <g class="wob"><rect x="580" y="250" width="60" height="10" rx="3" fill="#a0522d"/><rect x="584" y="200" width="8" height="52" fill="#a0522d"/><rect x="584" y="200" width="52" height="10" fill="#a0522d"/>
+            <rect x="584" y="260" width="7" height="85" fill="#8b4513"/><rect x="630" y="260" width="7" height="78" fill="#8b4513"/></g></g>
+          <!-- meja kaki patah -->
+          <g class="hot" data-id="meja" tabindex="0" role="button" aria-label="Meja">
+            <g transform="rotate(-5 700 290)"><rect x="660" y="260" width="120" height="14" rx="3" fill="#c68642"/><rect x="666" y="274" width="9" height="90" fill="#8b5a2b"/>
+            <rect x="765" y="274" width="9" height="40" fill="#8b5a2b"/><path d="M765 314 l4 6 l5 -5" fill="#8b5a2b"/></g>
+            <rect x="740" y="370" width="36" height="8" rx="2" fill="#8b5a2b" transform="rotate(20 758 374)"/></g>
+          <!-- pintu engsel rosak -->
+          <g class="hot" data-id="pintu" tabindex="0" role="button" aria-label="Pintu">
+            <g><rect x="480" y="80" width="80" height="222" fill="#6d4c41" opacity=".25"/>
+            <g transform="rotate(5 482 82)"><rect x="482" y="82" width="76" height="218" rx="3" fill="#a1887f" stroke="#6d4c41" stroke-width="3"/><circle cx="545" cy="196" r="5" fill="#ffd54f"/>
+            <rect x="478" y="110" width="8" height="18" fill="#9e9e9e"/><rect x="478" y="250" width="8" height="18" fill="#9e9e9e" transform="rotate(25 482 259)"/></g></g></g>
+          <!-- jam (elok) -->
+          <g class="hot" data-id="jam" tabindex="0" role="button" aria-label="Jam dinding">
+            <g><circle cx="220" cy="110" r="26" fill="#fff" stroke="#555" stroke-width="4"/><line x1="220" y1="110" x2="220" y2="94" stroke="#333" stroke-width="3"/><line x1="220" y1="110" x2="232" y2="114" stroke="#333" stroke-width="3"/></g></g>
+          <!-- kotak alat (elok) -->
+          <g class="hot" data-id="kotak" tabindex="0" role="button" aria-label="Kotak alat">
+            <g><rect x="480" y="350" width="70" height="40" rx="5" fill="#e53935"/><rect x="500" y="340" width="30" height="12" rx="4" fill="none" stroke="#b71c1c" stroke-width="4"/></g></g>
+          <g id="tags"></g>
+        </svg>
+        <div id="popup" class="popup hide"></div>
+      </div>
+      <div class="status" id="detStatus">Mulakan siasatan — klik mana-mana objek yang anda rasa rosak.</div>
+    </div>
+  </div>
+
+  <h3 class="mt">📋 Borang Digital Data Kerosakan (rekod anda)</h3>
+  <div class="table-wrap"><table id="recTable"><thead><tr><th>#</th><th>Peralatan</th><th>Kategori</th><th>Jenis kerosakan</th><th>Lokasi</th><th>Tahap</th></tr></thead><tbody><tr><td colspan="6" class="muted">Belum ada rekod.</td></tr></tbody></table></div>
+  <div class="grid g2 mt">
+    <div class="card flat"><h4>Ciri borang digital yang baik</h4><ul class="small"><li>Medan wajib untuk maklumat penting (*)</li><li>Boleh muat naik gambar bukti</li><li>Selamat — tidak minta maklumat peribadi</li><li>Mudah diakses, bahasa jelas, susun atur ringkas</li></ul></div>
+    <div class="card flat"><h4>Kelebihan borang digital</h4><ul class="small"><li><b>Cekap:</b> kurang kesilapan & kehilangan data</li><li><b>Akses pantas:</b> telefon pintar atau komputer</li><li><b>Jejak audit:</b> pantau status & sejarah kerosakan</li><li><b>Hijau:</b> kurang guna kertas</li></ul></div>
+  </div>
+  <div class="misi mt"><h4>🎯 Misi Pasukan: Borang Digital Data Kerosakan</h4>
+    <ol><li>Bina borang digital (cth. Google Forms) dengan medan: nama kumpulan, jenis peralatan, fungsi, jenis kerosakan, lokasi, bilangan, tahap, gambar bukti, cadangan baik pulih, tarikh.</li>
+    <li>Jalankan kajian lapangan di sekolah dan rekod kerosakan elektrik, perpaipan & perabot.</li></ol></div>
+  <div class="teacher-only mt"><div class="teacher-note"><b>Nota guru:</b> Selepas simulasi, minta murid bandingkan medan dalam jadual di atas dengan borang yang mereka bina. Pastikan pilihan "Jenis kerosakan" sama seperti buku teks (Retak/Calar, Longgar, Tersumbat, Bocor, Bahagian patah atau hilang, Rosak).</div></div>
+</section>
+
+<!-- 3. ANALISIS -->
+<section class="section" id="analisis">
+  <span class="sp-tag">SP 1.1.5</span>
+  <h2>📊 Analisis data kerosakan</h2>
+  <p class="muted">Data daripada borang anda dipindahkan secara automatik ke "hamparan" di bawah dan dipaparkan sebagai carta. Lengkapkan Detektif Kerosakan untuk mendapatkan analisis penuh, atau gunakan data contoh.</p>
+  <div class="row mb"><button class="btn soft sm" id="sampleData">Guna data contoh (17 rekod)</button><button class="btn gray sm" id="csvBtn">⬇️ Eksport CSV (buka dalam Excel/Sheets)</button></div>
+  <div class="grid g3">
+    <div class="card"><h4>Kategori peralatan</h4><div id="chCat"></div></div>
+    <div class="card"><h4>Jenis kerosakan</h4><div id="chJenis"></div></div>
+    <div class="card"><h4>Tahap kerosakan</h4><div id="chTahap"></div></div>
+  </div>
+  <div class="card mt" id="dapatan"><h4>🔎 Dapatan analisis (dijana automatik)</h4><p class="muted">Belum cukup data.</p></div>
+  <div class="grid g3 mt">
+    <div class="card flat"><b>01</b> Kenal pasti kerosakan paling kerap yang perlukan tindakan segera.</div>
+    <div class="card flat"><b>02</b> Pilih kerosakan untuk dibaiki dahulu ikut risiko, keselamatan & kekerapan.</div>
+    <div class="card flat"><b>03</b> Mudahkan penyediaan bahan, alatan, kos & tempoh masa.</div>
+  </div>
+</section>
+
+<!-- 4. KESELAMATAN -->
+<section class="section" id="keselamatan">
+  <span class="sp-tag">SP 1.2.1 • 1.2.2</span>
+  <h2>🦺 Keselamatan bukan pilihan, tetapi kewajipan</h2>
+  <div data-tabs>
+    <div class="tabs"><button class="tab on">A. Pakai PPE</button><button class="tab">B. Isih langkah keselamatan</button><button class="tab">Nota ringkas</button></div>
+    <div class="tab-panel on">
+      <p class="muted">Seret <b>alat pelindung diri (PPE)</b> yang betul ke badan pekerja. Hati-hati — ada barang yang <b>tidak sesuai</b> di bengkel!</p>
+      <div class="sim-split">
+        <div class="sim-stage" id="ppeStage" style="min-height:380px">
+          <svg viewBox="0 0 300 400" style="display:block;width:100%;max-width:300px;margin:0 auto">
+            <circle cx="150" cy="70" r="40" fill="#f1c27d"/><path d="M110 60 q40 -50 80 0" fill="#3e2723"/>
+            <circle cx="136" cy="72" r="4" fill="#333"/><circle cx="164" cy="72" r="4" fill="#333"/><path d="M140 92 q10 8 20 0" stroke="#333" fill="none" stroke-width="2"/>
+            <rect x="100" y="115" width="100" height="140" rx="20" fill="#5c6bc0"/>
+            <rect x="72" y="125" width="28" height="110" rx="14" fill="#5c6bc0"/><rect x="200" y="125" width="28" height="110" rx="14" fill="#5c6bc0"/>
+            <circle cx="86" cy="245" r="14" fill="#f1c27d"/><circle cx="214" cy="245" r="14" fill="#f1c27d"/>
+            <rect x="110" y="255" width="36" height="110" fill="#37474f"/><rect x="154" y="255" width="36" height="110" fill="#37474f"/>
+            <ellipse cx="128" cy="372" rx="24" ry="10" fill="#f1c27d"/><ellipse cx="172" cy="372" rx="24" ry="10" fill="#f1c27d"/>
+          </svg>
+          <div class="ppe-drop" data-zone="mata" style="left:30%;top:10%;width:40%;height:14%"></div>
+          <div class="ppe-drop" data-zone="tangan" style="left:15%;top:55%;width:70%;height:12%"></div>
+          <div class="ppe-drop" data-zone="badan" style="left:33%;top:30%;width:34%;height:30%"></div>
+          <div class="ppe-drop" data-zone="kaki" style="left:30%;top:84%;width:40%;height:14%"></div>
+        </div>
+        <div>
+          <div class="pool" id="ppePool"></div>
+          <div class="status" id="ppeStatus">Seret item ke bahagian badan yang sesuai.</div>
+          <ul class="small mt muted"><li>Tangan mesti <b>kering</b> sebelum menyentuh peralatan elektrik.</li><li>Jangan bergurau semasa bekerja.</li><li>Amalkan postur kerja yang betul.</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel">
+      <p class="muted">Seret setiap langkah keselamatan ke bidang kerja baik pulih yang betul.</p>
+      <div class="pool" id="safePool"></div>
+      <div class="grid g3 mt">
+        <div class="drop" data-bin="elektrik"><h4>⚡ Elektrik</h4></div>
+        <div class="drop" data-bin="perpaipan"><h4>🚰 Perpaipan</h4></div>
+        <div class="drop" data-bin="perabot"><h4>🪑 Perabot</h4></div>
+      </div>
+      <div class="status" id="safeStatus">0 / 9 diisih dengan betul.</div>
+    </div>
+    <div class="tab-panel">
+      <div class="grid g3">
+        <div class="card flat"><h4>👤 Keselamatan diri</h4><ul class="small"><li>Pakaian kerja kemas & sesuai</li><li>PPE: sarung tangan, kasut keselamatan, gogal</li><li>Tidak bergurau</li><li>Tangan kering untuk kerja elektrik</li><li>Postur kerja betul</li></ul></div>
+        <div class="card flat"><h4>🔨 Keselamatan alat</h4><ul class="small"><li>Guna alat mengikut fungsi</li><li>Pastikan alat dalam keadaan baik</li><li>Alat berpenebat untuk kerja elektrik</li><li>Simpan di tempat yang betul</li><li>Lapor & asingkan alat rosak</li></ul></div>
+        <div class="card flat"><h4>🏭 Keselamatan bengkel</h4><ul class="small"><li>Bersih & tersusun</li><li>Laluan kecemasan tidak dihalang</li><li>Pencahayaan & pengudaraan baik</li><li>Peti pertolongan cemas & alat pemadam api</li><li>Patuhi peraturan & arahan guru</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="misi mt"><h4>🎯 Misi Pasukan: Detektif Keselamatan</h4><ol><li>Berdasarkan analisis, pilih satu kerosakan elektrik, perpaipan dan perabot yang perlu dibaik pulih.</li><li>Senaraikan aspek keselamatan bagi setiap satu dan bentangkan dalam slaid digital.</li></ol></div>
+</section>
+
+<!-- 5. ALATAN -->
+<section class="section" id="alatan">
+  <span class="sp-tag">SP 1.2.3 • 1.2.4</span>
+  <h2>🧰 Kit baik pulih: bahan, alatan & kemahiran</h2>
+  <div data-tabs>
+    <div class="tabs"><button class="tab on">Galeri</button><button class="tab">Cabaran "Siapa Saya?"</button><button class="tab">Kemahiran</button></div>
+    <div class="tab-panel on">
+      <div class="row mb" id="toolFilter"><button class="btn sm" data-f="semua">Semua</button><button class="btn sm soft" data-f="elektrik">⚡ Elektrik</button><button class="btn sm soft" data-f="perpaipan">🚰 Perpaipan</button><button class="btn sm soft" data-f="perabot">🪑 Perabot</button></div>
+      <div class="grid g4" id="toolGrid"></div>
+    </div>
+    <div class="tab-panel">
+      <div class="card" style="max-width:640px">
+        <div class="row" style="justify-content:space-between"><span class="pill">Soalan <span id="whoN">1</span>/10</span><span class="small">Skor: <b id="whoS">0</b></span></div>
+        <p class="q-text mt" id="whoQ"></p>
+        <div class="pick" id="whoPick"></div>
+        <div class="status hide" id="whoStatus"></div>
+      </div>
+    </div>
+    <div class="tab-panel">
+      <div class="grid g3">
+        <div class="card flat"><h4>⚡ Elektrik</h4><ul class="small"><li>Mengenal pasti komponen elektrik</li><li>Menyambung wayar secara selamat</li><li>Menggantikan komponen rosak</li><li>Menguji kehadiran arus pada litar</li><li>Membaik pulih plag 3 pin</li></ul></div>
+        <div class="card flat"><h4>🚰 Perpaipan</h4><ul class="small"><li>Membaiki perangkap singki</li><li>Menyambung & membaiki paip bocor</li><li>Membaiki tangki simbah & pili singki</li><li>Menggunakan alat pemotong paip</li><li>Menguji kebocoran & aliran air</li></ul></div>
+        <div class="card flat"><h4>🪑 Perabot</h4><ul class="small"><li>Mengukur & menanda bahan</li><li>Memotong bahan</li><li>Menyambung / menampal bahagian patah</li><li>Menguji kestabilan & fungsi</li><li>Mengecat / mengemas permukaan</li></ul></div>
+      </div>
+      <p class="small muted mt">Kemahiran yang betul menjadikan kerja <b>lebih selamat</b>, <b>lebih berkesan</b> dan <b>menjimatkan kos</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PENA UJIAN -->
+<section class="section" id="penaujian">
+  <span class="sp-tag">SP 1.3.2</span>
+  <h2>🔦 Simulasi pena ujian</h2>
+  <p class="muted">Pena ujian mengesan kehadiran arus. Pilih titik ujian, kemudian sentuh penutup logam belakang dengan jari telunjuk. Lampu neon menyala hanya jika ada arus pada titik itu.</p>
+  <div class="sim">
+    <div class="sim-head"><h3>Uji soket terbuka</h3><span class="pill">Di bawah pengawasan guru</span></div>
+    <div class="sim-body sim-split">
+      <div class="sim-stage" style="padding:10px">
+        <svg viewBox="0 0 420 300" id="penSvg" style="display:block;width:100%">
+          <rect x="20" y="30" width="250" height="240" rx="14" fill="#fafafa" stroke="#bbb" stroke-width="3"/>
+          <text x="145" y="22" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">Bahagian belakang soket</text>
+          <path d="M60 300 V230 H90" stroke="#2563eb" stroke-width="7" fill="none"/>
+          <path d="M145 300 V100" stroke="#16a34a" stroke-width="7" fill="none" stroke-dasharray="14 8"/><path d="M145 300 V100" stroke="#facc15" stroke-width="7" fill="none" stroke-dasharray="8 14" stroke-dashoffset="-14"/>
+          <path d="M230 300 V230 H200" stroke="#8b5a2b" stroke-width="7" fill="none"/>
+          <g class="pt" data-pt="N" style="cursor:pointer"><rect x="80" y="210" width="40" height="40" rx="6" fill="#d4a017"/><circle cx="100" cy="230" r="8" fill="#a07712"/><text x="100" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">N</text></g>
+          <g class="pt" data-pt="E" style="cursor:pointer"><rect x="125" y="70" width="40" height="40" rx="6" fill="#d4a017"/><circle cx="145" cy="90" r="8" fill="#a07712"/><text x="145" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#16a34a">E</text></g>
+          <g class="pt" data-pt="L" style="cursor:pointer"><rect x="170" y="210" width="40" height="40" rx="6" fill="#d4a017"/><circle cx="190" cy="230" r="8" fill="#a07712"/><text x="190" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#8b5a2b">L</text></g>
+          <g id="pen" style="transition: transform .6s cubic-bezier(.3,1.4,.5,1)" transform="translate(330 60)">
+            <polygon points="0,0 -6,-30 6,-30" fill="#9e9e9e"/>
+            <rect x="-10" y="-130" width="20" height="100" rx="6" fill="#e53935" opacity=".85"/>
+            <rect x="-6" y="-110" width="12" height="40" rx="5" fill="#ffccbc" id="neon"/>
+            <rect x="-10" y="-150" width="20" height="22" rx="4" fill="#b0bec5"/>
+            <g id="finger" opacity="0"><ellipse cx="0" cy="-160" rx="14" ry="10" fill="#f1c27d"/></g>
+          </g>
+          <g transform="translate(300 230)"><rect width="100" height="50" rx="8" fill="#eceff1" stroke="#90a4ae"/><text x="50" y="18" text-anchor="middle" font-size="11" fill="#333">Suis utama</text>
+            <text x="50" y="38" text-anchor="middle" font-size="16" font-weight="800" id="mainTxt" fill="#14945a">ON</text></g>
+        </svg>
+      </div>
+      <div>
+        <div class="field"><label>1. Suis utama (untuk simulasi)</label><div class="opt-group"><label><input type="radio" name="mainSw" value="on" checked> ON</label><label><input type="radio" name="mainSw" value="off"> OFF</label></div></div>
+        <div class="field"><label>2. Pilih titik ujian (klik pada gambar)</label><div class="opt-group"><label><input type="radio" name="pt" value="L"> L — Hidup</label><label><input type="radio" name="pt" value="N"> N — Neutral</label><label><input type="radio" name="pt" value="E"> E — Bumi</label></div></div>
+        <label class="check"><input type="checkbox" id="fingerChk"> 3. Jari telunjuk menyentuh penutup logam belakang</label>
+        <div class="status" id="penStatus">Pegang pena ujian pada pemegang plastik. Jangan sentuh mata pena!</div>
+        <details class="mt"><summary><b>Langkah keselamatan pena ujian</b></summary><ul class="small"><li>Jangan sentuh mata pena semasa menguji.</li><li>Tangan kering, berdiri di permukaan kering.</li><li>Jangan guna jika pemegang retak.</li><li>Pakai kasut bertutup bertapak getah.</li></ul></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PLAG 3 PIN -->
+<section class="section" id="plag">
+  <span class="sp-tag">SP 1.3.1 • 1.3.2</span>
+  <h2>🔌 Misi: Penyelamat Arus — baik pulih plag 3 pin</h2>
+  <p class="muted">Plag 3 pin 13A bagi sebuah <b>cerek elektrik 2200 W</b> telah pecah. Ganti dengan plag baharu mengikut prosedur keselamatan. Anda boleh membuat kesilapan — simulasi akan tunjukkan akibatnya!</p>
+  <div class="sim">
+    <div class="sim-head"><h3>Set simulasi plag 3 pin</h3><button class="btn sm gray" id="plugReset" style="margin-left:auto">↺ Mula semula</button></div>
+    <div class="sim-body sim-split">
+      <div>
+        <div class="sim-stage" style="padding:14px">
+          <div class="plug-wrap" id="plugWrap">
+            <svg viewBox="0 0 400 440" id="plugSvg"></svg>
+            <div class="term" data-t="E" style="left:50%;top:21%"></div>
+            <div class="term" data-t="N" style="left:27%;top:55%"></div>
+            <div class="term" data-t="L" style="left:73%;top:55%"></div>
+          </div>
+        </div>
+        <div class="pool mt" id="wirePool"></div>
+      </div>
+      <div>
+        <ol class="steps-list" id="plugSteps">
+          <li data-s="0">Prosedur keselamatan</li><li data-s="1">Kupas penebat & pintal dawai</li><li data-s="2">Sambung wayar ke tamatan</li>
+          <li data-s="3">Pasang fius</li><li data-s="4">Ketatkan pengapit kabel & tutup</li><li data-s="5">Uji peralatan</li>
+        </ol>
+        <div id="plugPanel" class="mt"></div>
+        <div class="status" id="plugStatus">Mulakan dengan prosedur keselamatan.</div>
+        <details class="mt"><summary><b>💡 Petua mengingat warna</b></summary><p class="small">Lihat plag dari dalam (pin menghala ke bawah, kabel dari bawah):<br><b>BL</b>ue → <b>L</b>eft (biru di kiri, Neutral)<br><b>BR</b>own → <b>R</b>ight (coklat di kanan, Hidup — melalui fius)<br>Hijau-kuning → atas/tengah (Bumi).</p></details>
+      </div>
+    </div>
+  </div>
+  <div class="teacher-only mt"><div class="teacher-note"><b>Nota guru:</b> Bincangkan "Laporan Saksi — Tersilap Kata" dalam buku teks: membalut fius dengan kerajang aluminium amat berbahaya kerana kerajang tidak putus apabila arus berlebihan. Biarkan murid "mencuba" kesilapan ini dalam simulasi dan bincang akibatnya.</div></div>
+</section>
+
+<!-- 8. PAIP PVC -->
+<section class="section" id="paip">
+  <span class="sp-tag">SP 1.3.1 • 1.3.2</span>
+  <h2>🚰 Misi: Aliran Sempurna — baiki paip PVC bocor</h2>
+  <p class="muted">Pilih <b>langkah seterusnya</b> yang betul dari kad di bawah. Setiap langkah yang betul akan menggerakkan animasi. Mulakan dengan prosedur keselamatan!</p>
+  <div class="sim" id="pipeSim"></div>
+</section>
+
+<!-- 9. MEJA -->
+<section class="section" id="meja">
+  <span class="sp-tag">SP 1.3.1 • 1.3.2</span>
+  <h2>🪑 Misi: Wira Papan — ganti papan meja murid</h2>
+  <p class="muted">Papan meja murid retak dan berbahaya. Susun langkah baik pulih yang betul untuk menggantikannya.</p>
+  <div class="sim" id="deskSim"></div>
+
+  <h3 class="mt">🧭 Tujuh aturan proses baik pulih</h3>
+  <p class="muted">Susun tujuh aturan ini mengikut urutan yang betul (seret atau guna ▲▼), kemudian semak.</p>
+  <div class="grid g2">
+    <ul class="sortable" id="sevenList">
+      <li data-k="1"><span class="n"></span><span class="h">⠿</span>Kenal pasti punca kerosakan</li>
+      <li data-k="2"><span class="n"></span><span class="h">⠿</span>Kenal pasti prosedur keselamatan</li>
+      <li data-k="3"><span class="n"></span><span class="h">⠿</span>Kenal pasti bahan dan alatan</li>
+      <li data-k="4"><span class="n"></span><span class="h">⠿</span>Baik pulih kerosakan</li>
+      <li data-k="5"><span class="n"></span><span class="h">⠿</span>Kemasan</li>
+      <li data-k="6"><span class="n"></span><span class="h">⠿</span>Ujian kefungsian</li>
+      <li data-k="7"><span class="n"></span><span class="h">⠿</span>Penilaian dan rumusan</li>
+    </ul>
+    <div><button class="btn" id="sevenCheck">Semak urutan</button> <button class="btn gray" id="sevenShuffle">Kocok</button><div class="status" id="sevenStatus">Susun dari langkah pertama (atas) hingga terakhir (bawah).</div></div>
+  </div>
+</section>
+
+<!-- 10. KOS -->
+<section class="section" id="kos">
+  <span class="sp-tag">SP 1.2.5 • 1.2.6</span>
+  <h2>🧮 Bijak Kira, Jimat Berbelanja — anggaran kos bahan</h2>
+  <p class="muted">Seperti hamparan elektronik: ubah kuantiti atau harga dan jumlah dikira automatik. Harga ialah anggaran contoh — rujuk harga pasaran sebenar untuk projek anda.</p>
+  <div class="row mb" id="costPreset"><button class="btn sm" data-p="plag">Plag 3 pin</button><button class="btn sm soft" data-p="paip">Paip PVC</button><button class="btn sm soft" data-p="meja">Meja murid</button><button class="btn sm gray" data-p="kosong">Kosong</button></div>
+  <div class="table-wrap"><table id="costTable"><thead><tr><th>Bil.</th><th>Bahan</th><th>Kuantiti</th><th>Unit</th><th>Kos seunit (RM)</th><th>Jumlah (RM)</th><th></th></tr></thead><tbody></tbody>
+    <tfoot><tr><th colspan="5" style="text-align:right">JUMLAH KESELURUHAN</th><th id="costTotal">0.00</th><th></th></tr></tfoot></table></div>
+  <div class="row mt"><button class="btn soft sm" id="costAdd">+ Tambah baris</button><button class="btn gray sm" id="costCsv">⬇️ Eksport CSV</button><span class="small muted">Formula: Jumlah = Kuantiti × Kos seunit</span></div>
+  <div class="grid g3 mt">
+    <div class="card flat small">✅ Pilih bahan sesuai & mesra alam</div><div class="card flat small">✅ Tahu anggaran kos yang diperlukan</div><div class="card flat small">✅ Elak pembaziran bahan & sumber</div>
+  </div>
+</section>
+
+<!-- 11. NILAI, INOVASI, LAPORAN -->
+<section class="section" id="laporan">
+  <span class="sp-tag">SP 1.3.3 • 1.4.1 • 1.5.1</span>
+  <h2>📝 Nilai, inovasi & laporan baik pulih</h2>
+  <div data-tabs>
+    <div class="tabs"><button class="tab on">Senarai semak kefungsian</button><button class="tab">Magis inovasi</button><button class="tab">Penjana laporan</button></div>
+    <div class="tab-panel on">
+      <div class="grid g3">
+        <div class="card"><h4>⚡ Elektrik</h4><label class="check"><input type="checkbox" class="fc"> Plag 3 pin berfungsi</label><label class="check"><input type="checkbox" class="fc"> Wayar pada tamatan betul</label><label class="check"><input type="checkbox" class="fc"> Pengapit kabel ketat</label></div>
+        <div class="card"><h4>🚰 Perpaipan</h4><label class="check"><input type="checkbox" class="fc"> Paip PVC tidak bocor</label><label class="check"><input type="checkbox" class="fc"> Aliran air lancar</label><label class="check"><input type="checkbox" class="fc"> Tiada gerigis tajam</label></div>
+        <div class="card"><h4>🪑 Perabot</h4><label class="check"><input type="checkbox" class="fc"> Permukaan meja licin & cantik</label><label class="check"><input type="checkbox" class="fc"> Meja stabil & rata</label><label class="check"><input type="checkbox" class="fc"> Skru tidak terjojol</label></div>
+      </div>
+      <div class="status mt" id="fcStatus">Tandakan aspek yang berjaya.</div>
+      <p class="small muted mt">Tujuan penilaian: tentukan keberkesanan, pastikan keselamatan pengguna, kenal pasti kesilapan, rekod hasil kerja dan jadi panduan penyelenggaraan.</p>
+    </div>
+    <div class="tab-panel">
+      <p class="muted">Contoh inovasi untuk mengatasi kelemahan peralatan sedia ada. Klik kad untuk melihat ciri-cirinya. Guna aplikasi AI secara beretika untuk menjana idea anda sendiri (lihat <a href="ai.html">Misi AI</a>).</p>
+      <div class="grid g4">
+        <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🚿</div><b>Pili Pintar Jimat Air</b><div class="flip-hint">Perpaipan</div></div><div class="flip-b small">• Sensor pergerakan — operasi tanpa sentuh<br>• Penapis mini buang kekotoran<br>• Aerator campur udara, kurangkan guna air</div></div></div>
+        <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🔌</div><b>Soket Pelbagai Bentuk</b><div class="flip-hint">Elektrik</div></div><div class="flip-b small">• Modular: pelbagai jenis soket boleh disambung & dicabut ikut keperluan pengguna</div></div></div>
+        <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">💺</div><b>Kerusi Ergonomik Bermeja</b><div class="flip-hint">Perabot</div></div><div class="flip-b small">• Sandaran bentuk "S" sokong tulang belakang<br>• Meja lipat modular<br>• Penyangkut beg di sisi</div></div></div>
+        <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🐟</div><b>Akuaponik Dinding</b><div class="flip-hint">Gabungan 3 bidang</div></div><div class="flip-b small">• Elektrik: lampu tumbesaran, sensor aras air ke telefon<br>• Perpaipan: pam & paip mikro, air dikitar semula<br>• Perabot: rak bertingkat kayu & besi</div></div></div>
+      </div>
+      <div class="misi mt"><h4>🎯 Misi Pasukan: Detektif Rekaan Baharu</h4><ol><li>Pilih satu bidang (atau gabungkan bidang).</li><li>Guna aplikasi AI untuk mencari maklumat & idea inovasi.</li><li>Bentang dan terima maklum balas secara bersemuka atau dalam talian.</li></ol></div>
+    </div>
+    <div class="tab-panel">
+      <div class="grid g2">
+        <form id="repForm" class="card" autocomplete="off">
+          <div class="field"><label>Tajuk kerja baik pulih</label><input type="text" name="tajuk" value="Plag 3 Pin 13 Ampere dan Wayar Tiga Teras"></div>
+          <div class="grid g2"><div class="field"><label>Nama murid / kumpulan</label><input type="text" name="nama" placeholder="cth. Kumpulan Ibnu Sina"></div><div class="field"><label>Kelas</label><input type="text" name="kelas" placeholder="1 Ibnu Sina"></div></div>
+          <div class="field"><label>Pengenalan</label><textarea name="pengenalan" rows="2">Plag 3 pin 13 ampere digunakan untuk menyambungkan peralatan elektrik kepada sumber kuasa dengan selamat.</textarea></div>
+          <div class="field"><label>Objektif baik pulih</label><input type="text" name="objektif" value="Menggantikan plag 3 pin yang pecah"></div>
+          <div class="field"><label>Senarai alatan (satu baris satu item)</label><textarea name="alatan" rows="3">Pena ujian
+Penjalur wayar
+Pemotong sisi
+Pemutar skru</textarea></div>
+          <div class="field"><label>Langkah-langkah baik pulih</label><textarea name="langkah" rows="4">Buang penebat luar dan jalurkan wayar tiga teras, kemudian pintal hujung teras wayar.
+Buka penutup plag.
+Sambungkan wayar pada tamatan yang betul.
+Pasang fius dan penutup plag 3 pin.</textarea></div>
+          <div class="field"><label>Hasil baik pulih</label><textarea name="hasil" rows="2">Plag berfungsi dengan baik dan selamat digunakan.</textarea></div>
+          <div class="field"><label>Cabaran dihadapi</label><textarea name="cabaran" rows="2" placeholder="cth. Dawai tembaga terputus semasa dijalur."></textarea></div>
+          <div class="field"><label>Cadangan inovasi</label><textarea name="inovasi" rows="2" placeholder="cth. Plag dengan lampu penunjuk arus."></textarea></div>
+          <div class="field"><label>Kesimpulan</label><textarea name="kesimpulan" rows="2">Kerja baik pulih ini memberi pengalaman praktikal serta memupuk kerjasama dan sikap saling menghormati.</textarea></div>
+          <p class="small muted">Jadual kos bahan diambil secara automatik dari bahagian <a href="#kos">Kos Bahan</a>.</p>
+          <div class="row"><button type="button" class="btn" id="repDoc">⬇️ Muat turun (.doc Word)</button><button type="button" class="btn gray" id="repPrint">🖨️ Cetak / PDF</button></div>
+        </form>
+        <div><div class="report-preview" id="repPreview"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. KUIZ -->
+<section class="section" id="kuiz">
+  <h2>✅ Kuiz Penyiasat Muda</h2>
+  <div class="card" id="quizBox"></div>
+</section>
+
+</main>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/p1.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misi AI</title>
+<meta name="description" content="Kecerdasan buatan untuk inovasi: definisi, etika penggunaan dan pembina prompt berstruktur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+<style>
+  body { --accent: #0e8f9e; --accent-soft: #dff6f8; }
+  :root[data-theme="dark"] body { --accent-soft: #123a40; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { --accent-soft: #123a40; } }
+  .pel { display: grid; grid-template-columns: 130px 1fr; gap: 10px; align-items: start; margin-bottom: 10px; }
+  .pel .tag { font-weight: 800; font-size: .85rem; padding: 8px 10px; border-radius: 10px; color: #fff; text-align: center; }
+  @media (max-width: 600px) { .pel { grid-template-columns: 1fr; } }
+  .prompt-out { background: var(--surface-2); border-radius: 14px; padding: 14px; min-height: 120px; white-space: pre-wrap; font-size: .98rem; }
+  .prompt-out mark { border-radius: 4px; padding: 0 2px; color: inherit; }
+  .qual { display: flex; gap: 6px; flex-wrap: wrap; }
+  .qual span { padding: 4px 10px; border-radius: 99px; font-size: .8rem; font-weight: 700; background: var(--surface-2); color: var(--muted); }
+  .qual span.on { color: #fff; }
+</style>
+</head>
+<body>
+<section class="hero hero-proj">
+  <div class="wrap">
+    <div class="kicker">Rujukan merentas projek</div>
+    <h1>🤖 Misi AI: kuasai dunia digital</h1>
+    <p class="lead"><b>Kecerdasan buatan (AI)</b> ialah teknologi yang membolehkan komputer melakukan tugas yang biasanya memerlukan kebijaksanaan manusia — mengenal corak, memahami maklumat, membuat ramalan dan memberi cadangan. Dalam ketiga-tiga projek, AI membantu anda menjana idea inovasi.</p>
+  </div>
+</section>
+<main class="wrap">
+<section class="section">
+  <h2>Bagaimana AI membantu inovasi?</h2>
+  <div class="grid g3">
+    <div class="card"><div style="font-size:34px">💡</div><h3>Menjana idea</h3><p class="small muted">Mencadangkan idea untuk mencipta atau menambah baik produk supaya lebih mudah digunakan, menarik dan memenuhi keperluan pengguna.</p></div>
+    <div class="card"><div style="font-size:34px">🔬</div><h3>Mengumpul maklumat</h3><p class="small muted">Mencari, menapis, menyusun dan meringkaskan maklumat. <b>Mesti disemak dengan sumber yang dipercayai.</b></p></div>
+    <div class="card"><div style="font-size:34px">🧪</div><h3>Menguji idea</h3><p class="small muted">Simulasi dan ujian maya untuk mengenal pasti kelemahan sebelum produk sebenar dihasilkan.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Etika penggunaan AI</h2>
+  <div class="grid g3">
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🔎</div><b>Semak maklumat</b></div><div class="flip-b small">Rujuk sumber yang sahih dan dipercayai untuk mengesahkan jawapan AI.</div></div></div>
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🔒</div><b>Jaga privasi</b></div><div class="flip-b small">Jangan masukkan maklumat peribadi sensitif seperti nombor kad pengenalan, alamat atau kata laluan.</div></div></div>
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">⚖️</div><b>Nilai hasil AI</b></div><div class="flip-b small">Nilai secara kritis — adakah munasabah, selamat dan sesuai digunakan?</div></div></div>
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🌏</div><b>Hormati kepelbagaian</b></div><div class="flip-b small">Hormati budaya, nilai dan keperluan masyarakat (cth. halal, sensitiviti agama).</div></div></div>
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🎨</div><b>Kekal kreatif</b></div><div class="flip-b small">AI ialah alat bantu, bukan pengganti pemikiran dan hasil kerja anda sendiri.</div></div></div>
+    <div class="flip"><div class="flip-in"><div class="flip-f"><div class="emo">🙋</div><b>Bertanggungjawab</b></div><div class="flip-b small">Anda bertanggungjawab sepenuhnya terhadap hasil kerja yang dibantu AI.</div></div></div>
+  </div>
+</section>
+
+<section class="section" id="prompt">
+  <h2>✍️ Seni prompt: pembina prompt berstruktur</h2>
+  <p class="muted"><b>Prompt</b> ialah arahan atau soalan kepada sistem AI. Prompt yang jelas, khusus dan lengkap menghasilkan jawapan yang lebih sesuai. Pilih contoh projek atau tulis sendiri.</p>
+  <div class="row mb" id="presets"><button class="btn sm" data-p="p1">🔧 Inovasi baik pulih</button><button class="btn sm soft" data-p="p2">🥗 Menu sihat kreatif</button><button class="btn sm soft" data-p="p3">🎮 Idea permainan</button><button class="btn sm soft" data-p="guru">👩‍🏫 Nota guru (IoT)</button><button class="btn sm gray" data-p="kosong">Kosongkan</button></div>
+  <div class="grid g2">
+    <div class="card">
+      <div class="pel"><span class="tag" style="background:#6b3fd6">Peranan</span><div><input type="text" id="e0"><div class="small muted">Nyatakan peranan yang AI perlu mainkan.</div></div></div>
+      <div class="pel"><span class="tag" style="background:#2f5bea">Tugasan</span><div><input type="text" id="e1"><div class="small muted">Nyatakan dengan jelas perkara yang perlu dilakukan.</div></div></div>
+      <div class="pel"><span class="tag" style="background:#1e9e5a">Konteks</span><div><input type="text" id="e2"><div class="small muted">Maklumat latar belakang tugasan.</div></div></div>
+      <div class="pel"><span class="tag" style="background:#e8820c">Format</span><div><input type="text" id="e3"><div class="small muted">Bentuk atau susunan jawapan.</div></div></div>
+      <div class="pel"><span class="tag" style="background:#d23b3b">Kekangan</span><div><input type="text" id="e4"><div class="small muted">Had atau syarat yang perlu dipatuhi.</div></div></div>
+    </div>
+    <div>
+      <div class="qual" id="qual"></div>
+      <div class="prompt-out mt" id="out"></div>
+      <div class="status mt" id="pst"></div>
+      <div class="row mt"><button class="btn" id="copy">📋 Salin prompt</button></div>
+      <p class="small muted mt">Tampal prompt ke aplikasi AI yang dibenarkan oleh sekolah. Ingat: semak, nilai dan ubah suai jawapannya!</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>🩺 Doktor prompt: apa yang tidak kena?</h2>
+  <div class="card" style="max-width:760px"><div class="row" style="justify-content:space-between"><span class="pill">Kes <span id="dn">1</span>/4</span></div><p class="q-text mt" id="dq"></p><div class="q-opts" id="do"></div><div class="q-explain hide" id="de"></div></div>
+  <div class="grid g2 mt">
+    <div class="card flat"><h4>❌ Elakkan</h4><ul class="small"><li>Prompt terlalu ringkas & tidak jelas</li><li>Tidak menyatakan tahap/sasaran pembaca</li><li>Tidak menyatakan format output</li><li>Terlalu banyak tugasan dalam satu prompt</li></ul></div>
+    <div class="card flat"><h4>✅ Amalkan</h4><ul class="small"><li>Gabungkan peranan + tugasan + konteks + format + kekangan</li><li>Satu tugasan utama bagi setiap prompt</li><li>Uji, nilai dan perhalusi prompt berulang kali</li></ul></div>
+  </div>
+</section>
+</main>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  const $ = s => document.querySelector(s);
+  const P = {
+    p1: ["Anda ialah seorang jurutera reka bentuk produk yang mesra murid", "Cadangkan 3 idea inovasi untuk menambah baik pili air sekolah supaya lebih jimat air", "untuk Projek Penyiasat Muda murid Tingkatan 1 yang baru membaik pulih paip dan pili", "Senaraikan dalam jadual: nama inovasi, ciri, bidang (elektrik/perpaipan/perabot), anggaran kos", "Guna Bahasa Melayu mudah, kos bahan di bawah RM50 dan selamat dibina di bengkel sekolah"],
+    p2: ["Anda ialah seorang pakar pemakanan Malaysia", "Cadangkan satu menu sarapan sihat yang kreatif menggabungkan unsur tradisional dan moden", "untuk pertandingan memasak murid Tingkatan 1 di dapur sekolah yang mempunyai dapur gas dan peralatan asas", "Berikan nama menu, senarai bahan & kuantiti, langkah penyediaan dan nutrien mengikut Pinggan Suku-Suku Separuh", "Mesti halal, kos bawah RM5 sehidangan, siap dalam 30 minit dan tidak digoreng"],
+    p3: ["Anda ialah seorang pereka permainan pendidikan", "Cadangkan konsep permainan digital interaktif yang boleh dibina menggunakan Scratch", "untuk murid Tingkatan 1 yang baru belajar pengaturcaraan blok; sasaran pemain ialah murid sekolah rendah", "Susun mengikut elemen: konsep, watak, aliran permainan, mekanik dan cara bermain", "Maksimum 250 patah perkataan, Bahasa Melayu, sesuai umur dan tiada unsur keganasan"],
+    guru: ["Anda ialah seorang guru mata pelajaran Teknologi dan Digital Tingkatan 1", "Sediakan nota tentang teknologi Internet Benda (IoT)", "untuk membantu murid Tingkatan 1 memahami topik ini", "Susunkan nota mengikut tajuk dan subtajuk dalam bentuk jadual", "Guna Bahasa Melayu dan tidak melebihi 300 patah perkataan"],
+    kosong: ["", "", "", "", ""]
+  };
+  const NAMES = ["Peranan", "Tugasan", "Konteks", "Format", "Kekangan"], COLS = ["#6b3fd6", "#2f5bea", "#1e9e5a", "#e8820c", "#d23b3b"];
+  const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  function draw() {
+    const v = NAMES.map((_, i) => $("#e" + i).value.trim());
+    $("#qual").innerHTML = NAMES.map((n, i) => `<span class="${v[i] ? "on" : ""}" style="${v[i] ? "background:" + COLS[i] : ""}">${v[i] ? "✓" : "○"} ${n}</span>`).join("");
+    const parts = v.map((t, i) => t ? `<mark style="background:${COLS[i]}22;box-shadow:inset 0 -2px ${COLS[i]}">${esc(t)}${/[.!?]$/.test(t) ? "" : "."}</mark>` : "").filter(Boolean);
+    $("#out").innerHTML = parts.join(" ") || "<span class='muted'>Prompt anda akan muncul di sini…</span>";
+    const n = v.filter(Boolean).length, st = $("#pst");
+    st.className = "status " + (n === 5 ? "ok" : n >= 3 ? "warn" : "bad");
+    st.textContent = n === 5 ? "⭐ Prompt lengkap! Semua 5 elemen ada." : n === 0 ? "Isi elemen di sebelah kiri." : `${n}/5 elemen. Tambah: ${NAMES.filter((_, i) => !v[i]).join(", ")}.`;
+  }
+  function load(k) { P[k].forEach((t, i) => $("#e" + i).value = t); draw(); }
+  document.querySelectorAll("#presets .btn").forEach(b => b.onclick = () => { document.querySelectorAll("#presets .btn").forEach(x => x.classList.add("soft")); b.classList.remove("soft"); load(b.dataset.p); });
+  for (let i = 0; i < 5; i++) $("#e" + i).oninput = draw;
+  $("#copy").onclick = () => { const t = $("#out").innerText; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => TD.toast("Prompt disalin ✓")).catch(() => TD.toast("Pilih teks dan salin secara manual.")); };
+  load("p1");
+
+  const DOC = [
+    ["\"Buat menu.\"", ["Terlalu ringkas & tidak jelas", "Terlalu panjang", "Ada kekangan", "Tiada masalah"], 0, "AI tidak tahu menu apa, untuk siapa dan dalam bentuk apa."],
+    ["\"Terangkan algoritma pengisihan quicksort dengan analisis kerumitan masa O(n log n).\" — untuk murid Tingkatan 1.", ["Tidak menyatakan tahap/sasaran pembaca", "Terlalu banyak emoji", "Format terlalu jelas", "Tiada masalah"], 0, "Nyatakan sasaran: 'terangkan kepada murid Tingkatan 1 dengan contoh harian'."],
+    ["\"Senaraikan alatan baik pulih paip, tulis karangan tentang AI, buat kuiz Matematik dan reka logo kelab.\"", ["Terlalu banyak tugasan dalam satu prompt", "Tiada peranan", "Format jelas", "Tiada masalah"], 0, "Pecahkan kepada beberapa prompt, satu tugasan utama setiap prompt."],
+    ["\"Sebagai cikgu Sains, terangkan fungsi fius untuk murid Tingkatan 1.\" (jawapan AI terlalu panjang dan tidak tersusun)", ["Tidak menyatakan format output", "Tiada peranan", "Tiada sasaran", "Tiada tugasan"], 0, "Tambah format: 'dalam 5 poin ringkas' atau 'dalam bentuk jadual'."]
+  ];
+  let di = 0;
+  function dDraw() {
+    const d = DOC[di]; $("#dn").textContent = di + 1; $("#dq").textContent = d[0]; $("#de").classList.add("hide");
+    const opts = TD.shuffle(d[1].map((t, k) => ({ t, k })));
+    $("#do").innerHTML = opts.map(o => `<button class="q-opt" data-k="${o.k}">${o.t}</button>`).join("");
+    document.querySelectorAll("#do .q-opt").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#do .q-opt").forEach(x => { x.disabled = true; if (+x.dataset.k === d[2]) x.classList.add("right"); });
+      if (+b.dataset.k !== d[2]) b.classList.add("wrong"); TD.beep(+b.dataset.k === d[2] ? "ok" : "bad");
+      const e = $("#de"); e.classList.remove("hide"); e.innerHTML = "💊 " + d[3] + (di < DOC.length - 1 ? ' <button class="btn sm" style="margin-left:6px">Seterusnya →</button>' : " 🎉 Tamat!");
+      const nb = e.querySelector(".btn"); if (nb) nb.onclick = () => { di++; dDraw(); };
+    });
+  }
+  dDraw();
+})();
+</script>
+</body>
+</html>
