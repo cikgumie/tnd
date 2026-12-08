@@ -13,40 +13,86 @@
 
   /* ---------- tema & pilihan paparan ---------- */
   const root = document.documentElement;
-  const savedTheme = store.get("theme", null);
-  if (savedTheme) root.setAttribute("data-theme", savedTheme);
+  const savedTheme = store.get("theme", "light");
+  root.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
 
-  const PAGES = [
-    { href: "index.html", label: "Utama" },
-    { href: "projek1.html", label: "Penyiasat Muda" },
-    { href: "projek2.html", label: "Promo Saji" },
-    { href: "projek3.html", label: "Adiwira Digital" },
-    { href: "ai.html", label: "Misi AI" },
-    { href: "guru.html", label: "Sudut Guru" }
+  const T1_MODULES = [
+    { href: "projek1.html", label: "Projek 1: Penyiasat Muda", sub: "Teknologi Kelestarian (Baik Pulih)", icon: "🔧", color: "var(--p1)", soft: "var(--p1-soft)", border: "var(--p1-border)" },
+    { href: "projek2.html", label: "Projek 2: Promo Saji", sub: "Teknologi Makanan & Promosi", icon: "🥪", color: "var(--p2)", soft: "var(--p2-soft)", border: "var(--p2-border)" },
+    { href: "projek3.html", label: "Projek 3: Adiwira Digital", sub: "Pengaturcaraan & Pembangunan Game", icon: "🎮", color: "var(--p3)", soft: "var(--p3-soft)", border: "var(--p3-border)" },
+    { divider: true },
+    { href: "ai.html", label: "Misi AI", sub: "Kecerdasan Buatan & Prompt", icon: "🤖", color: "var(--ai)", soft: "var(--ai-soft)", border: "var(--ai-border)" }
   ];
 
   function header() {
     const here = (location.pathname.split("/").pop() || "index.html");
-    const nav = PAGES.map(p => `<a href="${p.href}" class="${p.href === here ? "active" : ""}">${p.label}</a>`).join("");
+    const isT1Active = ["projek1.html", "projek2.html", "projek3.html", "ai.html"].includes(here);
+
+    const t1ItemsHtml = T1_MODULES.map(m => {
+      if (m.divider) return '<div class="dropdown-divider"></div>';
+      const active = m.href === here ? "active" : "";
+      return `<a href="${m.href}" class="dropdown-item ${active}">
+        <span class="item-icon" style="background:${m.soft}; color:${m.color}; border-color:${m.border};">${m.icon}</span>
+        <div class="item-text">
+          <b>${m.label}</b>
+          <span class="small muted">${m.sub}</span>
+        </div>
+      </a>`;
+    }).join("");
+
     const el = document.createElement("header");
     el.className = "topbar";
     el.innerHTML = `<div class="topbar-in">
-      <a class="logo" href="index.html"><span class="logo-mark">TD</span><span>TekDigi <span class="muted" style="font-weight:600">T1</span></span></a>
+      <a class="logo" href="index.html">
+        <span class="logo-mark">TD</span>
+        <span>TekDigi <span style="font-weight:800; color:var(--accent)">T1</span></span>
+      </a>
       <button class="icon-btn menu-btn" aria-label="Menu" id="menuBtn">☰</button>
-      <nav class="nav" id="mainNav">${nav}</nav>
+      <nav class="nav" id="mainNav">
+        <a href="index.html" class="${here === "index.html" ? "active" : ""}">Utama</a>
+        <div class="nav-dropdown" id="t1Dropdown">
+          <button class="nav-dropdown-btn ${isT1Active ? "active" : ""}" id="t1DropdownBtn" aria-expanded="false" aria-haspopup="true">
+            <span>Tingkatan 1</span>
+            <span class="dropdown-arrow">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" id="t1Menu">
+            <div class="dropdown-header">
+              <span class="small muted" style="font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">Modul KSSM Tingkatan 1</span>
+            </div>
+            ${t1ItemsHtml}
+          </div>
+        </div>
+        <a href="sumber.html" class="${here === "sumber.html" ? "active" : ""}">Sumber</a>
+        <a href="guru.html" class="${here === "guru.html" ? "active" : ""}">Sudut Guru</a>
+      </nav>
       <div class="tools">
-        <button class="icon-btn" id="glBtn" title="Glosari" aria-label="Glosari">📖</button>
-        <button class="icon-btn" id="txtBtn" title="Saiz teks" aria-label="Besarkan teks">A+</button>
+        <button class="icon-btn" id="glBtn" title="Glosari Istilah" aria-label="Glosari">📖</button>
+        <button class="icon-btn" id="txtBtn" title="Saiz Teks Besar" aria-label="Besarkan teks">A+</button>
         <button class="icon-btn" id="guruBtn" title="Mod Guru" aria-label="Mod Guru">🎓</button>
-        <button class="icon-btn" id="themeBtn" title="Tema" aria-label="Tukar tema">🌓</button>
+        <button class="icon-btn" id="themeBtn" title="Tukar Tema (Cerah / Gelap)" aria-label="Tukar tema">🌓</button>
       </div></div>`;
     document.body.prepend(el);
+
+    const dropdown = document.getElementById("t1Dropdown");
+    const dropdownBtn = document.getElementById("t1DropdownBtn");
+    dropdownBtn.onclick = (e) => {
+      e.stopPropagation();
+      const open = dropdown.classList.toggle("open");
+      dropdownBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+
+    document.addEventListener("click", (e) => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove("open");
+        dropdownBtn.setAttribute("aria-expanded", "false");
+      }
+    });
     document.getElementById("menuBtn").onclick = () => document.getElementById("mainNav").classList.toggle("open");
     document.getElementById("themeBtn").onclick = () => {
-      const isDark = root.getAttribute("data-theme") === "dark" ||
-        (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+      const isDark = root.getAttribute("data-theme") === "dark";
       const t = isDark ? "light" : "dark";
       root.setAttribute("data-theme", t); store.set("theme", t);
+      toast(t === "light" ? "☀️ Mod Cerah Diaktifkan" : "🌙 Mod Gelap Diaktifkan");
     };
     document.getElementById("txtBtn").onclick = () => {
       document.body.classList.toggle("big-text"); store.set("big", document.body.classList.contains("big-text"));

@@ -3,142 +3,642 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TekDigi T1</title>
-<meta name="description" content="Laman pembelajaran interaktif Teknologi dan Digital Tingkatan 1 — simulasi, misi pasukan dan kuiz untuk guru dan murid.">
+<title>TekDigi T1 — Pembelajaran Interaktif Teknologi & Digital Tingkatan 1</title>
+<meta name="description" content="Portal pembelajaran interaktif KSSM Teknologi dan Digital Tingkatan 1 (DSKP 2025). Mengandungi simulasi masa nyata, kerja projek, misi pasukan dan kuiz kendiri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
 <style>
-  .hero-home { padding: 56px 0 30px; }
-  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
-  @media (max-width: 860px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
-  .hero-home { overflow-x: clip; }
-  .orbit { position: relative; aspect-ratio: 1; max-width: min(420px, 80vw); margin: 0 auto; width: 100%; }
-  .orbit .core { position: absolute; inset: 32%; border-radius: 50%; background: linear-gradient(135deg, var(--p1), var(--p2) 50%, var(--p3));
-    display: grid; place-items: center; color: #fff; font-weight: 800; text-align: center; font-size: clamp(.9rem, 2.4vw, 1.2rem); box-shadow: var(--shadow); }
-  .orbit .ring { position: absolute; inset: 6%; border: 2px dashed var(--line); border-radius: 50%; animation: spin 40s linear infinite; }
-  .orbit .sat { position: absolute; width: 27%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: clamp(28px, 6vw, 46px);
-    background: var(--surface); border: 3px solid; box-shadow: var(--shadow); animation: spin 40s linear infinite reverse; }
-  .orbit .s1 { left: 36.5%; top: -7%; border-color: var(--p1); }
-  .orbit .s2 { right: -7%; bottom: 14%; border-color: var(--p2); }
-  .orbit .s3 { left: -7%; bottom: 14%; border-color: var(--p3); }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .proj-card.c1 { --accent: var(--p1); --accent-soft: var(--p1-soft); }
-  .proj-card.c2 { --accent: var(--p2); --accent-soft: var(--p2-soft); }
-  .proj-card.c3 { --accent: var(--p3); --accent-soft: var(--p3-soft); }
-  .proj-card .art { background: var(--accent-soft); font-size: 64px; }
-  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
-  .how li { margin-bottom: 6px; }
-  .feature { display: flex; gap: 12px; align-items: flex-start; }
-  .feature .ic { font-size: 26px; width: 48px; height: 48px; border-radius: 14px; background: var(--accent-soft); display: grid; place-items: center; flex: 0 0 auto; }
+  /* Ruang Hero Bersih & Moden */
+  .hero-main {
+    padding: 60px 0 44px;
+    background: radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.05) 0%, transparent 60%),
+                radial-gradient(circle at 10% 80%, rgba(234, 88, 12, 0.04) 0%, transparent 50%);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-xs);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: 18px;
+  }
+  .hero-tag .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 3px var(--ok-soft);
+  }
+  .hero-title {
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 18px;
+    letter-spacing: -0.03em;
+  }
+  .hero-sub {
+    font-size: 1.14rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    margin-bottom: 26px;
+    max-width: 580px;
+  }
+  .hero-visual-card {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+  }
+  .hero-visual-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    aspect-ratio: 16 / 10;
+  }
+  .floating-badge {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow-md);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .floating-badge.b-top { top: 16px; left: 16px; }
+  .floating-badge.b-bot { bottom: 16px; right: 16px; }
+  .floating-badge .b-ic {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+  }
+
+  /* Bar Statistik Ringkas */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 768px) {
+    .stats-strip { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  }
+  .stat-item b {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .stat-item span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Bahagian Projek */
+  .section-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 36px;
+  }
+  .section-tag {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: inline-block;
+  }
+
+  /* Banner Khas (AI & Guru) */
+  .special-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 860px) {
+    .special-grid { grid-template-columns: 1fr; }
+  }
+  .special-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .special-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent);
+  }
+  .special-card .sp-cover {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .special-card .sp-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .special-card:hover .sp-cover img {
+    transform: scale(1.04);
+  }
+  .special-card .sp-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .special-card h3 { margin: 8px 0 8px; font-size: 1.3rem; }
+  .special-card p { color: var(--text-muted); font-size: 0.93rem; line-height: 1.6; margin-bottom: 18px; flex: 1; }
+  .special-card .sp-action {
+    font-weight: 700;
+    font-size: 0.94rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+  }
+
+  /* Panduan Murid & Guru */
+  .guide-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 860px) {
+    .guide-grid { grid-template-columns: 1fr; }
+  }
+  .guide-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-card);
+  }
+  .guide-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .guide-ic {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+  }
+  .guide-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .guide-card li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .guide-card li::before {
+    content: "✓";
+    font-weight: 800;
+    color: var(--ok);
+    background: var(--ok-soft);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
 </style>
 </head>
 <body data-page="home">
 
-<section class="hero-home">
+<!-- ==================== RUANG HERO ==================== -->
+<section class="hero-main">
   <div class="wrap hero-grid">
     <div>
-      <span class="pill">KSSM • Teknologi dan Digital • Tingkatan 1</span>
-      <h1 class="mt">Belajar melalui projek: <span style="color:var(--p1)">baiki</span>, <span style="color:var(--p2)">masak</span> & <span style="color:var(--p3)">kod</span>.</h1>
-      <p class="lead muted" style="font-size:1.12rem">Laman pembelajaran interaktif untuk tiga projek dalam DSKP Teknologi dan Digital Tingkatan 1. Setiap topik ada nota ringkas, simulasi beranimasi, Misi Pasukan dan kuiz kendiri.</p>
-      <div class="row mt">
-        <a class="btn" href="#projek">Mula belajar →</a>
-        <a class="btn ghost" href="guru.html">Sudut Guru</a>
+      <div class="hero-tag">
+        <span class="dot"></span>
+        <span>KSSM 2025 • Teknologi dan Digital Tingkatan 1</span>
       </div>
-      <p class="small muted mt">Petua: tekan 🎓 di bahagian atas untuk <b>Mod Guru</b> (papar nota guru), 📖 untuk glosari, <b>A+</b> untuk teks besar (sesuai projektor).</p>
+      <h1 class="hero-title">
+        Belajar melalui projek: <span class="text-p1">baiki</span>, <span class="text-p2">saji</span> &amp; <span class="text-p3">atur cara</span>.
+      </h1>
+      <p class="hero-sub">
+        Portal pembelajaran digital interaktif yang menggabungkan kemahiran amali kelestarian, inovasi sains makanan sihat, dan pemikiran komputasional dengan simulasi masa nyata sedia guna.
+      </p>
+      
+      <div class="row">
+        <a class="btn lg" href="#projek">Mula Belajar Sekarang →</a>
+        <a class="btn lg ghost" href="guru.html">Sudut Guru 🎓</a>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-item">
+          <b>3 Projek</b>
+          <span>Standard Kurikulum</span>
+        </div>
+        <div class="stat-item">
+          <b>12+ Simulasi</b>
+          <span>Eksperimen Maya</span>
+        </div>
+        <div class="stat-item">
+          <b>100% Bebas</b>
+          <span>Tanpa Pendaftaran</span>
+        </div>
+        <div class="stat-item">
+          <b>Mod Cerah</b>
+          <span>Selesa di Skrin &amp; TV</span>
+        </div>
+      </div>
     </div>
-    <div class="orbit" aria-hidden="true">
-      <div class="ring"></div>
-      <div class="core">3 Projek<br>3 Fasa</div>
-      <div class="sat s1">🔧</div>
-      <div class="sat s2">🥗</div>
-      <div class="sat s3">🎮</div>
+
+    <div>
+      <div class="hero-visual-card">
+        <img src="assets/img/hero-main.jpg" alt="Ilustrasi Pembelajaran Interaktif Teknologi dan Digital Tingkatan 1" width="1280" height="800">
+        
+        <div class="floating-badge b-top">
+          <div class="b-ic" style="background:var(--p1-soft); color:var(--p1);">⚡</div>
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Amali Maya</div>
+            <div>Simulasi Masa Nyata</div>
+          </div>
+        </div>
+
+        <div class="floating-badge b-bot">
+          <div class="b-ic" style="background:var(--p2-soft); color:var(--p2);">🌱</div>
+          <div>
+            <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Standard DSKP</div>
+            <div>Kelestarian • Makanan • Kod</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- ==================== TIGA PROJEK UTAMA ==================== -->
 <section class="section" id="projek">
   <div class="wrap">
-    <h2>Pilih projek</h2>
-    <p class="muted">Setiap projek melalui Fasa Perancangan → Pelaksanaan → Penilaian. Kemajuan anda disimpan secara automatik pada peranti ini.</p>
-    <div class="grid g3 mt">
-      <a class="card proj-card c1" href="projek1.html">
-        <div class="art">🔧</div>
-        <span class="pill">Projek 1 • Teknologi Kelestarian</span>
-        <h3>Penyiasat Muda</h3>
-        <p class="muted small">Kenal pasti dan rekod kerosakan elektrik, perpaipan & perabot. Simulasi pendawaian plag 3 pin, baiki paip PVC dan meja murid.</p>
-        <div class="prog" data-prog="p1" data-total="12"><div class="prog-bar"><span></span></div><span class="small prog-txt"></span></div>
+    <div class="section-header">
+      <span class="section-tag">KURIKULUM STANDARD</span>
+      <h2>Tiga Projek Utama Tingkatan 1</h2>
+      <p class="muted">Setiap projek melalui fasa <b>Perancangan → Pelaksanaan → Penilaian</b>. Kemajuan disimpan secara automatik dalam peranti anda.</p>
+    </div>
+
+    <div class="grid g3">
+      <!-- Projek 1 -->
+      <a class="proj-card" href="projek1.html" style="--accent:var(--p1); --accent-soft:var(--p1-soft); --accent-border:var(--p1-border);">
+        <div class="cover-wrap">
+          <img class="cover-img" src="assets/img/projek1-cover.jpg" alt="Projek 1: Penyiasat Muda" loading="lazy">
+          <div class="badge-overlay">
+            <span class="pill" style="background:#fff; color:var(--p1); border-color:var(--p1-border); box-shadow:var(--shadow-sm);">
+              Projek 1 • Kelestarian
+            </span>
+          </div>
+        </div>
+        <div class="card-content">
+          <h3>Penyiasat Muda</h3>
+          <p class="desc">
+            Kenal pasti dan rekod kerosakan peralatan elektrik, perpaipan &amp; perabot sekolah. Amali simulasi pendawaian plag 3 pin, pena ujian, paip PVC dan membaiki meja murid.
+          </p>
+          <div class="meta-tags">
+            <span class="meta-tag">⚡ Pena Ujian</span>
+            <span class="meta-tag">🔌 Plag 3 Pin</span>
+            <span class="meta-tag">🚰 Paip PVC</span>
+            <span class="meta-tag">🪑 Meja Murid</span>
+          </div>
+          <div class="prog mb" data-prog="p1" data-total="12">
+            <div class="prog-bar"><span></span></div>
+            <span class="small prog-txt">0/12 Selesai</span>
+          </div>
+          <div class="footer-action">
+            <span class="small muted">SP 1.1.1 - 1.1.8</span>
+            <span class="cta-link">Mula Projek →</span>
+          </div>
+        </div>
       </a>
-      <a class="card proj-card c2" href="projek2.html">
-        <div class="art">🥪</div>
-        <span class="pill">Projek 2 • Teknologi Makanan</span>
-        <h3>Promo Saji</h3>
-        <p class="muted small">Bina Pinggan Sihat Suku-Suku Separuh, kesan bahaya dapur, kira kos menu dan reka poster promosi digital yang beretika.</p>
-        <div class="prog" data-prog="p2" data-total="10"><div class="prog-bar"><span></span></div><span class="small prog-txt"></span></div>
+
+      <!-- Projek 2 -->
+      <a class="proj-card" href="projek2.html" style="--accent:var(--p2); --accent-soft:var(--p2-soft); --accent-border:var(--p2-border);">
+        <div class="cover-wrap">
+          <img class="cover-img" src="assets/img/projek2-cover.jpg" alt="Projek 2: Promo Saji" loading="lazy">
+          <div class="badge-overlay">
+            <span class="pill" style="background:#fff; color:var(--p2); border-color:var(--p2-border); box-shadow:var(--shadow-sm);">
+              Projek 2 • Teknologi Makanan
+            </span>
+          </div>
+        </div>
+        <div class="card-content">
+          <h3>Promo Saji</h3>
+          <p class="desc">
+            Reka bentuk hidangan sihat mengikut Pinggan Sihat Malaysia (Suku-Suku Separuh), kesan bahaya keselamatan dapur, kira kos menu sandwic telur dan cipta poster digital beretika.
+          </p>
+          <div class="meta-tags">
+            <span class="meta-tag">🥗 Suku-Suku Separuh</span>
+            <span class="meta-tag">🍳 Bahaya Dapur</span>
+            <span class="meta-tag">🥪 Resipi Sandwic</span>
+            <span class="meta-tag">🎨 Studio Poster</span>
+          </div>
+          <div class="prog mb" data-prog="p2" data-total="10">
+            <div class="prog-bar"><span></span></div>
+            <span class="small prog-txt">0/10 Selesai</span>
+          </div>
+          <div class="footer-action">
+            <span class="small muted">SP 2.1.1 - 2.2.4</span>
+            <span class="cta-link">Mula Projek →</span>
+          </div>
+        </div>
       </a>
-      <a class="card proj-card c3" href="projek3.html">
-        <div class="art">🎮</div>
-        <span class="pill">Projek 3 • Pengaturcaraan</span>
-        <h3>Adiwira Digital</h3>
-        <p class="muted small">Fahami IPO & Model MDA, jalankan pseudokod langkah demi langkah, kod blok, cari pepijat dan main permainan contoh.</p>
-        <div class="prog" data-prog="p3" data-total="12"><div class="prog-bar"><span></span></div><span class="small prog-txt"></span></div>
+
+      <!-- Projek 3 -->
+      <a class="proj-card" href="projek3.html" style="--accent:var(--p3); --accent-soft:var(--p3-soft); --accent-border:var(--p3-border);">
+        <div class="cover-wrap">
+          <img class="cover-img" src="assets/img/projek3-cover.jpg" alt="Projek 3: Adiwira Digital" loading="lazy">
+          <div class="badge-overlay">
+            <span class="pill" style="background:#fff; color:var(--p3); border-color:var(--p3-border); box-shadow:var(--shadow-sm);">
+              Projek 3 • Pengaturcaraan
+            </span>
+          </div>
+        </div>
+        <div class="card-content">
+          <h3>Adiwira Digital</h3>
+          <p class="desc">
+            Fahami konsep IPO &amp; Model MDA pembangunan permainan. Jalankan pseudokod dan carta alir, bina blok kod visual, buru ralat kod dan uji permainan Tangkap Pisang.
+          </p>
+          <div class="meta-tags">
+            <span class="meta-tag">🕹️ Model MDA</span>
+            <span class="meta-tag">📊 Carta Alir</span>
+            <span class="meta-tag">🧩 Blok Visual</span>
+            <span class="meta-tag">🐛 Nyahpepijat</span>
+          </div>
+          <div class="prog mb" data-prog="p3" data-total="12">
+            <div class="prog-bar"><span></span></div>
+            <span class="small prog-txt">0/12 Selesai</span>
+          </div>
+          <div class="footer-action">
+            <span class="small muted">SP 3.1.1 - 3.2.5</span>
+            <span class="cta-link">Mula Projek →</span>
+          </div>
+        </div>
       </a>
     </div>
   </div>
 </section>
 
-<section class="section">
+<!-- ==================== TIGA FASA PROJEK ==================== -->
+<section class="section" style="background:var(--surface);">
   <div class="wrap">
-    <h2>Tiga fasa setiap projek</h2>
-    <div class="phases mt">
-      <div class="phase" style="--accent:var(--p1)"><b>Fasa 1</b><h3>Perancangan</h3><p class="small muted">Analisis masalah, kumpul maklumat dan reka bentuk pelan kerja.</p></div>
-      <div class="phase" style="--accent:var(--p2)"><b>Fasa 2</b><h3>Pelaksanaan</h3><p class="small muted">Sediakan bahan, alatan atau kod dan bina projek sehingga lengkap.</p></div>
-      <div class="phase" style="--accent:var(--p3)"><b>Fasa 3</b><h3>Penilaian</h3><p class="small muted">Uji, nilai keberkesanan, kumpul maklum balas dan tambah baik.</p></div>
+    <div class="section-header">
+      <span class="section-tag" style="color:var(--brand)">ALIRAN KERJA BERPANDU</span>
+      <h2>Tiga Fasa Menjayakan Setiap Projek</h2>
+      <p class="muted">Setiap tajuk dibangunkan mengikut proses reka bentuk kejuruteraan dan pemikiran komputasional yang standard.</p>
+    </div>
+
+    <div class="phase-grid">
+      <!-- Fasa 1 -->
+      <div class="phase-card" style="--accent:var(--p1);">
+        <div class="phase-art">
+          <img src="assets/img/fasa1-perancangan.jpg" alt="Fasa 1: Perancangan" loading="lazy">
+        </div>
+        <span class="phase-badge">FASA 1</span>
+        <h3>Perancangan</h3>
+        <p>Menganalisis masalah sebenar, mengumpul maklumat awal kerosakan atau keperluan nutrisi, dan melakar pelan tindakan terperinci.</p>
+      </div>
+
+      <!-- Fasa 2 -->
+      <div class="phase-card" style="--accent:var(--p2);">
+        <div class="phase-art">
+          <img src="assets/img/fasa2-pelaksanaan.jpg" alt="Fasa 2: Pelaksanaan" loading="lazy">
+        </div>
+        <span class="phase-badge">FASA 2</span>
+        <h3>Pelaksanaan</h3>
+        <p>Memilih bahan, alatan dan PPE yang betul. Melaksanakan kerja amali baik pulih, penyediaan makanan higienik, atau membina algoritma kod blok.</p>
+      </div>
+
+      <!-- Fasa 3 -->
+      <div class="phase-card" style="--accent:var(--p3);">
+        <div class="phase-art">
+          <img src="assets/img/fasa3-penilaian.jpg" alt="Fasa 3: Penilaian" loading="lazy">
+        </div>
+        <span class="phase-badge">FASA 3</span>
+        <h3>Penilaian</h3>
+        <p>Menguji keberkesanan dan keselamatan hasil kerja, mengira kos bahan secara automatik, serta mendokumentasikan laporan pembentangan.</p>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- ==================== MISI AI & SUDUT GURU ==================== -->
 <section class="section">
   <div class="wrap">
-    <h2>Cara menggunakan laman ini</h2>
-    <div class="how mt">
-      <div class="card">
-        <h3>👩‍🏫 Untuk guru</h3>
+    <div class="section-header">
+      <span class="section-tag" style="color:var(--ai)">SUMBER MERENTAS PROJEK</span>
+      <h2>Portal Khusus Inovasi &amp; Pengajaran</h2>
+      <p class="muted">Alat bantu pintar untuk menyokong kreativiti murid dan pengurusan bilik darjah yang berkesan untuk guru.</p>
+    </div>
+
+    <div class="special-grid">
+      <!-- Misi AI Card -->
+      <a class="special-card" href="ai.html" style="--accent:var(--ai);">
+        <div class="sp-cover">
+          <img src="assets/img/ai-cover.jpg" alt="Misi AI: Inovasi Pintar" loading="lazy">
+        </div>
+        <div class="sp-body">
+          <span class="pill" style="align-self:flex-start; background:var(--ai-soft); color:var(--ai); border-color:var(--ai-border);">
+            🤖 Modul Merentas Projek
+          </span>
+          <h3>Misi AI: Kuasai Dunia Digital</h3>
+          <p>
+            Kuasai seni membina prompt berstruktur dengan kaedah 5 elemen (Peranan, Tugasan, Konteks, Format, Kekangan) serta amalan etika AI, privasi data dan pengesahan sumber yang bertanggungjawab.
+          </p>
+          <span class="sp-action">Buka Makmal Prompt AI →</span>
+        </div>
+      </a>
+
+      <!-- Sudut Guru Card -->
+      <a class="special-card" href="guru.html" style="--accent:var(--guru);">
+        <div class="sp-cover">
+          <img src="assets/img/guru-cover.jpg" alt="Sudut Guru" loading="lazy">
+        </div>
+        <div class="sp-body">
+          <span class="pill" style="align-self:flex-start; background:var(--guru-soft); color:var(--guru); border-color:var(--guru-border);">
+            🎓 Untuk Guru &amp; Fasilitator
+          </span>
+          <h3>Sudut Guru: Hab Pengajaran &amp; Bilik Darjah</h3>
+          <p>
+            Lengkap dengan pemetaan Standard Pembelajaran (DSKP), pemasa aktiviti skrin penuh untuk projektor kelas, pemilih nama rawak tanpa ulangan, dan pembina kumpulan murid automatik.
+          </p>
+          <span class="sp-action">Masuk ke Sudut Guru →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CIRI-CIRI MENARIK ==================== -->
+<section class="section" style="background:var(--surface);">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-tag" style="color:var(--brand)">KEISTIMEWAAN PORTAL</span>
+      <h2>Apa Yang Ada Di Dalam Portal</h2>
+      <p class="muted">Direka khas dengan pendekatan "Hands-on Minds-on" untuk pembelajaran kendiri atau bersama guru.</p>
+    </div>
+
+    <div class="grid g3">
+      <div class="feature-box">
+        <div class="feat-ic" style="--accent:var(--p1); --accent-soft:var(--p1-soft); --accent-border:var(--p1-border);">⚡</div>
+        <div>
+          <h4>Simulasi Beranimasi</h4>
+          <p>Uji pena ujian, susun dawai plag 3 pin, baiki paip PVC bocor, dan susun Pinggan Sihat dengan maklum balas serta-merta.</p>
+        </div>
+      </div>
+
+      <div class="feature-box">
+        <div class="feat-ic" style="--accent:var(--p2); --accent-soft:var(--p2-soft); --accent-border:var(--p2-border);">🧩</div>
+        <div>
+          <h4>Cabaran Interaktif</h4>
+          <p>Permainan Detektif Kerosakan bilik darjah, pengesan bahaya dapur berasaskan sentuhan, dan pemburu ralat kod blok.</p>
+        </div>
+      </div>
+
+      <div class="feature-box">
+        <div class="feat-ic" style="--accent:var(--p3); --accent-soft:var(--p3-soft); --accent-border:var(--p3-border);">🧮</div>
+        <div>
+          <h4>Penjana Laporan &amp; Kos</h4>
+          <p>Kira kos bahan secara automatik, jana dokumen reka bentuk permainan (GDD), dan eksport laporan amali format rasmi.</p>
+        </div>
+      </div>
+
+      <div class="feature-box">
+        <div class="feat-ic" style="--accent:var(--ai); --accent-soft:var(--ai-soft); --accent-border:var(--ai-border);">🤖</div>
+        <div>
+          <h4>Bengkel Prompt AI</h4>
+          <p>Latihan interaktif menyusun prompt yang tepat untuk inovasi reka cipta berserta panduan etika integriti akademik.</p>
+        </div>
+      </div>
+
+      <div class="feature-box">
+        <div class="feat-ic" style="--accent:var(--ok); --accent-soft:var(--ok-soft); --accent-border:var(--ok-border);">✅</div>
+        <div>
+          <h4>Kuiz Kendiri Berpenjelasan</h4>
+          <p>Soalan objektif format peperiksaan dengan penerangan mendalam bagi setiap pilihan jawapan betul mahupun salah.</p>
+        </div>
+      </div>
+
+      <div class="feature-box">
+        <div class="feat-ic" style="--accent:var(--guru); --accent-soft:var(--guru-soft); --accent-border:var(--guru-border);">💻</div>
+        <div>
+          <h4>Mesra Telefon &amp; Projektor</h4>
+          <p>Susun atur responsif lancar, fungsi Mod Guru (nota SP), butang teks besar (A+), dan beroperasi sepenuhnya luar talian.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PANDUAN PENGGUNAAN ==================== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-header">
+      <span class="section-tag" style="color:var(--brand)">PANDUAN PANTAS</span>
+      <h2>Cara Memanfaatkan Portal Ini</h2>
+      <p class="muted">Panduan ringkas untuk mengoptimumkan sesi pengajaran dan pembelajaran di sekolah mahupun di rumah.</p>
+    </div>
+
+    <div class="guide-grid">
+      <!-- Panduan Guru -->
+      <div class="guide-card">
+        <div class="guide-header">
+          <div class="guide-ic" style="background:var(--guru-soft); color:var(--guru);">👩‍🏫</div>
+          <div>
+            <h3 style="margin:0 0 2px;">Untuk Guru &amp; Fasilitator</h3>
+            <span class="small muted">Sokongan PdP di Bilik Darjah</span>
+          </div>
+        </div>
         <ul>
-          <li>Paparkan simulasi di skrin besar semasa set induksi atau demonstrasi.</li>
-          <li>Hidupkan <b>Mod Guru 🎓</b> untuk melihat nota guru, rujukan Standard Pembelajaran (SP) dan cadangan soalan.</li>
-          <li>Gunakan <a href="guru.html">Sudut Guru</a>: peta DSKP, pemilih nama rawak, penjana kumpulan dan pemasa aktiviti.</li>
-          <li>Setiap Misi Pasukan selari dengan buku teks — murid boleh terus laksanakan di kelas.</li>
+          <li>Gunakan simulasi interaktif di skrin projektor atau smartboard sebagai aktiviti set induksi yang menarik perhatian.</li>
+          <li>Tekan butang <b>🎓 Mod Guru</b> di menu atas untuk memaparkan nota padanan Standard Pembelajaran (SP) dan cadangan soalan lisan.</li>
+          <li>Akses <a href="guru.html"><b>Sudut Guru</b></a> untuk menjalankan pemasa aktiviti kumpulan, cabut undi nama rawak dan semak pemetaan DSKP.</li>
+          <li>Arahkan murid melakukan Misi Pasukan yang selari dengan kandungan buku teks dan DSKP KSSM.</li>
         </ul>
       </div>
-      <div class="card">
-        <h3>🧑‍🎓 Untuk murid</h3>
+
+      <!-- Panduan Murid -->
+      <div class="guide-card">
+        <div class="guide-header">
+          <div class="guide-ic" style="background:var(--brand-soft); color:var(--brand);">🧑‍🎓</div>
+          <div>
+            <h3 style="margin:0 0 2px;">Untuk Murid Tingkatan 1</h3>
+            <span class="small muted">Eksplorasi Kendiri Tanpa Risiko</span>
+          </div>
+        </div>
         <ul>
-          <li>Baca nota ringkas, kemudian cuba simulasi sendiri — tiada apa yang boleh rosak!</li>
-          <li>Seret, lepas, klik dan susun. Laman ini berfungsi pada telefon, tablet dan komputer.</li>
-          <li>Jawab kuiz di hujung setiap projek. Skor ≥ 60% menandakan topik selesai ✓.</li>
-          <li>Guna borang dan penjana (laporan, kos, poster, GDD) untuk menyiapkan tugasan projek.</li>
+          <li>Baca nota padat pada setiap fasa, kemudian cuba simulasi maya berkali-kali secara selamat tanpa risiko kerosakan alatan sebenar.</li>
+          <li>Uji kefahaman anda melalui cabaran seret-dan-lepas serta aktiviti menyusun langkah kerja yang betul.</li>
+          <li>Gunakan kalkulator kos dan penjana laporan automatik untuk membantu anda menyiapkan tugasan buku amali sekolah.</li>
+          <li>Selesaikan kuiz di hujung setiap projek (skor sasaran ≥ 60%) untuk mencapai tahap penguasaan terbaik.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <h2>Apa yang ada di dalam</h2>
-    <div class="grid g3 mt">
-      <div class="feature"><div class="ic">⚡</div><div><b>Simulasi beranimasi</b><div class="small muted">Plag 3 pin, pena ujian, paip PVC, meja, pinggan sihat, pseudokod & carta alir.</div></div></div>
-      <div class="feature"><div class="ic">🧩</div><div><b>Permainan & cabaran</b><div class="small muted">Detektif kerosakan, pencari bahaya dapur, pemburu pepijat, permainan Tangkap Pisang.</div></div></div>
-      <div class="feature"><div class="ic">🧮</div><div><b>Alat kerja projek</b><div class="small muted">Borang digital, analisis data automatik, kalkulator kos, penjana laporan & manual.</div></div></div>
-      <div class="feature"><div class="ic">🤖</div><div><b>Misi AI</b><div class="small muted">Pembina prompt berstruktur dan etika penggunaan kecerdasan buatan.</div></div></div>
-      <div class="feature"><div class="ic">✅</div><div><b>Kuiz kendiri</b><div class="small muted">Soalan objektif dengan penerangan serta-merta selepas setiap jawapan.</div></div></div>
-      <div class="feature"><div class="ic">📴</div><div><b>Ringan & mesra peranti</b><div class="small muted">Tiada log masuk. Tiada iklan. Data kekal dalam pelayar anda sahaja.</div></div></div>
-    </div>
-  </div>
-</section>
-
-<script src="assets/js/app.js"></script>
+<script src="assets/js/app.js?v=2"></script>
 </body>
 </html>
