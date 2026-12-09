@@ -12,6 +12,7 @@ Laman web pembelajaran interaktif untuk mata pelajaran **Teknologi dan Digital T
 | `projek3.html` — **Adiwira Digital** | Konsep & Model MDA, jenis permainan, simulator masa skrin, simulator **IPO**, pembina GDD, penjejak **pseudokod + carta alir** (jujukan/ulangan/pilihan), lakaran UI, teka-teki **kod blok**, **pemburu pepijat**, permainan **Tangkap Pisang**, manual pengguna & borang maklum balas |
 | `ai.html` — **Misi AI** | Kegunaan & etika AI, pembina prompt 5 elemen, doktor prompt |
 | `guru.html` — **Sudut Guru** | Pemasa, pemilih nama rawak, penjana kumpulan, papan mata, peta DSKP → aktiviti, cadangan PdP |
+| `modul-projek1.html` — **Modul Guru Projek 1** | Panduan PdPc Minggu 2–15: 6 unit + PBD, nota isi, Misi Pasukan, lembaran kerja, skema jawapan (boleh dibuka/tutup), rubrik, lampiran; boleh dicetak. Dijana daripada `_penjana_modul/` |
 
 ## Ciri
 

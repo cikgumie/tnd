@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul Guru Projek 1: Penyiasat Muda</title>
+<meta name="description" content="Modul guru Projek 1.0 Penyiasat Muda, Teknologi dan Digital Tingkatan 1: langkah PdPc, Misi Pasukan, lembaran kerja, skema jawapan dan PBD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+<style>
+  .modul h3 { margin-top: 1.6em; }
+  .modul .card h3, .modul .misi h4 { margin-top: 0; }
+  .modul .lead-p p { font-size: 1.05rem; }
+  .modul .table-wrap { margin: 12px 0; }
+  .modul td { min-width: 3.5em; }
+  .modul ol ul { margin-top: 4px; }
+  .modul li { margin-bottom: 4px; }
+  .modul pre { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px; overflow-x: auto; font-family: var(--mono); font-size: .85rem; }
+  .modul code { font-family: var(--mono); font-size: .9em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+  .modul pre code { background: none; padding: 0; }
+  .skema { border: 2px dashed var(--warn); background: var(--warn-soft); border-radius: var(--radius); padding: 12px 18px; }
+  .skema summary { cursor: pointer; font-weight: 700; color: var(--warn); }
+  .skema-body { margin-top: 10px; }
+  @media print {
+    .skema { border: 1px solid #999; background: #fff; }
+    .skema summary span { display: none; }
+    .hero-banner-img { display: none; }
+    .section { break-inside: auto; }
+    .card, .misi { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body class="p1">
+<a id="top"></a>
+<section class="hero hero-proj">
+  <div class="wrap hero-split">
+    <div>
+      <div class="kicker">Modul Guru • Projek 1 • Teknologi Kelestarian</div>
+      <h1>📘 Modul Guru: Penyiasat Muda</h1>
+      <p class="lead">Panduan PdPc Projek 1.0 untuk Minggu 2 hingga 15 (2027): enam unit dan PBD Projek, lengkap dengan nota isi, langkah PdPc, Misi Pasukan, lembaran kerja, skema jawapan dan rubrik, berdasarkan DK KP2027 dan buku teks.</p>
+      <div class="row mt no-print"><a class="btn" href="#pengenalan">Mula membaca</a><a class="btn ghost" href="projek1.html">🔧 Buka simulasi Projek 1</a><button class="btn ghost" type="button" id="bukaSkema">🔑 Buka semua skema</button><button class="btn ghost" type="button" onclick="window.print()">🖨️ Cetak / simpan PDF</button></div>
+    </div>
+    <div>
+      <img src="assets/img/projek1-cover.jpg" alt="Penyiasat Muda: Kerja Baik Pulih Lestari" class="hero-banner-img" style="aspect-ratio:16/10;">
+    </div>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="Bahagian modul"><div class="subnav-in"><a href="#pengenalan">Pengenalan</a><a href="#unit-1">Unit 1</a><a href="#unit-2">Unit 2</a><a href="#unit-3">Unit 3</a><a href="#unit-4">Unit 4</a><a href="#unit-5">Unit 5</a><a href="#unit-6">Unit 6</a><a href="#pbd">PBD</a><a href="#lampiran">Lampiran</a></div></nav>
+
+<main class="wrap modul">
+<section class="section" id="pengenalan"><h2>Pengenalan modul</h2>
+<div class="lead-p"><p>Modul ini memandu guru melaksanakan Projek 1.0 Penyiasat Muda dalam 13 minggu PdPc (Minggu 2 hingga 15, 11 Januari hingga 23 April 2027), melalui enam unit dan satu sesi PBD Projek. Setiap unit dipadankan dengan Standard Pembelajaran (SP) Dokumen Kurikulum (DK) KP2027, halaman buku teks (BT) dan simulasi dalam laman web TekDigi T1.</p>
+<p><strong>Bidang pembelajaran:</strong> Teknologi Kelestarian</p>
+<p><strong>Penerangan projek (DK):</strong> Murid meneroka teknologi dalam kerja baik pulih peralatan rosak bidang elektrik, perpaipan dan perabot di sekolah. Murid mengenal pasti kerosakan melalui pemerhatian, merekod dan menganalisis data secara digital, membaik pulih set simulasi di bengkel, mencadangkan inovasi dengan bantuan kecerdasan buatan (AI), dan menyediakan laporan dengan beretika.</p>
+<p><strong>Kompetensi yang dibina:</strong> Fasih Digital, Tanggungjawab (isu kelestarian), Komunikasi, Kemahiran Berfikir, Pembelajaran Sepanjang Hayat.</p></div>
+<h3>Peta modul</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Tajuk</th>
+<th>SP</th>
+<th>Minggu RPT</th>
+<th>Fasa PBP</th>
+<th>BT hlm.</th>
+<th>Simulasi laman web</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#unit-1">1</a></td>
+<td>Teknologi dan kelestarian</td>
+<td>1.1.1, 1.1.2</td>
+<td>M2</td>
+<td>Perancangan</td>
+<td>2–8</td>
+<td><a href="projek1.html#pengenalan">Pengenalan</a></td>
+</tr>
+<tr>
+<td><a href="#unit-2">2</a></td>
+<td>Borang digital, rekod dan analisis data</td>
+<td>1.1.3–1.1.5</td>
+<td>M3–M4</td>
+<td>Perancangan</td>
+<td>9–17</td>
+<td><a href="projek1.html#detektif">Detektif Kerosakan</a>, <a href="projek1.html#analisis">Analisis Data</a></td>
+</tr>
+<tr>
+<td><a href="#unit-3">3</a></td>
+<td>Keselamatan, kerosakan, kemahiran, bahan dan alatan</td>
+<td>1.2.1–1.2.4</td>
+<td>M5, M7</td>
+<td>Perancangan</td>
+<td>18–41</td>
+<td><a href="projek1.html#keselamatan">Keselamatan</a>, <a href="projek1.html#alatan">Kit Alatan</a>, <a href="projek1.html#penaujian">Pena Ujian</a></td>
+</tr>
+<tr>
+<td><a href="#unit-4">4</a></td>
+<td>Proses kerja dan anggaran kos</td>
+<td>1.2.5, 1.2.6</td>
+<td>M8</td>
+<td>Perancangan</td>
+<td>42–44</td>
+<td><a href="projek1.html#kos">Kos Bahan</a></td>
+</tr>
+<tr>
+<td><a href="#unit-5">5</a></td>
+<td>Membaik pulih, menguji dan menilai</td>
+<td>1.3.1–1.3.3</td>
+<td>M9–M12</td>
+<td>Pelaksanaan, Penilaian</td>
+<td>45–53</td>
+<td><a href="projek1.html#plag">Plag 3 Pin</a>, <a href="projek1.html#paip">Paip PVC</a>, <a href="projek1.html#meja">Meja Murid</a></td>
+</tr>
+<tr>
+<td><a href="#unit-6">6</a></td>
+<td>Inovasi dengan AI dan pelaporan</td>
+<td>1.4.1, 1.5.1</td>
+<td>M13–M14</td>
+<td>Penilaian</td>
+<td>54–61</td>
+<td><a href="projek1.html#laporan">Nilai &amp; Lapor</a>, <a href="projek1.html#kuiz">Kuiz</a></td>
+</tr>
+<tr>
+<td><a href="#pbd">PBD</a></td>
+<td>Pembentangan dan pentaksiran projek</td>
+<td>Semua</td>
+<td>M15</td>
+<td>Penilaian</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>Minggu 6 (8–12 Februari) ialah cuti Tahun Baharu Cina dan Cuti Penggal 1 jatuh antara Minggu 9 dan 10 (6–14 Mac 2027).</p>
+<h3>Struktur setiap unit</h3><ol>
+<li><strong>Objektif:</strong> SP daripada DK dan hasil yang murid perlu tunjukkan.</li>
+<li><strong>Nota isi guru:</strong> isi teras daripada BT dalam bentuk ringkas untuk penerangan.</li>
+<li><strong>Langkah PdPc:</strong> set induksi, aktiviti utama, penutup, dengan anggaran masa bagi satu waktu 60 minit.</li>
+<li><strong>Misi Pasukan:</strong> tugasan berkumpulan daripada BT, berserta produk yang perlu dihasilkan.</li>
+<li><strong>Lembaran kerja dan skema jawapan:</strong> soalan untuk semakan kefahaman.</li>
+<li><strong>Pentaksiran:</strong> sasaran TP dan bukti yang dikumpul untuk PBD Projek.</li>
+</ol>
+<h3>Persediaan guru</h3><ul>
+<li><strong>Peralatan dan bahan (cadangan DK):</strong> peralatan perlindungan diri (PPE), alatan kebersihan, peralatan tangan, peralatan berkuasa, alat ukuran dan ujian, peralatan digital dan aplikasi, bahan habis guna. Kuantiti disesuaikan dengan bilangan murid.</li>
+<li><strong>Set simulasi bengkel:</strong> plag 3 pin dengan kabel, paip PVC dengan penyambung, dan meja (atau komponen meja) untuk kerja baik pulih. DK menetapkan semua kerja baik pulih dan ujian dibuat ke atas set simulasi, bukan pada pendawaian atau paip sebenar sekolah.</li>
+<li><strong>Aplikasi digital:</strong> aplikasi borang (cth. Google Forms), hamparan elektronik (cth. Google Sheets), persembahan slaid, pemprosesan kata, aplikasi AI, dan storan awan kelas (cth. Google Drive atau Google Classroom).</li>
+<li><strong>Kumpulan projek:</strong> 4 hingga 5 murid setiap kumpulan, dibentuk pada Minggu 1 dan kekal sepanjang projek. Gunakan <a href="guru.html#alat">penjana kumpulan</a> di Sudut Guru.</li>
+<li><strong>Laman web:</strong> paparkan <a href="projek1.html">Projek 1</a> pada skrin besar untuk demonstrasi, atau minta murid membukanya pada peranti untuk simulasi kendiri. Kemajuan disimpan dalam pelayar murid sahaja.</li>
+</ul>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-1"><span class="sp-tag">SP 1.1.1 • 1.1.2</span><h2>Unit 1: Teknologi dan kelestarian (Minggu 2)</h2>
+<div class="lead-p"><p>Murid memahami bahawa kerja baik pulih ialah amalan kelestarian yang dimungkinkan oleh teknologi, dan menyenaraikan amalan lestari di sekolah.</p></div>
+<h3>Objektif</h3><ul>
+<li><strong>SP 1.1.1</strong> Menerangkan maksud teknologi dan kelestarian.</li>
+<li><strong>SP 1.1.2</strong> Menyatakan amalan kelestarian di sekolah.</li>
+<li>Nota DK: maklumat dicari daripada sumber digital yang sahih; skop kelestarian ialah baik pulih.</li>
+</ul>
+<h3>Nota isi guru</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Konsep</th>
+<th>Maksud</th>
+<th>Sumber</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teknologi</td>
+<td>Penggunaan ilmu sains untuk mencipta alat, sistem atau kaedah yang menyelesaikan masalah dan memudahkan urusan harian manusia.</td>
+<td>Kamus Dewan (2010)</td>
+</tr>
+<tr>
+<td>Kelestarian</td>
+<td>Amalan memelihara dan memulihkan persekitaran secara berterusan supaya sumber digunakan dengan bijak dan berterusan.</td>
+<td>WCED (1987)</td>
+</tr>
+<tr>
+<td>Kaitan</td>
+<td>Teknologi membolehkan peralatan rosak dibaiki dan digunakan semula. Kurang barang dibuang bermakna kurang sisa, dan alam sekitar terpelihara.</td>
+<td>BT hlm. 5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Contoh amalan kelestarian di sekolah (BT hlm. 6–7):</strong></p>
+<ul>
+<li><strong>Inventori dan pelaporan kerosakan secara digital:</strong> label bernombor pada peralatan; borang rekod baik pulih.</li>
+<li><strong>Pembaikan dan pengurusan e-sisa:</strong> kelab "Doktor Gajet"; pengasingan sisa elektronik yang tidak boleh dibaiki untuk dihantar ke pusat kitar semula.</li>
+<li><strong>Inovasi dengan cetakan 3D:</strong> alat ganti ringkas; prototaip penyambung atau komponen gantian.</li>
+<li><strong>Penyelenggaraan kemudahan lestari:</strong> sistem siraman automatik dan hidroponik; peta digital kerosakan sekolah.</li>
+</ul>
+<h3>Langkah PdPc (60 minit)</h3><ol>
+<li><strong>Set induksi (10 min):</strong> Tunjukkan satu barang rosak sebenar, cth. plag pecah atau kerusi goyang. Tanya: "Buang atau baiki? Apa kesannya kepada bumi?" Kaitkan dengan 3R dan tambah R keempat, <em>Repair</em>.</li>
+<li><strong>Pencarian maklumat (15 min):</strong> Kumpulan mencari maksud <em>teknologi</em> dan <em>kelestarian</em> menggunakan enjin carian. Guru menunjukkan cara menilai kesahihan sumber: laman rasmi (.gov.my, .edu.my), pengarang dan tarikh.</li>
+<li><strong>Peta Bulatan i-Think (15 min):</strong> Kumpulan melengkapkan Peta Bulatan "Amalan kelestarian di sekolah kita". Gunakan <a href="projek1.html#pengenalan">kad imbas Pengenalan</a> di laman web untuk semakan.</li>
+<li><strong>Misi Pasukan dimulakan (15 min):</strong> Kumpulan merancang poster digital.</li>
+<li><strong>Penutup (5 min):</strong> Tiga murid rawak menyatakan satu amalan kelestarian dan kaitannya dengan baik pulih.</li>
+</ol>
+<div class="misi mt"><h4>🎯 Misi Pasukan: Cari, Fikir dan Kongsi (BT hlm. 8)</h4><ul>
+<li><strong>Tugasan:</strong> cari maksud teknologi dan kelestarian; bina poster digital amalan kelestarian di sekolah; bentangkan; muat naik ke storan awan.</li>
+<li><strong>Produk:</strong> satu poster digital setiap kumpulan (cth. Canva), dengan sumber rujukan dinyatakan.</li>
+<li><strong>Cadangan tambahan:</strong> murid meninjau kawasan sekolah dan mengambil gambar satu amalan lestari yang sedia ada.</li>
+</ul></div>
+<div class="card lk mt"><h3>📝 Lembaran kerja 1</h3><ol>
+<li>Nyatakan maksud teknologi.</li>
+<li>Nyatakan maksud kelestarian.</li>
+<li>Terangkan kaitan antara teknologi, kelestarian dan kerja baik pulih.</li>
+<li>Senaraikan <strong>tiga</strong> amalan kelestarian yang boleh dilaksanakan di sekolah anda.</li>
+<li>Sebuah kipas meja kelas anda tidak berpusing. Pada pendapat anda, mengapakah membaikinya lebih baik daripada membuangnya? Berikan <strong>dua</strong> sebab.</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 1 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>Penggunaan ilmu sains untuk mencipta alat, sistem atau kaedah yang menyelesaikan masalah dan memudahkan urusan harian manusia.</li>
+<li>Amalan memelihara dan memulihkan persekitaran secara berterusan supaya sumber digunakan dengan bijak dan berterusan.</li>
+<li>Teknologi (pengetahuan, kemahiran, alatan dan kaedah) membolehkan peralatan rosak dibaiki dan digunakan semula. Ini mengurangkan sisa dan menjimatkan sumber, jadi menyokong kelestarian.</li>
+<li>Mana-mana tiga: label dan laporan kerosakan digital; borang rekod baik pulih; kelab Doktor Gajet; pengasingan e-sisa; cetakan 3D alat ganti; penyelenggaraan sistem siraman atau hidroponik; peta digital kerosakan.</li>
+<li>Mana-mana dua: mengurangkan sisa elektronik; menjimatkan kos membeli baharu; menjimatkan sumber bahan mentah dan tenaga pembuatan; murid memperoleh kemahiran.</li>
+</ol></div></details>
+<h3>Pentaksiran</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Murid menyatakan amalan kelestarian di sekolah</td>
+<td>Soal jawab, Peta Bulatan</td>
+<td>TP1</td>
+</tr>
+<tr>
+<td>Murid menerangkan maksud teknologi dan kelestarian dengan contoh</td>
+<td>Lembaran kerja 1, pembentangan poster</td>
+<td>TP2</td>
+</tr>
+</tbody>
+</table></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-2"><span class="sp-tag">SP 1.1.3 • 1.1.4 • 1.1.5</span><h2>Unit 2: Borang digital, rekod dan analisis data kerosakan (Minggu 3–4)</h2>
+<div class="lead-p"><p>Murid membina borang digital, merekod kerosakan sebenar di sekolah melalui kajian lapangan, kemudian menganalisis data itu dalam hamparan elektronik untuk memilih kerosakan yang akan dibaik pulih.</p></div>
+<h3>Objektif</h3><ul>
+<li><strong>SP 1.1.3</strong> Menghasilkan borang digital data kerosakan peralatan (i) elektrik (ii) perpaipan (iii) perabot.</li>
+<li><strong>SP 1.1.4</strong> Merekod data kerosakan peralatan (i) elektrik (ii) perpaipan (iii) perabot.</li>
+<li><strong>SP 1.1.5</strong> Menganalisis data kerosakan peralatan (i) elektrik (ii) perpaipan (iii) perabot.</li>
+<li>Nota DK: kajian lapangan boleh dilaksanakan; analisis boleh menggunakan hamparan elektronik.</li>
+</ul>
+<h3>Nota isi guru</h3><p><strong>Tiga langkah mengenal pasti kerosakan (BT hlm. 9):</strong> <strong>Lihat</strong> (periksa keadaan fizikal), <strong>Nilai</strong> (kenal pasti kerosakan), <strong>Lapor</strong> (catat pemerhatian).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bidang</th>
+<th>Contoh kerosakan (BT hlm. 10–11)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elektrik</td>
+<td>Kabel terkoyak dan wayar terdedah; bau hangit atau kesan gelap pada plag 3 pin; suis longgar atau tidak berfungsi</td>
+</tr>
+<tr>
+<td>Perpaipan</td>
+<td>Air menitis berterusan daripada pili; singki tersumbat; paip bocor</td>
+</tr>
+<tr>
+<td>Perabot</td>
+<td>Kerusi bergoyang; kaki meja patah; engsel pintu rosak</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ciri borang digital yang baik (Jabatan Digital Negara, 2024):</strong> medan wajib untuk maklumat penting; boleh muat naik gambar; selamat (tidak meminta maklumat peribadi); mudah diakses; bahasa jelas; susun atur ringkas.</p>
+<p><strong>Kelebihan borang digital (MAMPU, 2023):</strong> kecekapan maklumat (kurang kesilapan dan kehilangan data); akses pantas daripada pelbagai peranti; jejak audit (memantau status pembaikan); sokongan kelestarian (kurang kertas).</p>
+<p><strong>Kandungan borang (DK dan BT hlm. 15):</strong> nama murid atau kumpulan; jenis peralatan; fungsi peralatan; jenis kerosakan; lokasi; bilangan kerosakan; tahap kerosakan (ringan, sederhana, teruk); bukti bergambar; cadangan baik pulih; tarikh dan masa laporan. Templat penuh dalam <a href="#lampiran">Lampiran B</a>.</p>
+<p><strong>Langkah analisis (BT hlm. 16):</strong> pindahkan respons borang ke hamparan elektronik; susun dan semak data supaya tiada maklumat tidak lengkap; persembahkan dalam carta yang sesuai.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Soalan analisis</th>
+<th>Carta yang sesuai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bidang manakah paling banyak rosak?</td>
+<td>Carta palang (kategori)</td>
+</tr>
+<tr>
+<td>Lokasi manakah paling banyak kerosakan?</td>
+<td>Carta palang (lokasi)</td>
+</tr>
+<tr>
+<td>Berapakah peratus setiap tahap kerosakan?</td>
+<td>Carta pai</td>
+</tr>
+<tr>
+<td>Jenis kerosakan apakah paling kerap?</td>
+<td>Carta pai atau palang</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kepentingan hasil analisis (BT hlm. 17):</strong> mengetahui kerosakan paling kerap dan yang memerlukan tindakan segera; memilih kerosakan yang dibaiki dahulu berdasarkan risiko, keselamatan dan kekerapan; memudahkan penyediaan bahan, alatan, kos dan tempoh masa.</p>
+<h3>Langkah PdPc</h3><p><strong>Minggu 3: Membina borang digital (60 minit)</strong></p>
+<ol>
+<li><strong>Set induksi (10 min):</strong> Murid bermain <a href="projek1.html#detektif">Detektif Kerosakan</a> di laman web: cari 10 kerosakan dalam bengkel maya menggunakan Lihat, Nilai, Lapor.</li>
+<li><strong>Think-Pair-Share (10 min):</strong> "Apakah maklumat yang perlu ada dalam laporan kerosakan supaya juruteknik boleh terus membaikinya?"</li>
+<li><strong>Demonstrasi guru (10 min):</strong> Bina satu borang ringkas dalam Google Forms: soalan pilihan (kategori, tahap), soalan wajib, muat naik fail. Tunjukkan contoh borang BT hlm. 13.</li>
+<li><strong>Misi Pasukan, bahagian A (25 min):</strong> Kumpulan membina borang sendiri.</li>
+<li><strong>Penutup (5 min):</strong> Kumpulan bertukar pautan dan menguji borang rakan; semak ciri borang yang baik.</li>
+</ol>
+<p><strong>Minggu 4: Kajian lapangan dan analisis (60 minit)</strong></p>
+<ol>
+<li><strong>Taklimat keselamatan (5 min):</strong> kawasan yang dibenarkan, jangan sentuh peralatan rosak, ambil gambar sahaja.</li>
+<li><strong>Kajian lapangan (25 min):</strong> Setiap kumpulan meninjau zon yang ditetapkan dan merekod sekurang-kurangnya <strong>tiga</strong> kerosakan (satu setiap bidang) dalam borang.</li>
+<li><strong>Analisis (20 min):</strong> Pindahkan respons ke Google Sheets; bina dua carta. Rujuk <a href="projek1.html#analisis">Analisis Data</a> di laman web sebagai contoh.</li>
+<li><strong>Gallery Walk (10 min):</strong> Kumpulan mempamerkan carta dan rumusan; kumpulan lain memberi satu maklum balas.</li>
+</ol>
+<div class="misi mt"><h4>🎯 Misi Pasukan</h4><ul>
+<li><strong>Borang Digital Data Kerosakan (BT hlm. 15):</strong> hasilkan borang dengan kandungan cadangan; jalankan pemerhatian elektrik, perpaipan dan perabot; rekod dalam borang. <strong>Produk:</strong> pautan borang dan sekurang-kurangnya tiga respons.</li>
+<li><strong>Dapatan Analisis (BT hlm. 17):</strong> analisis data; hasilkan carta dalam hamparan elektronik; rumuskan jenis peralatan, jenis kerosakan, lokasi, bilangan, tahap dan cadangan baik pulih; kongsi dalam ruang digital. <strong>Produk:</strong> hamparan dengan carta dan perenggan rumusan.</li>
+</ul></div>
+<div class="card lk mt"><h3>📝 Lembaran kerja 2</h3><ol>
+<li>Nyatakan <strong>tiga</strong> langkah mengenal pasti kerosakan.</li>
+<li>Berikan <strong>satu</strong> contoh kerosakan bagi setiap bidang: elektrik, perpaipan dan perabot.</li>
+<li>Senaraikan <strong>empat</strong> ciri borang digital yang baik.</li>
+<li>Mengapakah borang digital data kerosakan tidak patut meminta nombor kad pengenalan murid?</li>
+<li>Data kumpulan anda menunjukkan: Elektrik 6, Perpaipan 3, Perabot 8 kerosakan. (a) Lukis carta palang. (b) Bidang manakah perlu diberi keutamaan? Berikan justifikasi.</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 2 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>Lihat (periksa keadaan fizikal), Nilai (kenal pasti kerosakan), Lapor (catat pemerhatian).</li>
+<li>Elektrik: kabel terkoyak, plag hangit, suis longgar. Perpaipan: pili menitis, singki tersumbat, paip bocor. Perabot: kerusi goyang, kaki meja patah, engsel rosak.</li>
+<li>Mana-mana empat: medan wajib; muat naik gambar; selamat tanpa maklumat peribadi; mudah diakses; bahasa jelas; susun atur ringkas.</li>
+<li>Maklumat itu tidak diperlukan untuk membaiki kerosakan; meminta maklumat peribadi menjejaskan keselamatan dan privasi data.</li>
+<li>(a) Tiga palang berlabel, paksi Y "Bilangan kerosakan". (b) Terima jawapan yang berjustifikasi: perabot paling kerap (8); <strong>atau</strong> elektrik walaupun 6, kerana risiko keselamatan (renjatan, kebakaran) paling tinggi. Kriteria: risiko, keselamatan, kekerapan.</li>
+</ol></div></details>
+<h3>Pentaksiran</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Borang digital lengkap mengikut kandungan cadangan</td>
+<td>Hasil kerja (pautan borang)</td>
+<td>TP3</td>
+</tr>
+<tr>
+<td>Data kerosakan direkod bagi tiga bidang</td>
+<td>Respons borang</td>
+<td>TP3</td>
+</tr>
+<tr>
+<td>Carta dan rumusan analisis dengan kesimpulan</td>
+<td>Hamparan, Gallery Walk</td>
+<td>TP3</td>
+</tr>
+</tbody>
+</table></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-3"><span class="sp-tag">SP 1.2.1 • 1.2.2 • 1.2.3 • 1.2.4</span><h2>Unit 3: Keselamatan, kemahiran, bahan dan alatan (Minggu 5 dan 7)</h2>
+<div class="lead-p"><p>Murid menyatakan aspek keselamatan, memilih kerosakan yang akan dibaik pulih, mengenal pasti kemahiran yang perlu dan menyenaraikan bahan serta alatan bagi setiap bidang.</p></div>
+<h3>Objektif</h3><ul>
+<li><strong>SP 1.2.1</strong> Menyatakan aspek keselamatan semasa kerja baik pulih peralatan (i) elektrik (ii) perpaipan (iii) perabot.</li>
+<li><strong>SP 1.2.2</strong> Menyatakan kerosakan yang perlu dibaik pulih pada peralatan (i) elektrik (ii) perpaipan (iii) perabot.</li>
+<li><strong>SP 1.2.3</strong> Mengenal pasti kemahiran yang diperlukan untuk kerja baik pulih peralatan (i) elektrik (ii) perpaipan (iii) perabot.</li>
+<li><strong>SP 1.2.4</strong> Menyenaraikan bahan dan alatan yang diperlukan untuk kerja baik pulih peralatan (i) elektrik (ii) perpaipan (iii) perabot.</li>
+</ul>
+<h3>Nota isi guru: keselamatan (BT hlm. 18–21)</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Perkara utama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diri</td>
+<td>Pakaian kerja kemas; PPE (gogal, sarung tangan, apron, kasut bertutup bertapak getah); tidak bergurau; tangan kering sebelum menyentuh komponen elektrik; postur kerja betul</td>
+</tr>
+<tr>
+<td>Alat</td>
+<td>Guna mengikut fungsi; pastikan alat dalam keadaan baik; alat berpenebat untuk kerja elektrik; simpan di tempat betul; asingkan dan laporkan alat rosak</td>
+</tr>
+<tr>
+<td>Bengkel</td>
+<td>Bersih dan tersusun; laluan kecemasan tidak dihalang; pencahayaan dan pengudaraan baik; peti pertolongan cemas dan alat pemadam api; patuhi peraturan dan arahan guru</td>
+</tr>
+<tr>
+<td>Elektrik</td>
+<td>Putuskan bekalan elektrik dahulu; periksa kabel, penebat dan tamatan; sambung wayar hidup, neutral dan bumi pada tamatan betul; guna pemutar skru berpenebat; uji plag selepas kerja; elak sentuh konduktor terdedah</td>
+</tr>
+<tr>
+<td>Perpaipan</td>
+<td>Tutup bekalan air dahulu; pastikan lantai tidak licin; guna playar cengkam seribu dan pita PTFE; ketatkan sambungan mengikut spesifikasi; uji kebocoran; elak daya berlebihan</td>
+</tr>
+<tr>
+<td>Perabot</td>
+<td>Pastikan meja kerja stabil; guna tukul, sepana dan pemutar skru dengan betul; pakai sarung tangan; kendalikan paku dan skru dengan cermat; periksa kestabilan selepas kerja; buang sisa dengan selamat</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Nota isi guru: kemahiran (BT hlm. 23–24)</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bidang</th>
+<th>Kemahiran</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elektrik</td>
+<td>Mengenal pasti komponen; menyambung wayar dengan selamat; menggantikan komponen rosak; menguji kehadiran arus; membaik pulih plag 3 pin</td>
+</tr>
+<tr>
+<td>Perpaipan</td>
+<td>Membaiki perangkap singki; menyambung dan membaiki paip bocor; membaiki tangki simbah; menggunakan pemotong paip; menguji kebocoran dan aliran; membaiki pili singki</td>
+</tr>
+<tr>
+<td>Perabot</td>
+<td>Mengukur dan menanda; memotong bahan; menyambung atau menampal bahagian patah; menguji kestabilan dan fungsi; mengecat atau mengemas permukaan</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kemahiran yang betul menjadikan kerja lebih selamat, lebih berkesan, menjimatkan kos dan menyokong kelestarian.</p>
+<h3>Nota isi guru: bahan dan alatan (BT hlm. 26–39)</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bidang</th>
+<th>Bahan</th>
+<th>Alatan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elektrik</td>
+<td>Plag, soket, suis, fius, lampu kalimantang, wayar (hidup coklat, neutral biru, bumi hijau-kuning), terminal penyambung, pita penebat</td>
+<td>Playar gabung, pemotong sisi, pemutar skru rata dan Phillips, pena ujian, playar muncung tirus, penjalur wayar</td>
+</tr>
+<tr>
+<td>Perpaipan</td>
+<td>Paip PVC, penyambung paip, perangkap (botol, S, P), pili (berbibir, bertiang), pita PTFE, simen pelarut PVC, injap</td>
+<td>Gergaji besi, perengkuh paip, kikir separuh bulat, kunci heksagon, playar cengkam seribu, sepana boleh laras, pelocok, pembaris keluli</td>
+</tr>
+<tr>
+<td>Perabot</td>
+<td>Kayu dan papan lapis, breket, gam PVA, paku dan skru, engsel, syelek, cat</td>
+<td>Mesin gerudi tanpa wayar, ragum meja, tukul kuku kambing, tukul Warrington, apit G, sesiku L, pemutar skru, gergaji tangan, berus, kertas pasir, pahat tepi serong, gandin kayu, pita pengukur</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fokus demonstrasi (kaedah dan keselamatan dalam BT):</strong></p>
+<ul>
+<li><strong>Pena ujian:</strong> sentuh mata pena pada poin ujian dan jari telunjuk pada penutup logam belakang; lampu menyala bermakna ada arus. Jangan sentuh mata pena, pastikan tangan dan lantai kering, jangan guna pena yang retak. Dilakukan di bawah pengawasan guru.</li>
+<li><strong>Penjalur wayar:</strong> laraskan penghadang mengikut panjang penebat, masukkan wayar, tekan pemegang dengan kuat dan seragam. Jangan potong dawai tembaga.</li>
+<li><strong>Pemutar skru Phillips:</strong> pegang tegak 90 darjah, mata masuk penuh ke alur, ikut arah jam untuk ketatkan.</li>
+<li><strong>Gergaji besi dan kikir separuh bulat:</strong> kunci paip dalam ragum; tekan semasa menolak, kurangkan semasa menarik; kikir sehingga tiada gerigis.</li>
+<li><strong>Gergaji tangan, tukul kuku kambing dan mesin gerudi:</strong> tanda dengan sesiku L; jauhkan jari dari laluan; mata gerudi panas selepas digunakan; ikat rambut.</li>
+</ul>
+<h3>Langkah PdPc</h3><p><strong>Minggu 5: Detektif Keselamatan (60 minit)</strong></p>
+<ol>
+<li><strong>Set induksi (10 min):</strong> Tayang sebuah keratan berita kemalangan renjatan elektrik di rumah. Tanya: "Apakah satu langkah yang boleh mengelakkannya?"</li>
+<li><strong>Simulasi (10 min):</strong> Murid melengkapkan <a href="projek1.html#keselamatan">Keselamatan (PPE)</a> di laman web: pakaikan PPE yang betul.</li>
+<li><strong>Hot Seat (15 min):</strong> Seorang wakil kumpulan duduk di "kerusi panas" dan menjawab soalan keselamatan bagi satu bidang yang dicabut secara rawak.</li>
+<li><strong>Misi Pasukan (20 min):</strong> Berdasarkan analisis Unit 2, kumpulan memilih satu kerosakan bagi setiap bidang dan menyenaraikan ciri keselamatannya dalam slaid digital.</li>
+<li><strong>Penutup (5 min):</strong> Ikrar keselamatan bengkel kelas.</li>
+</ol>
+<p><strong>Minggu 7: Kompas Kemahiran dan Kit Alatan (60 minit)</strong></p>
+<ol>
+<li><strong>Set induksi (5 min):</strong> Tunjukkan lima alatan sebenar dan tanya nama serta fungsinya.</li>
+<li><strong>Jigsaw (25 min):</strong> Kumpulan asal dipecahkan kepada tiga kumpulan pakar (elektrik, perpaipan, perabot). Setiap kumpulan pakar mengkaji kemahiran, bahan dan alatan bidangnya menggunakan BT dan <a href="projek1.html#alatan">Kit Alatan</a>, kemudian kembali mengajar kumpulan asal.</li>
+<li><strong>Demonstrasi guru (15 min):</strong> Pena ujian dan penjalur wayar. Murid kemudian mencuba <a href="projek1.html#penaujian">Pena Ujian</a> maya.</li>
+<li><strong>Misi Pasukan (10 min):</strong> Kumpulan melengkapkan jadual kemahiran, bahan dan alatan bagi tiga kerosakan pilihan.</li>
+<li><strong>Penutup (5 min):</strong> Kuiz pantas "Alat apakah ini?" menggunakan gambar.</li>
+</ol>
+<div class="misi mt"><h4>🎯 Misi Pasukan</h4><ul>
+<li><strong>Detektif Keselamatan (BT hlm. 22):</strong> kenal pasti kerosakan elektrik, perpaipan dan perabot yang perlu dibaik pulih; senaraikan ciri keselamatan; bentang dalam slaid digital; kongsi. <strong>Produk:</strong> slaid digital.</li>
+<li><strong>Kompas Kemahiran: Navigasi Baik Pulih (BT hlm. 25):</strong> kenal pasti kemahiran bagi kerosakan pilihan; bentang dalam slaid; kongsi. <strong>Produk:</strong> slaid digital berserta jadual bahan dan alatan.</li>
+</ul></div>
+<div class="card lk mt"><h3>📝 Lembaran kerja 3</h3><ol>
+<li>Senaraikan <strong>empat</strong> peralatan perlindungan diri (PPE).</li>
+<li>Nyatakan <strong>satu</strong> langkah keselamatan yang mesti dibuat <strong>sebelum</strong> memulakan kerja baik pulih (a) elektrik (b) perpaipan.</li>
+<li>Padankan alat dengan fungsinya: (a) penjalur wayar (b) pena ujian (c) kikir separuh bulat (d) apit G. Fungsi: (i) melicinkan tepi paip (ii) menanggalkan penebat wayar (iii) mencengkam bahan kerja (iv) menguji kehadiran arus.</li>
+<li>Nyatakan warna wayar hidup, neutral dan bumi.</li>
+<li>Nyatakan <strong>dua</strong> kemahiran yang diperlukan untuk membaiki paip PVC yang bocor.</li>
+<li>Mengapakah pita PTFE digunakan pada sambungan paip berulir?</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 3 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>Mana-mana empat: gogal keselamatan, sarung tangan, apron, kasut bertutup bertapak getah.</li>
+<li>(a) Putuskan bekalan elektrik atau cabut plag. (b) Tutup bekalan air atau injap utama.</li>
+<li>(a) ii (b) iv (c) i (d) iii.</li>
+<li>Hidup: coklat. Neutral: biru. Bumi: hijau-kuning.</li>
+<li>Mana-mana dua: menggunakan alat pemotong paip; menyambung dan membaiki paip bocor; menguji kebocoran dan aliran air.</li>
+<li>Untuk mengelakkan kebocoran pada sambungan berulir.</li>
+</ol></div></details>
+<h3>Pentaksiran</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Murid menyatakan aspek keselamatan bagi tiga bidang</td>
+<td>Hot Seat, slaid Detektif Keselamatan</td>
+<td>TP1</td>
+</tr>
+<tr>
+<td>Murid menyatakan kerosakan yang dipilih untuk dibaik pulih</td>
+<td>Slaid kumpulan</td>
+<td>TP1</td>
+</tr>
+<tr>
+<td>Murid mengenal pasti kemahiran yang diperlukan</td>
+<td>Jigsaw, slaid Kompas Kemahiran</td>
+<td>TP1</td>
+</tr>
+<tr>
+<td>Murid menyenaraikan bahan dan alatan serta menerangkan fungsinya</td>
+<td>Lembaran kerja 3, kuiz alat</td>
+<td>TP2</td>
+</tr>
+</tbody>
+</table></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-4"><span class="sp-tag">SP 1.2.5 • 1.2.6</span><h2>Unit 4: Proses kerja baik pulih dan anggaran kos (Minggu 8)</h2>
+<div class="lead-p"><p>Murid menyusun langkah kerja baik pulih secara sistematik dan mengira anggaran kos bahan dalam hamparan elektronik, sebagai persediaan terakhir sebelum amali.</p></div>
+<h3>Objektif</h3><ul>
+<li><strong>SP 1.2.5</strong> Merancang proses kerja baik pulih peralatan (i) elektrik (ii) perpaipan (iii) perabot.</li>
+<li><strong>SP 1.2.6</strong> Membuat anggaran kos bahan kerja baik pulih peralatan (i) elektrik (ii) perpaipan (iii) perabot.</li>
+<li>Nota DK: anggaran kos menggunakan aplikasi hamparan elektronik.</li>
+</ul>
+<h3>Nota isi guru: merancang proses baik pulih (BT hlm. 40–41)</h3><ol>
+<li><strong>Tetapkan urutan kerja:</strong> tentukan kaedah, sediakan bahan dan alatan, laksanakan, semak hasil, kemas kawasan kerja.</li>
+<li><strong>Buat lakaran (jika perlu):</strong> bahagian rosak, komponen yang diganti, susunan pemasangan semula.</li>
+<li><strong>Tentukan kaedah mengikut kategori:</strong><ul>
+<li>Elektrik: kenal pasti kerosakan, tentukan langkah keselamatan, pilih bahan dan alatan.</li>
+<li>Perpaipan: kenal pasti kebocoran, tutup bekalan air, sediakan bahan dan alatan.</li>
+<li>Perabot: kenal pasti kerosakan, pilih bahan gantian, sediakan bahan dan alatan.</li>
+</ul>
+</li>
+<li><strong>Sediakan jadual rancangan kerja:</strong> tugasan, bahan dan alatan, anggaran masa, langkah kerja dan tip keselamatan.</li>
+<li><strong>Semak semula rancangan:</strong> bahan dan alatan lengkap, langkah dipatuhi, kawasan selamat, langkah disesuaikan dengan keadaan sebenar.</li>
+</ol>
+<p><strong>Kepentingan anggaran kos (Kementerian Kewangan Malaysia, 2018):</strong> memilih bahan sesuai dan mesra alam; mengetahui kos diperlukan; kerja lebih pantas dan kemas; elak pembaziran; menyimpan rekod untuk semakan.</p>
+<p><strong>Formula hamparan elektronik:</strong> Jumlah = Kuantiti × Kos seunit (cth. <code>=C2*D2</code>); Jumlah besar = <code>=SUM(E2:E4)</code>.</p>
+<p><strong>Contoh jadual kos (BT hlm. 44):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bil.</th>
+<th>Bahan</th>
+<th>Kuantiti</th>
+<th>Kos seunit (RM)</th>
+<th>Jumlah (RM)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Plag 3 pin 13 ampere</td>
+<td>1 unit</td>
+<td>5.00</td>
+<td>5.00</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Kabel 3 teras berpenebat PVC</td>
+<td>1 meter</td>
+<td>4.50</td>
+<td>4.50</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Jumlah</strong></td>
+<td></td>
+<td></td>
+<td><strong>9.50</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Langkah PdPc (60 minit)</h3><ol>
+<li><strong>Set induksi (5 min):</strong> Tanya: "Jika anda ada RM20 untuk membaiki tiga kerosakan, bagaimana anda memastikan wang itu cukup?"</li>
+<li><strong>Peta Alir i-Think (20 min):</strong> Kumpulan melukis Peta Alir proses baik pulih bagi satu kerosakan pilihan, termasuk tip keselamatan pada setiap langkah. Guru menyemak susunan langkah.</li>
+<li><strong>Demonstrasi hamparan (10 min):</strong> Guru membina jadual kos dengan formula darab dan SUM. Tunjukkan juga <a href="projek1.html#kos">Kalkulator Kos Bahan</a> di laman web.</li>
+<li><strong>Misi Pasukan (20 min):</strong> Kumpulan meninjau harga dalam talian atau kedai perkakasan dan membina jadual kos bagi tiga kerosakan.</li>
+<li><strong>Penutup (5 min):</strong> Kumpulan dengan anggaran paling rendah menerangkan cara mereka berjimat tanpa menjejaskan keselamatan.</li>
+</ol>
+<div class="misi mt"><h4>🎯 Misi Pasukan</h4><ul>
+<li><strong>Rancang dan Baiki (BT hlm. 42):</strong> rancang langkah membaik pulih peralatan yang dipilih dalam Unit 3; muat naik ke storan awan. <strong>Produk:</strong> Peta Alir atau jadual rancangan kerja bagi tiga bidang.</li>
+<li><strong>Bijak Kira, Jimat Berbelanja (BT hlm. 44):</strong> kenal pasti bahan; rujuk harga pasaran; bina anggaran kos dalam hamparan elektronik; muat naik. <strong>Produk:</strong> fail hamparan dengan formula.</li>
+</ul></div>
+<div class="card lk mt"><h3>📝 Lembaran kerja 4</h3><ol>
+<li>Susun langkah berikut mengikut urutan yang betul: (a) semak hasil kerja (b) sediakan bahan dan alatan (c) kemas kawasan kerja (d) tentukan kaedah baik pulih (e) laksanakan kerja baik pulih.</li>
+<li>Nyatakan <strong>empat</strong> perkara yang perlu ada dalam jadual rancangan kerja.</li>
+<li>Lengkapkan jadual kos berikut (harga andaian untuk latihan):</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bil.</th>
+<th>Bahan</th>
+<th>Kuantiti</th>
+<th>Kos seunit (RM)</th>
+<th>Jumlah (RM)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Paip PVC 20 mm</td>
+<td>1 meter</td>
+<td>3.20</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Soket penyambung PVC 20 mm</td>
+<td>2 unit</td>
+<td>0.80</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Simen pelarut PVC</td>
+<td>1 tin</td>
+<td>6.50</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Jumlah</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ol start="4">
+<li>Tulis formula hamparan elektronik untuk mengira jumlah besar jika nilai jumlah berada dalam sel E2 hingga E4.</li>
+<li>Nyatakan <strong>dua</strong> kepentingan membuat anggaran kos sebelum kerja baik pulih.</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 4 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>(d), (b), (e), (a), (c).</li>
+<li>Tugasan; bahan dan alatan; anggaran masa; langkah kerja dan tip keselamatan.</li>
+<li>3.20; 1.60; 6.50; jumlah RM11.30.</li>
+<li><code>=SUM(E2:E4)</code></li>
+<li>Mana-mana dua: memilih bahan sesuai dan mesra alam; mengetahui kos; kerja lebih pantas dan kemas; elak pembaziran; menyimpan rekod.</li>
+</ol></div></details>
+<h3>Pentaksiran</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Langkah proses baik pulih disusun dengan betul dan lengkap dengan tip keselamatan</td>
+<td>Peta Alir, jadual rancangan kerja</td>
+<td>TP3</td>
+</tr>
+<tr>
+<td>Anggaran kos dikira dengan tepat menggunakan formula</td>
+<td>Fail hamparan elektronik</td>
+<td>TP3</td>
+</tr>
+</tbody>
+</table></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-5"><span class="sp-tag">SP 1.3.1 • 1.3.2 • 1.3.3</span><h2>Unit 5: Membaik pulih, menguji dan menilai (Minggu 9–12)</h2>
+<div class="lead-p"><p>Murid membaik pulih plag 3 pin, paip PVC dan meja murid pada set simulasi, menguji setiap satu mengikut prosedur keselamatan, kemudian menilai dan merumus hasilnya dengan senarai semak kefungsian.</p></div>
+<h3>Objektif</h3><ul>
+<li><strong>SP 1.3.1</strong> Membaik pulih kerosakan peralatan (i) elektrik (ii) perpaipan (iii) perabot.</li>
+<li><strong>SP 1.3.2</strong> Menguji peralatan elektrik, perpaipan dan perabot yang telah dibaik pulih mengikut prosedur keselamatan.</li>
+<li><strong>SP 1.3.3</strong> Membuat penilaian dan rumusan baik pulih peralatan (i) elektrik (ii) perpaipan (iii) perabot.</li>
+<li>Nota DK: kerja baik pulih dan pengujian dibuat ke atas set simulasi, iaitu peralatan atau komponen latihan yang disediakan di bengkel.</li>
+</ul>
+<h3>Nota isi guru: tujuh aturan proses baik pulih (BT hlm. 45)</h3><ol>
+<li><strong>Kenal pasti punca kerosakan:</strong> cari bahagian rosak dan fahami mengapa ia tidak berfungsi.</li>
+<li><strong>Kenal pasti prosedur keselamatan:</strong> pakai PPE, pastikan tempat kerja selamat.</li>
+<li><strong>Kenal pasti bahan dan alatan:</strong> sediakan mengikut jenis kerosakan.</li>
+<li><strong>Baik pulih kerosakan:</strong> betulkan atau tukar bahagian rosak.</li>
+<li><strong>Kemasan:</strong> bersihkan kotoran dan sisa kerja supaya tahan lebih lama.</li>
+<li><strong>Ujian kefungsian:</strong> pastikan alatan berfungsi semula dan selamat.</li>
+<li><strong>Penilaian dan rumusan:</strong> semakan terakhir dan kesimpulan sama ada kerja berjaya.</li>
+</ol>
+<h3>Amali A: Penyelamat Arus, plag 3 pin (Minggu 9, BT hlm. 46–47)</h3><p><strong>Prosedur keselamatan:</strong> matikan suis utama; cabut plag sepenuhnya daripada soket; guna alatan berpenebat yang sempurna.</p>
+<p><strong>Langkah kerja:</strong></p>
+<ol>
+<li>Buat potongan pada penebat luar kabel tiga teras dengan berhati-hati.</li>
+<li>Tanggalkan penebat luar untuk mendedahkan tiga wayar.</li>
+<li>Kupas sedikit penebat hujung setiap wayar dengan penjalur wayar.</li>
+<li>Pintalkan dawai tembaga yang terdedah dengan kemas.</li>
+<li>Buka penutup plag.</li>
+<li>Sambungkan setiap wayar pada tamatan yang betul: <strong>bumi (hijau-kuning) di atas, hidup (coklat) ke tamatan berfius di kanan, neutral (biru) di kiri</strong>, dilihat dari belakang plag yang terbuka.</li>
+<li>Ketatkan pengapit kabel dan pasang penutup plag.</li>
+<li>Uji kefungsian.</li>
+</ol>
+<p><strong>Nota guru tentang ujian:</strong> BT langkah 8 menyambung plag ke soket dinding. Untuk set simulasi, lakukan dahulu <strong>ujian keterusan</strong> dengan multimeter atau penguji keterusan (setiap pin ke hujung wayar yang sepadan, dan tiada sambungan antara wayar). Ujian dengan bekalan sebenar dibuat <strong>oleh guru sahaja</strong>, selepas semakan visual. Murid boleh berlatih susun wayar dahulu dalam <a href="projek1.html#plag">simulasi Plag 3 Pin</a>.</p>
+<h3>Amali B: Aliran Sempurna, paip PVC (Minggu 10, BT hlm. 48–49)</h3><p><strong>Prosedur keselamatan:</strong> tutup injap utama; keringkan lantai dengan segera; pastikan pengudaraan baik semasa menggunakan simen pelarut PVC.</p>
+<p><strong>Langkah kerja:</strong></p>
+<ol>
+<li>Tandakan bahagian paip yang bocor dan perlu dipotong.</li>
+<li>Potong dan keluarkan bahagian paip yang bocor.</li>
+<li>Ukur dan potong paip baharu mengikut panjang yang diperlukan.</li>
+<li>Ratakan tepi potongan dan buang gerigis dengan kikir separuh bulat.</li>
+<li>Sapukan simen pelarut PVC pada permukaan sambungan.</li>
+<li>Pasangkan soket penyambung pada kedua-dua hujung paip baharu.</li>
+<li>Sambungkan paip baharu pada paip lama.</li>
+<li>Buka bekalan air dan periksa sambungan; pastikan tiada kebocoran.</li>
+</ol>
+<p><strong>Nota guru:</strong> biarkan simen pelarut mengeras mengikut masa yang dinyatakan pada tin sebelum ujian air. Simulasi: <a href="projek1.html#paip">Paip PVC</a>.</p>
+<h3>Amali C: Wira Papan, meja murid (Minggu 11, BT hlm. 50–51)</h3><p><strong>Prosedur keselamatan:</strong> pakai gogal keselamatan (habuk kayu); guna pemutar skru atau gerudi dengan betul; sapu syelek atau cat di kawasan terbuka.</p>
+<p><strong>Langkah kerja:</strong></p>
+<ol>
+<li>Tanggalkan skru dan papan lama dengan pemutar skru.</li>
+<li>Ukur dan tanda papan baharu mengikut ukuran papan asal.</li>
+<li>Potong papan baharu mengikut tanda.</li>
+<li>Buat lubang pandu untuk skru.</li>
+<li>Pasang papan baharu menggunakan skru.</li>
+<li>Isi lubang skru dengan dempul kayu dan biarkan kering.</li>
+<li>Gosok permukaan dan tepi papan dengan kertas pasir sehingga licin.</li>
+<li>Sapu syelek dan biarkan kering.</li>
+<li>Periksa kerataan dan kestabilan meja.</li>
+</ol>
+<p><strong>Nota guru:</strong> syelek dan dempul memerlukan masa kering; rancang supaya langkah 6 hingga 8 boleh disambung pada waktu berikutnya. Simulasi: <a href="projek1.html#meja">Meja Murid</a>.</p>
+<h3>Pengurusan amali</h3><ul>
+<li><strong>Model stesen (cadangan):</strong> jika set simulasi terhad, jalankan tiga stesen serentak dan putarkan kumpulan pada Minggu 9 hingga 11. Kumpulan yang belum ke stesen bengkel melakukan simulasi laman web dan menyiapkan rancangan kerja.</li>
+<li><strong>Peranan dalam kumpulan:</strong> ketua kerja, pegawai keselamatan (menyemak PPE dan senarai semak), jurugambar (bukti sebelum, semasa, selepas untuk laporan), pencatat masa dan kos.</li>
+<li><strong>Kebenaran mula kerja:</strong> guru menandatangani senarai semak keselamatan kumpulan (<a href="#lampiran">Lampiran A</a>) sebelum alat diedarkan.</li>
+</ul>
+<h3>Minggu 12: Bijak Menilai, Keputusan Dicapai (BT hlm. 52–53)</h3><p><strong>Tujuan penilaian dan rumusan:</strong> menentukan keberkesanan baik pulih; memastikan keselamatan pengguna; mengenal pasti kelemahan atau kesilapan; memberi panduan penyelenggaraan masa hadapan; merekod hasil kerja.</p>
+<p><strong>Langkah PdPc (60 minit):</strong></p>
+<ol>
+<li><strong>Set induksi (10 min):</strong> Teka-teki "Laporan Saksi Tersilap Kata" (BT hlm. 59): seseorang memasang wayar cerek dengan betul tetapi membalut fius dengan kerajang aluminium supaya cerek lebih panas. Apakah kesilapannya?</li>
+<li><strong>Ujian kefungsian (20 min):</strong> Kumpulan menguji ketiga-tiga hasil kerja: ujian keterusan plag, ujian kebocoran paip, ujian kestabilan dan kerataan meja.</li>
+<li><strong>Senarai semak kefungsian (15 min):</strong> Kumpulan membina senarai semak sendiri dan menulis rumusan bagi setiap bidang.</li>
+<li><strong>Two Stay Two Stray (10 min):</strong> Dua ahli kekal menerangkan hasil; dua ahli melawat kumpulan lain dan membawa balik satu idea penambahbaikan.</li>
+<li><strong>Penutup (5 min):</strong> Muat naik senarai semak ke storan awan.</li>
+</ol>
+<p><strong>Contoh senarai semak kefungsian:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bil.</th>
+<th>Aspek baik pulih</th>
+<th>Ya</th>
+<th>Tidak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Setiap wayar disambung pada tamatan yang betul</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Ujian keterusan lulus; tiada litar pintas antara wayar</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Pengapit kabel memegang penebat luar, bukan wayar dalam</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Tiada kebocoran pada sambungan selepas air dialirkan</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Tepi potongan licin dan paip lurus</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>M1</td>
+<td>Meja stabil, tidak bergoyang</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Permukaan rata, licin dan berkemasan syelek</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="card lk mt"><h3>📝 Lembaran kerja 5</h3><ol>
+<li>Nyatakan <strong>tujuh</strong> aturan proses baik pulih mengikut urutan.</li>
+<li>Nyatakan tamatan bagi wayar (a) coklat (b) biru (c) hijau-kuning dalam plag 3 pin.</li>
+<li>Mengapakah tepi paip PVC perlu dikikir sebelum disambung?</li>
+<li>Mengapakah lubang pandu dibuat sebelum memasang skru pada papan meja?</li>
+<li>Terangkan bahaya membalut fius dengan kerajang aluminium.</li>
+<li>Selepas dibaiki, sambungan paip masih menitis. Cadangkan <strong>dua</strong> punca yang mungkin dan tindakan pembetulannya.</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 5 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>Kenal pasti punca kerosakan; kenal pasti prosedur keselamatan; kenal pasti bahan dan alatan; baik pulih kerosakan; kemasan; ujian kefungsian; penilaian dan rumusan.</li>
+<li>(a) Tamatan hidup, berfius (b) tamatan neutral (c) tamatan bumi.</li>
+<li>Untuk membuang gerigis supaya sambungan rapat dan kedap air, serta tidak mencederakan tangan.</li>
+<li>Untuk memandu skru masuk lurus dan mengelakkan kayu retak atau terbelah.</li>
+<li>Fius tidak lagi putus apabila arus berlebihan; wayar boleh menjadi terlalu panas dan menyebabkan kebakaran atau kerosakan peralatan.</li>
+<li>Mana-mana dua: simen pelarut tidak cukup atau tidak rata (sapu semula pada sambungan baharu); simen belum kering sebelum air dibuka (tunggu masa pengerasan); tepi potongan tidak rata (kikir dan sambung semula); paip tidak dimasukkan sepenuhnya ke dalam soket (potong dan sambung semula).</li>
+</ol></div></details>
+<h3>Pentaksiran</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Membaik pulih plag, paip dan meja mengikut prosedur yang betul</td>
+<td>Pemerhatian amali, gambar proses</td>
+<td>TP3</td>
+</tr>
+<tr>
+<td>Menguji hasil baik pulih mengikut prosedur keselamatan</td>
+<td>Pemerhatian, senarai semak kefungsian</td>
+<td>TP3</td>
+</tr>
+<tr>
+<td>Membuat penilaian dan rumusan dengan justifikasi</td>
+<td>Rumusan bertulis, Two Stay Two Stray</td>
+<td>TP4</td>
+</tr>
+</tbody>
+</table></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-6"><span class="sp-tag">SP 1.4.1 • 1.5.1</span><h2>Unit 6: Inovasi dengan AI dan pelaporan (Minggu 13–14)</h2>
+<div class="lead-p"><p>Murid menggunakan aplikasi AI secara beretika untuk mencadangkan inovasi produk, membentangkannya untuk maklum balas, kemudian menghasilkan laporan kerja baik pulih yang lengkap dan memuat naiknya ke storan awan.</p></div>
+<h3>Objektif</h3><ul>
+<li><strong>SP 1.4.1</strong> Mencadangkan inovasi untuk meningkatkan fungsi produk, sama ada dalam bidang elektrik, perpaipan atau perabot.</li>
+<li><strong>SP 1.5.1</strong> Menghasilkan laporan kerja baik pulih peralatan (i) elektrik (ii) perpaipan (iii) perabot.</li>
+<li>Nota DK: maklumat inovasi diperoleh daripada aplikasi AI yang sesuai dan beretika; pembentangan dan maklum balas boleh secara bersemuka atau dalam talian; inovasi gabungan bidang amat digalakkan; laporan menggunakan pemprosesan kata dan dimuat naik ke storan awan.</li>
+</ul>
+<h3>Nota isi guru: inovasi (BT hlm. 54–55)</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bidang</th>
+<th>Contoh inovasi</th>
+<th>Ciri tambahan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Perpaipan</td>
+<td>Pili pintar jimat air</td>
+<td>Sensor gerakan tanpa sentuh; penapis mini; aerator mengurangkan penggunaan air</td>
+</tr>
+<tr>
+<td>Elektrik</td>
+<td>Soket pelbagai bentuk modular</td>
+<td>Pelbagai jenis soket boleh disambung dan dicabut mengikut keperluan</td>
+</tr>
+<tr>
+<td>Perabot</td>
+<td>Kerusi ergonomik bermeja</td>
+<td>Sandaran bentuk "S"; meja lipat modular; penyangkut beg</td>
+</tr>
+<tr>
+<td>Gabungan tiga bidang</td>
+<td>Sistem akuaponik dinding interaktif</td>
+<td>Elektrik: lampu tumbesaran, pam, sensor aras air ke telefon pintar. Perpaipan: paip mikro dan kitaran air. Perabot: rak bertingkat kayu dan besi</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Nota isi guru: AI dan prompt (BT hlm. 162–164)</h3><p><strong>AI membantu:</strong> menjana idea; mengumpul dan meringkaskan maklumat (perlu disemak dengan sumber sahih); simulasi dan ujian maya.</p>
+<p><strong>Etika penggunaan AI:</strong> semak maklumat dengan sumber sahih; jaga privasi (jangan masukkan maklumat peribadi); nilai hasil secara kritis; hormati kepelbagaian; kekal kreatif (AI alat bantu, bukan pengganti); bertanggungjawab terhadap hasil kerja.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Elemen prompt</th>
+<th>Contoh untuk projek ini</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peranan</td>
+<td>"Anda ialah seorang jurutera reka bentuk produk."</td>
+</tr>
+<tr>
+<td>Tugasan</td>
+<td>"Cadangkan tiga idea inovasi untuk meja murid sekolah."</td>
+</tr>
+<tr>
+<td>Konteks</td>
+<td>"Meja kami kerap rosak pada papan dan skru, dan kelas tiada ruang menyimpan beg."</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>"Bentangkan dalam jadual: idea, masalah yang diselesaikan, bahan."</td>
+</tr>
+<tr>
+<td>Batasan</td>
+<td>"Guna Bahasa Melayu, bahan murah dan selamat untuk murid 13 tahun."</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Elakkan:</strong> prompt terlalu ringkas; tidak menyatakan format; tidak menyatakan sasaran pembaca; terlalu banyak tugasan dalam satu prompt. Latih murid dengan <a href="ai.html">Misi AI</a> di laman web.</p>
+<h3>Nota isi guru: laporan (BT hlm. 56–58)</h3><p><strong>Kandungan laporan (DK):</strong> nama murid atau kumpulan; pengenalan; objektif baik pulih; senarai alat dan bahan; kos bahan; langkah baik pulih; hasil baik pulih; cabaran; cadangan inovasi; kesimpulan; lampiran (gambar, resit, dokumen berkaitan). Templat dalam <a href="#lampiran">Lampiran C</a>.</p>
+<p><strong>Ciri laporan berkualiti:</strong> bahasa ringkas dan jelas; susunan logik; pemformatan kemas (tajuk, senarai bernombor, jadual); gambar dengan keterangan; disemak sebelum dihantar.</p>
+<h3>Langkah PdPc</h3><p><strong>Minggu 13: Detektif Rekaan Baharu (60 minit)</strong></p>
+<ol>
+<li><strong>Set induksi (5 min):</strong> Tunjukkan gambar pili sensor di tandas awam. Tanya: "Masalah apa yang diselesaikan oleh rekaan ini?"</li>
+<li><strong>Bengkel prompt (15 min):</strong> Guru menunjukkan prompt lemah ("bagi idea inovasi") dan prompt lengkap lima elemen, kemudian membandingkan hasilnya.</li>
+<li><strong>Misi Pasukan (25 min):</strong> Kumpulan memilih satu bidang (atau gabungan), menulis prompt, menilai hasil AI secara kritis, dan memilih satu idea. Lakar idea dan sediakan satu slaid.</li>
+<li><strong>Gallery Walk (12 min):</strong> Kumpulan lain memberi maklum balas melalui nota lekat atau borang dalam talian: satu kekuatan, satu cadangan.</li>
+<li><strong>Penutup (3 min):</strong> Kumpulan merekod maklum balas untuk dimasukkan dalam laporan.</li>
+</ol>
+<p><strong>Minggu 14: Jejak dan Catat (60 minit)</strong></p>
+<ol>
+<li><strong>Set induksi (5 min):</strong> Paparkan contoh laporan BT hlm. 57. Murid mengenal pasti bahagian yang ada dan yang tiada berbanding senarai DK (contoh BT tiada cabaran dan cadangan inovasi).</li>
+<li><strong>Penulisan laporan (40 min):</strong> Kumpulan menulis laporan dalam Google Docs atau Microsoft Word. Agihkan bahagian kepada ahli; gunakan gambar, jadual kos dan senarai semak daripada unit terdahulu. Rujuk <a href="projek1.html#laporan">penjana laporan</a> di laman web.</li>
+<li><strong>Semakan rakan (10 min):</strong> Kumpulan bertukar laporan dan menyemak menggunakan senarai kandungan DK.</li>
+<li><strong>Penutup (5 min):</strong> Muat naik laporan ke storan awan; murid menjawab soalan refleksi diri (BT hlm. 59).</li>
+</ol>
+<div class="misi mt"><h4>🎯 Misi Pasukan</h4><ul>
+<li><strong>Detektif Rekaan Baharu (BT hlm. 55):</strong> pilih satu bidang; cadangkan inovasi dengan bantuan AI; galakkan gabungan bidang; bentang. <strong>Produk:</strong> slaid atau poster inovasi, salinan prompt yang digunakan, dan rekod maklum balas.</li>
+<li><strong>Jejak dan Catat (BT hlm. 58):</strong> sediakan laporan dengan 11 kandungan DK; muat naik. <strong>Produk:</strong> fail laporan dalam storan awan.</li>
+</ul></div>
+<div class="card lk mt"><h3>📝 Lembaran kerja 6</h3><ol>
+<li>Nyatakan <strong>lima</strong> elemen prompt yang baik.</li>
+<li>Tulis semula prompt ini supaya lengkap: "Beri idea kerusi."</li>
+<li>Nyatakan <strong>tiga</strong> etika penggunaan AI.</li>
+<li>Mengapakah murid perlu menyemak maklumat yang diberi oleh AI?</li>
+<li>Senaraikan <strong>enam</strong> kandungan laporan kerja baik pulih.</li>
+<li>Cadangkan satu inovasi yang menggabungkan sekurang-kurangnya <strong>dua</strong> bidang (elektrik, perpaipan, perabot). Terangkan fungsinya.</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 6 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>Peranan, tugasan, konteks, format, batasan.</li>
+<li>Terima prompt yang mengandungi sekurang-kurangnya empat elemen, cth. "Anda ialah pereka perabot. Cadangkan tiga idea kerusi murid yang lebih selesa dan mudah disimpan, kerana kelas kami sempit. Bentangkan dalam jadual. Guna Bahasa Melayu dan bahan yang murah."</li>
+<li>Mana-mana tiga: semak maklumat; jaga privasi; nilai hasil secara kritis; hormati kepelbagaian; kekal kreatif; bertanggungjawab.</li>
+<li>AI boleh memberi maklumat yang salah atau tidak sesuai; maklumat perlu disahkan dengan sumber sahih sebelum digunakan.</li>
+<li>Mana-mana enam daripada 11 kandungan DK.</li>
+<li>Terima jawapan munasabah yang menyatakan bidang terlibat dan fungsi, cth. meja dengan soket USB dan lampu terbina (perabot dan elektrik); sinki dengan sensor kebocoran yang menghantar amaran (perpaipan dan elektrik).</li>
+</ol></div></details>
+<h3>Pentaksiran</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cadangan inovasi kreatif dengan bantuan AI secara beretika, dibentangkan dan menerima maklum balas</td>
+<td>Pembentangan, rekod prompt, borang maklum balas</td>
+<td>TP4</td>
+</tr>
+<tr>
+<td>Laporan lengkap mengikut kandungan DK dan dimuat naik ke storan awan</td>
+<td>Fail laporan</td>
+<td>TP3</td>
+</tr>
+</tbody>
+</table></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="pbd"><h2>PBD Projek 1 (Minggu 15)</h2>
+<div class="lead-p"><p>TnD ditaksir sepenuhnya melalui PBD Projek. Rubrik rasmi bagi setiap projek terdapat dalam sistem pentaksiran guru; rubrik kerja di bawah ialah cadangan untuk mengumpul bukti sepanjang 13 minggu supaya guru boleh menentukan TP dengan yakin pada Minggu 15.</p></div>
+<h3>Tahap penguasaan umum (DK)</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>TP</th>
+<th>Pengetahuan dan kemahiran</th>
+<th>Pelaksanaan projek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TP1</td>
+<td><strong>Tahu:</strong> menyatakan sesuatu perkara dengan beradab</td>
+<td><strong>Asas:</strong> melaksanakan projek dalam situasi terkawal dengan bimbingan penuh</td>
+</tr>
+<tr>
+<td>TP2</td>
+<td><strong>Faham:</strong> menerangkan sesuatu perkara dengan beradab</td>
+<td><strong>Sederhana:</strong> melaksanakan projek dalam situasi terkawal dengan bimbingan separa</td>
+</tr>
+<tr>
+<td>TP3</td>
+<td><strong>Buat:</strong> membuat sesuatu perkara dengan beradab</td>
+<td><strong>Baik:</strong> melaksanakan projek dalam pelbagai situasi dengan bimbingan minimum</td>
+</tr>
+<tr>
+<td>TP4</td>
+<td><strong>Amal:</strong> mengamalkan perlakuan secara kreatif dan inovatif</td>
+<td><strong>Cekap:</strong> melaksanakan projek secara cekap dan berinovasi dengan bimbingan minimum</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Cadangan rubrik kerja Projek 1</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>TP1</th>
+<th>TP2</th>
+<th>TP3</th>
+<th>TP4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Konsep dan perancangan (Unit 1, 3)</td>
+<td>Menyatakan maksud dan aspek keselamatan dengan bimbingan</td>
+<td>Menerangkan maksud, keselamatan, kemahiran dan alatan dengan contoh</td>
+<td>Memilih kerosakan, kemahiran, bahan dan alatan yang sesuai secara berdikari</td>
+<td>Mewajarkan pilihan berdasarkan risiko, kos dan kelestarian</td>
+</tr>
+<tr>
+<td>Data digital (Unit 2)</td>
+<td>Mengisi borang yang disediakan</td>
+<td>Membina borang dengan sebahagian kandungan</td>
+<td>Membina borang lengkap, merekod data dan menghasilkan carta</td>
+<td>Membuat kesimpulan dan keutamaan baik pulih yang berjustifikasi daripada data</td>
+</tr>
+<tr>
+<td>Proses dan kos (Unit 4)</td>
+<td>Menyenaraikan beberapa langkah</td>
+<td>Menyusun langkah dengan beberapa kesilapan</td>
+<td>Menyusun langkah lengkap dengan tip keselamatan; kos dikira dengan formula</td>
+<td>Mencadangkan alternatif bahan yang lebih jimat atau mesra alam</td>
+</tr>
+<tr>
+<td>Amali baik pulih dan ujian (Unit 5)</td>
+<td>Melaksanakan dengan bimbingan penuh</td>
+<td>Melaksanakan dengan bimbingan separa</td>
+<td>Melaksanakan dan menguji tiga set simulasi mengikut prosedur secara berdikari</td>
+<td>Melaksanakan dengan cekap, membimbing rakan, dan menilai dengan justifikasi</td>
+</tr>
+<tr>
+<td>Inovasi dan laporan (Unit 6)</td>
+<td>Laporan separuh lengkap</td>
+<td>Laporan lengkap sebahagian besar</td>
+<td>Laporan lengkap mengikut DK dan dimuat naik</td>
+<td>Inovasi kreatif dengan AI beretika, maklum balas digunakan untuk penambahbaikan</td>
+</tr>
+<tr>
+<td>Nilai dan sikap (semua unit)</td>
+<td>Mematuhi keselamatan apabila diingatkan</td>
+<td>Mematuhi keselamatan dan bekerjasama</td>
+<td>Mematuhi keselamatan secara konsisten dan bertanggungjawab</td>
+<td>Menjadi teladan keselamatan dan etika digital dalam kumpulan</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Instrumen dan bukti</h3><ul>
+<li><strong>Pemerhatian berterusan:</strong> senarai semak amali (<a href="#lampiran">Lampiran A</a>), catatan anekdot guru.</li>
+<li><strong>Hasil kerja:</strong> poster, borang digital, hamparan analisis dan kos, slaid, senarai semak kefungsian, laporan.</li>
+<li><strong>Refleksi kendiri:</strong> soalan refleksi BT hlm. 59 (masalah, punca, tindakan, hasil; berjaya, kurang berjaya atau tidak berjaya).</li>
+<li><strong>Penilaian rakan sebaya:</strong> borang maklum balas Gallery Walk dan pembentangan.</li>
+<li><strong>Kuiz:</strong> <a href="projek1.html#kuiz">Kuiz Projek 1</a> di laman web sebagai semakan formatif.</li>
+</ul>
+<h3>Langkah PdPc Minggu 15 (60 minit)</h3><ol>
+<li><strong>Pembentangan kumpulan (40 min):</strong> setiap kumpulan 5 minit: kerosakan dipilih, hasil baik pulih, keputusan ujian, cadangan inovasi, laporan. Guna <a href="guru.html#alat">pemasa</a> di Sudut Guru.</li>
+<li><strong>Penilaian rakan sebaya (10 min):</strong> kumpulan lain menilai menggunakan borang ringkas.</li>
+<li><strong>Refleksi kendiri dan penutup (10 min):</strong> murid menjawab soalan refleksi; guru merumuskan dengan Rumusan Infografik BT hlm. 60.</li>
+</ol>
+<h3>Pemulihan dan pengayaan</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Murid</th>
+<th>Cadangan aktiviti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Belum mencapai TP3</td>
+<td>Ulang simulasi laman web (Plag 3 Pin, Paip PVC, Meja Murid) bersama rakan pembimbing; amali semula satu set simulasi dengan bimbingan guru; lengkapkan bahagian laporan yang tiada</td>
+</tr>
+<tr>
+<td>Telah mencapai TP3</td>
+<td>Bina prototaip inovasi ringkas atau model 3D; bantu guru sebagai jurulatih rakan sebaya di stesen amali</td>
+</tr>
+<tr>
+<td>Telah mencapai TP4</td>
+<td>Sediakan cadangan program baik pulih sekolah (cth. kelab Doktor Gajet) berdasarkan data Unit 2 untuk dibentangkan kepada pentadbir</td>
+</tr>
+</tbody>
+</table></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="lampiran"><h2>Lampiran</h2>
+<div class="lead-p"></div>
+<div class="card mt"><h3>Lampiran A: Senarai semak keselamatan sebelum amali</h3><p>Diisi oleh pegawai keselamatan kumpulan dan ditandatangani guru sebelum alat diedarkan.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bil.</th>
+<th>Perkara</th>
+<th>Ya</th>
+<th>Tidak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Semua ahli memakai kasut bertutup bertapak getah</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gogal, sarung tangan dan apron dipakai mengikut keperluan</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Rambut panjang diikat; tiada pakaian longgar atau barang kemas</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tangan kering; lantai kawasan kerja kering</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Alatan diperiksa: tiada retak, penebat sempurna, mata tidak haus</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Elektrik: set simulasi tidak disambung ke bekalan</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Perpaipan: injap bekalan air ditutup; ruang berudara untuk simen pelarut</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Perabot: bahan kerja dikunci dalam ragum atau apit G; meja kerja stabil</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Laluan kecemasan tidak dihalang; lokasi peti pertolongan cemas dan alat pemadam api diketahui</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Semua ahli faham langkah kerja dan peranan masing-masing</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Tandatangan guru: ________________ Tarikh: ____________</p></div>
+<div class="card mt"><h3>Lampiran B: Templat borang digital data kerosakan</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bahagian</th>
+<th>Medan</th>
+<th>Jenis soalan</th>
+<th>Wajib</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: Maklumat umum</td>
+<td>Kelas</td>
+<td>Jawapan pendek</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>A: Maklumat umum</td>
+<td>Nama kumpulan</td>
+<td>Jawapan pendek</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>A: Maklumat umum</td>
+<td>Tarikh dan masa laporan</td>
+<td>Tarikh dan masa</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>B: Maklumat kerosakan</td>
+<td>Kategori (elektrik, perpaipan, perabot)</td>
+<td>Pilihan berganda</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>B: Maklumat kerosakan</td>
+<td>Jenis peralatan (plag, soket, lampu, kipas, pili, paip, tangki simbah, meja, kerusi, pintu, lain-lain)</td>
+<td>Pilihan berganda</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>B: Maklumat kerosakan</td>
+<td>Fungsi peralatan</td>
+<td>Jawapan pendek</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>B: Maklumat kerosakan</td>
+<td>Jenis kerosakan (retak/calar, longgar, tersumbat, bocor, bahagian patah atau hilang, tidak berfungsi, lain-lain)</td>
+<td>Kotak semak</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>B: Maklumat kerosakan</td>
+<td>Lokasi kerosakan</td>
+<td>Jawapan pendek atau senarai juntai bawah</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>B: Maklumat kerosakan</td>
+<td>Bilangan kerosakan</td>
+<td>Pilihan atau nombor</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>B: Maklumat kerosakan</td>
+<td>Tahap kerosakan (ringan, sederhana, teruk)</td>
+<td>Pilihan berganda</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>C: Bukti dan cadangan</td>
+<td>Gambar kerosakan</td>
+<td>Muat naik fail (imej)</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td>C: Bukti dan cadangan</td>
+<td>Cadangan baik pulih</td>
+<td>Perenggan</td>
+<td>Tidak</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="card mt"><h3>Lampiran C: Templat laporan kerja baik pulih</h3><pre><code>LAPORAN KERJA BAIK PULIH: [nama peralatan]
+Nama kumpulan / ahli:        Kelas:        Tarikh:
+
+1. PENGENALAN       - fungsi peralatan dan mengapa perlu dibaik pulih
+2. OBJEKTIF         - apa yang hendak dicapai
+3. ALAT DAN BAHAN   - dua senarai bernombor
+4. KOS BAHAN        - jadual: Bil. | Bahan | Kuantiti | Kos seunit (RM) | Jumlah (RM)
+5. LANGKAH KERJA    - senarai bernombor, dengan gambar
+6. HASIL            - keputusan ujian dan senarai semak kefungsian
+7. CABARAN          - masalah yang dihadapi dan cara mengatasinya
+8. CADANGAN INOVASI - idea daripada Misi Detektif Rekaan Baharu
+9. KESIMPULAN       - rumusan dan nilai yang diperoleh
+10. LAMPIRAN        - gambar sebelum dan selepas, resit, dokumen berkaitan
+</code></pre></div>
+<h3>Rujukan</h3><ul>
+<li>Bahagian Pembangunan Kurikulum (2026). <em>Dokumen Kurikulum Teknologi dan Digital Tingkatan 1, KP2027</em> (ISBN 9789674208394).</li>
+<li>Kementerian Pendidikan Malaysia (2026). <em>Buku Teks Teknologi dan Digital Tingkatan 1</em>, Projek 1: Penyiasat Muda, hlm. 2–61; Lampiran AI, hlm. 162–164.</li>
+<li>Kementerian Pendidikan Malaysia. <em>Kalendar Akademik Tahun 2027</em>.</li>
+<li>Laman web pembelajaran TekDigi T1: <a href="projek1.html">Projek 1</a>, <a href="guru.html">Sudut Guru</a>, <a href="sumber.html">Sumber</a>.</li>
+</ul>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+</main>
+<script src="assets/js/app.js?v=2"></script>
+<script>
+(function () {
+  const btn = document.getElementById("bukaSkema");
+  const all = () => [...document.querySelectorAll("details.skema")];
+  btn.onclick = () => {
+    const open = !all().every(d => d.open);
+    all().forEach(d => d.open = open);
+    btn.textContent = open ? "🔑 Tutup semua skema" : "🔑 Buka semua skema";
+  };
+  window.addEventListener("beforeprint", () => all().forEach(d => d.open = true));
+})();
+</script>
+</body>
+</html>
