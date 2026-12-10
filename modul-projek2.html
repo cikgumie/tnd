@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul Guru Projek 2: Promo Saji</title>
+<meta name="description" content="Modul guru Projek 2.0 Promo Saji, Teknologi dan Digital Tingkatan 1: makanan sihat, sanitasi dapur, kos menu, promosi beretika, inovasi AI dan PBD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📗</text></svg>">
+<style>
+  /* Bar kemajuan bacaan di atas skrin */
+  .read-prog { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 250; transition: width .1s linear; }
+
+  /* Susun atur dan tipografi modul */
+  .modul h3 { margin-top: 1.4em; }
+  .modul .card h3, .modul .misi h4 { margin-top: 0; }
+  .modul .lead-p p { font-size: 1.02rem; }
+  .modul .table-wrap { margin: 12px 0; }
+  .modul td { min-width: 3.5em; }
+  .modul ol ul { margin-top: 4px; }
+  .modul li { margin-bottom: 5px; }
+  .modul pre { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px; overflow-x: auto; font-family: var(--mono); font-size: .86rem; line-height: 1.65; margin: 0; }
+  .modul code { font-family: var(--mono); font-size: .9em; background: var(--surface-2); padding: 1px 6px; border-radius: 5px; }
+  .modul pre code { background: none; padding: 0; }
+  .modul blockquote { margin: 14px 0 0; padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: .94rem; }
+  .modul blockquote p { margin: 0; }
+
+  /* Jalur statistik ringkas Pengenalan */
+  .modul-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  @media (max-width: 760px) { .modul-stats { grid-template-columns: repeat(2, 1fr); } }
+  .mstat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow-xs); }
+  .mstat b { display: block; font-size: 1.25rem; font-weight: 800; color: var(--accent); letter-spacing: -.02em; }
+  .mstat span { font-size: .82rem; color: var(--text-muted); font-weight: 600; }
+
+  /* Kepala setiap unit */
+  .unit-head { margin-bottom: 16px; }
+  .unit-head h2 { margin: 8px 0 6px; }
+  .unit-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .unit-badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: var(--radius-full); background: var(--accent); color: #fff; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .unit-sp-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .unit-sp-row .sp-tag { margin-bottom: 0; }
+  .unit-lead { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: 14px 18px; margin-bottom: 16px; }
+  .unit-lead p:last-child { margin-bottom: 0; }
+
+  /* Grid 2 lajur (Objektif / Nota + Gambar) */
+  .modul-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr); gap: 20px; align-items: start; }
+  @media (max-width: 880px) { .modul-split { grid-template-columns: 1fr; } }
+
+  /* Bingkai gambar pendidikan */
+  .modul-fig { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-card); }
+  .modul-fig img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface-2); }
+  .modul-fig figcaption { padding: 10px 14px; font-size: .84rem; color: var(--text-muted); line-height: 1.45; border-top: 1px solid var(--line); background: var(--surface-2); }
+
+  /* Kepala kad dengan ikon */
+  .box-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .box-head h3 { margin: 0; font-size: 1.12rem; }
+  .box-ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); border: 1px solid var(--accent-border); font-size: 17px; flex-shrink: 0; }
+
+  /* Objektif & pil SP */
+  .obj-box ul { padding-left: 18px; margin: 0; }
+  .sp-code { display: inline-block; font-family: var(--mono); font-size: .78rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); margin-right: 4px; }
+
+  /* Garis masa Langkah PdPc */
+  .pdpc-steps { list-style: none; padding: 0; margin: 0 0 14px; counter-reset: pdpc; }
+  .pdpc-steps:last-child { margin-bottom: 0; }
+  .pdpc-steps li { counter-increment: pdpc; position: relative; padding: 10px 14px 10px 46px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); margin-bottom: 8px; }
+  .pdpc-steps li:last-child { margin-bottom: 0; }
+  .pdpc-steps li::before { content: counter(pdpc); position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .78rem; font-weight: 800; display: grid; place-items: center; }
+  .time-pill { display: inline-block; font-family: var(--mono); font-size: .75rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); margin: 0 4px 0 2px; vertical-align: 1px; }
+
+  /* Kad Amali Bengkel / Dapur */
+  .amali-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr); gap: 20px; align-items: start; }
+  @media (max-width: 880px) { .amali-grid { grid-template-columns: 1fr; } }
+  .safety-strip { background: var(--bad-soft); border: 1px solid var(--bad-border); color: var(--text); border-radius: var(--radius-sm); padding: 10px 14px; font-size: .92rem; margin-bottom: 12px; }
+  .safety-strip b { color: var(--bad); }
+  .teacher-tip { background: var(--warn-soft); border: 1px solid var(--warn-border); border-radius: var(--radius-sm); padding: 10px 14px; font-size: .92rem; margin-top: 12px; }
+  .teacher-tip b { color: var(--warn); }
+  .wire-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: .82rem; }
+  .wl-item { display: inline-flex; align-items: center; gap: 6px; }
+  .wl-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); flex-shrink: 0; }
+
+  /* Lembaran kerja & Skema jawapan */
+  .lk-head { border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 14px; }
+  .lk-head h3 { margin: 0 0 8px; }
+  .lk-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: .84rem; color: var(--text-muted); font-family: var(--mono); }
+  .skema { border: 2px dashed var(--warn); background: var(--warn-soft); border-radius: var(--radius); padding: 12px 18px; }
+  .skema summary { cursor: pointer; font-weight: 700; color: var(--warn); }
+  .skema-body { margin-top: 10px; }
+
+  /* Lencana Tahap Penguasaan & Senarai Semak */
+  .tp-badge { display: inline-block; font-family: var(--mono); font-size: .78rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
+  .tp-1 { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--line); }
+  .tp-2 { background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand-border); }
+  .tp-3 { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-border); }
+  .tp-4 { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+  .chk-cell { text-align: center !important; width: 54px; }
+  .chk-sq { display: inline-block; width: 16px; height: 16px; border: 1.5px solid var(--text-muted); border-radius: 4px; vertical-align: middle; }
+
+  /* Subnav aktif & butang kembali ke atas */
+  .subnav a.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .top-fab { position: fixed; right: 20px; bottom: 20px; z-index: 95; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all .2s ease; box-shadow: var(--shadow-md); }
+  .top-fab.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+  @media print {
+    .read-prog, .top-fab, .hero-banner-img { display: none !important; }
+    .skema { border: 1px solid #999; background: #fff; }
+    .skema summary span { display: none; }
+    .section { break-inside: auto; padding: 18px 0; }
+    .card, .misi, .modul-fig { break-inside: avoid; box-shadow: none; }
+    .modul-fig img { max-height: 210px; object-fit: contain; }
+    .modul-split, .amali-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Mod Cetak Lembaran Kerja Sahaja */
+    body.print-lk-only .hero,
+    body.print-lk-only main.modul > section:not(:has(.lk)),
+    body.print-lk-only main.modul > section > *:not(.lk) { display: none !important; }
+    body.print-lk-only .lk { border: 1px solid #666; margin: 0 0 18px; break-after: page; }
+    body.print-lk-only main.modul > section { border: 0; padding: 0; }
+  }
+</style>
+</head>
+<body class="p2">
+<div class="read-prog" id="readProg" aria-hidden="true"></div>
+<a id="top"></a>
+<section class="hero hero-proj">
+  <div class="wrap hero-split">
+    <div>
+      <div class="kicker">Modul Guru • Projek 2 • Teknologi Makanan</div>
+      <h1>📗 Modul Guru: Promo Saji</h1>
+      <p class="lead">Panduan PdPc Projek 2.0 untuk Minggu 16 hingga 28 (2027): enam unit dan PBD Projek, lengkap dengan ilustrasi Pinggan Sihat, sanitasi dapur, kiraan kos, promosi digital beretika, inovasi AI, lembaran kerja dan rubrik, berdasarkan DK KP2027 dan buku teks.</p>
+      <div class="row mt no-print">
+        <a class="btn" href="#pengenalan">Mula membaca</a>
+        <a class="btn ghost" href="projek2.html">🥪 Simulasi Projek 2</a>
+        <button class="btn ghost" type="button" id="bukaSkema">🔑 Buka semua skema</button>
+        <button class="btn ghost" type="button" id="cetakModul">🖨️ Cetak modul</button>
+        <button class="btn soft" type="button" id="cetakLk">📝 Cetak lembaran kerja</button>
+      </div>
+    </div>
+    <div>
+      <img src="assets/img/projek2-cover.jpg" alt="Promo Saji: Makanan Sihat dan Promosi Kreatif" class="hero-banner-img" style="aspect-ratio:16/10;">
+    </div>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="Bahagian modul"><div class="subnav-in"><a href="#pengenalan">Pengenalan</a><a href="#unit-1">Unit 1</a><a href="#unit-2">Unit 2</a><a href="#unit-3">Unit 3</a><a href="#unit-4">Unit 4</a><a href="#unit-5">Unit 5</a><a href="#unit-6">Unit 6</a><a href="#pbd">PBD</a><a href="#lampiran">Lampiran</a></div></nav>
+
+<main class="wrap modul">
+<section class="section" id="pengenalan">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Pengenalan</span><span class="pill">🗓️ Minggu 16–28 (2027)</span><span class="pill gray">📖 BT hlm. 62–101</span></div><h2>Pengenalan modul</h2></div>
+<div class="modul-stats"><div class="mstat"><b>11 Minggu</b><span>PdPc (M16–M28)</span></div><div class="mstat"><b>6 Unit + PBD</b><span>Berstruktur RPT</span></div><div class="mstat"><b>3 Fokus</b><span>Menu • Masak • Promosi</span></div><div class="mstat"><b>TP1 – TP4</b><span>Pentaksiran Projek</span></div></div>
+<div class="modul-split mt"><div class="lead-p"><p>Modul ini memandu guru melaksanakan Projek 2.0 Promo Saji dalam 11 minggu PdPc (Minggu 16 hingga 28, 26 April hingga 30 Julai 2027), melalui enam unit dan satu sesi PBD Projek. Setiap unit dipadankan dengan Standard Pembelajaran (SP) Dokumen Kurikulum (DK) KP2027, halaman buku teks (BT) dan simulasi dalam laman web TekDigi T1.</p>
+<blockquote>
+<p><strong>Nota giliran kumpulan:</strong> Tarikh Minggu 16–28 adalah untuk <strong>Kumpulan 1</strong>. Bagi kelas <strong>Kumpulan 2</strong> dan <strong>Kumpulan 3</strong>, rujuk giliran minggu dalam <a href="sumber.html#rpt">RPT 2027</a>.</p>
+</blockquote>
+<p><strong>Bidang pembelajaran:</strong> Teknologi Makanan</p>
+<p><strong>Penerangan projek (DK):</strong> Murid melibatkan diri dalam penyediaan makanan sihat yang disesuaikan dengan kemudahan setempat, mempertimbangkan sensitiviti agama, budaya dan lokaliti serta menitikberatkan aspek keselamatan dan sanitasi makanan. Murid mempromosikan makanan sihat melalui penggunaan media kreatif digital secara beretika, mencadangkan inovasi pemakanan sihat dengan bantuan aplikasi kecerdasan buatan (AI), serta mengumpul dan menganalisis maklum balas pengguna.</p>
+<p><strong>Kompetensi yang dibina:</strong> Komunikasi, Perkembangan Diri (pemakanan seimbang &amp; kerja kolaboratif), Fasih Digital, Kemahiran Berfikir.</p></div><div><figure class="modul-fig"><img src="assets/img/fasa1-perancangan.jpg" alt="Fasa Perancangan Projek: Peta konsep, lakaran dan jadual kerja" loading="lazy"><figcaption>Aliran Perancangan → Pelaksanaan → Penilaian menjadi kerangka utama Projek 2.0 Promo Saji.</figcaption></figure></div></div>
+<div class="card mt"><div class="box-head"><span class="box-ic">🗺️</span><h3>Peta modul</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Tajuk</th>
+<th>SP</th>
+<th>Minggu RPT</th>
+<th>Fasa PBP</th>
+<th>BT hlm.</th>
+<th>Simulasi laman web</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#unit-1">1</a></td>
+<td>Makanan sihat, keselamatan dan sanitasi</td>
+<td>2.1.1–2.1.4</td>
+<td>M16–M17</td>
+<td>Perancangan</td>
+<td>62–70</td>
+<td><a href="projek2.html#sihat">Makanan Sihat</a>, <a href="projek2.html#pinggan">Pinggan Sihat</a>, <a href="projek2.html#keselamatan">Pencari Bahaya</a></td>
+</tr>
+<tr>
+<td><a href="#unit-2">2</a></td>
+<td>Merancang menu, bahan, peralatan dan kos</td>
+<td>2.2.1–2.2.4</td>
+<td>M18, M20–M21</td>
+<td>Perancangan</td>
+<td>71–78</td>
+<td><a href="projek2.html#menu">Cef Muda</a>, <a href="projek2.html#peralatan">Arena Dapur</a>, <a href="projek2.html#kos">Kira Kos</a></td>
+</tr>
+<tr>
+<td><a href="#unit-3">3</a></td>
+<td>Etika digital dan media kreatif promosi</td>
+<td>2.2.5, 2.2.6</td>
+<td>M22</td>
+<td>Perancangan</td>
+<td>79–82</td>
+<td><a href="projek2.html#promosi">Pilih Media &amp; Etika</a></td>
+</tr>
+<tr>
+<td><a href="#unit-4">4</a></td>
+<td>Penyediaan, masakan dan hidangan kreatif</td>
+<td>2.3.1–2.3.3</td>
+<td>M23–M24</td>
+<td>Pelaksanaan</td>
+<td>83–88</td>
+<td><a href="projek2.html#sandwic">Aksi Dapur: Sandwic Telur</a></td>
+</tr>
+<tr>
+<td><a href="#unit-5">5</a></td>
+<td>Bahan promosi digital dan persembahan</td>
+<td>2.3.4, 2.3.5</td>
+<td>M25–M26</td>
+<td>Pelaksanaan</td>
+<td>89–91</td>
+<td><a href="projek2.html#promosi">Studio Poster</a></td>
+</tr>
+<tr>
+<td><a href="#unit-6">6</a></td>
+<td>Inovasi pemakanan dengan AI dan penilaian</td>
+<td>2.4.1, 2.5.1, 2.5.2</td>
+<td>M26–M27</td>
+<td>Pelaksanaan, Penilaian</td>
+<td>92–101</td>
+<td><a href="projek2.html#maklumbalas">Inovasi &amp; Maklum Balas</a>, <a href="projek2.html#kuiz">Kuiz</a></td>
+</tr>
+<tr>
+<td><a href="#pbd">PBD</a></td>
+<td>Pembentangan portfolio dan pentaksiran projek</td>
+<td>Semua</td>
+<td>M28</td>
+<td>Penilaian</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>Minggu 19 (17–21 Mei 2027) ialah Cuti Hari Raya Aidiladha dan Hari Wesak, diikuti Cuti Pertengahan Tahun (22 Mei – 6 Jun 2027).</p></div>
+<div class="card mt"><div class="box-head"><span class="box-ic">🧭</span><h3>Struktur setiap unit</h3></div><ol>
+<li><strong>Objektif:</strong> SP daripada DK dan hasil yang murid perlu tunjukkan.</li>
+<li><strong>Nota isi guru:</strong> isi teras daripada BT dalam bentuk ringkas untuk penerangan.</li>
+<li><strong>Langkah PdPc:</strong> set induksi, aktiviti utama, penutup, dengan anggaran masa bagi satu waktu 60 minit.</li>
+<li><strong>Misi Pasukan:</strong> tugasan berkumpulan daripada BT, berserta produk yang perlu dihasilkan.</li>
+<li><strong>Lembaran kerja dan skema jawapan:</strong> soalan untuk semakan kefahaman.</li>
+<li><strong>Pentaksiran:</strong> sasaran TP dan bukti yang dikumpul untuk PBD Projek.</li>
+</ol></div>
+<div class="card flat mt"><div class="box-head"><span class="box-ic">🧰</span><h3>Persediaan guru</h3></div><ul>
+<li><strong>Peralatan dan bahan (cadangan DK):</strong> peralatan perlindungan diri (apron, penutup kepala, sarung tangan penyediaan makanan), alatan kebersihan, alatan memasak dan memproses makanan, alat ukuran dan ujian (penimbang digital, sudu/cawan penyukat, pemasa), peralatan digital dan aplikasi, serta bahan habis guna.</li>
+<li><strong>Kemudahan penyediaan makanan setempat:</strong> sesuaikan menu contoh (seperti sandwic telur atau menu tanpa dapur berat) dengan kemudahan bilik RBT/masakan atau bilik darjah yang selamat. Ambil kira alahan makanan, status <strong>halal</strong>, budaya dan ketersediaan bahan tempatan.</li>
+<li><strong>Aplikasi digital:</strong> aplikasi borang (cth. Google Forms), hamparan elektronik (cth. Google Sheets), penyunting grafik/video (cth. Canva, CapCut), aplikasi AI, dan storan awan kelas (cth. Google Drive atau Google Classroom).</li>
+<li><strong>Rekod maklum balas berterusan (SP 2.3.3 → SP 2.5.2):</strong> pastikan maklum balas rakan dan guru semasa sesi menghidang pada Unit 4 (Minggu 24) direkodkan kerana data tersebut akan dianalisis semula dalam Unit 6.</li>
+<li><strong>Laman web:</strong> paparkan <a href="projek2.html">Projek 2</a> pada skrin besar untuk demonstrasi atau minta murid meneroka simulasi secara kendiri.</li>
+</ul></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-1">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Unit 1</span><span class="pill">🗓️ Minggu 16–17</span><span class="pill gray">⚙️ Fasa Perancangan</span><span class="pill gray">📖 BT hlm. 62–70</span></div><h2>Makanan sihat, keselamatan dan sanitasi</h2><div class="unit-sp-row"><span class="sp-tag">SP 2.1.1</span><span class="sp-tag">SP 2.1.2</span><span class="sp-tag">SP 2.1.3</span><span class="sp-tag">SP 2.1.4</span></div></div>
+<div class="unit-lead"><p>Murid memahami maksud dan ciri-ciri makanan sihat berpandukan Pinggan Sihat Malaysia "Suku-Suku Separuh", serta mengenal pasti bahaya pencemaran dan amalan sanitasi makanan.</p></div>
+<div class="modul-split mt"><div class="card obj-box"><div class="box-head"><span class="box-ic">🎯</span><h3>Objektif</h3></div><ul>
+<li><span class="sp-code">SP 2.1.1</span> Menyatakan maksud makanan sihat.</li>
+<li><span class="sp-code">SP 2.1.2</span> Menyatakan maksud keselamatan dan sanitasi makanan.</li>
+<li><span class="sp-code">SP 2.1.3</span> Mengenal pasti ciri-ciri makanan sihat.</li>
+<li><span class="sp-code">SP 2.1.4</span> Mengenal pasti ciri-ciri keselamatan dan sanitasi makanan.</li>
+<li>Nota DK: pencarian maklumat sahih menggunakan sumber digital.</li>
+</ul></div><div><figure class="modul-fig"><img src="assets/img/modul2-pinggan.svg" alt="Pinggan Sihat Suku-Suku Separuh, nutrien seimbang dan sanitasi dapur" loading="lazy"><figcaption>Ilustrasi 1.1: Konsep Pinggan Sihat Malaysia Suku-Suku Separuh, air kosong dan kelengkapan sanitasi penyediaan makanan.</figcaption></figure></div></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: makanan sihat dan nutrien (BT hlm. 64–66)</h3></div><p><strong>Makanan sihat (KKM, 1997):</strong> makanan yang segar dan lengkap, membekalkan semua nutrien yang diperlukan oleh tubuh tanpa mengandungi lemak, kolesterol, gula dan garam yang berlebihan.</p>
+<p><strong>Tiga fungsi makanan (Malaysian Dietary Guidelines, 2020):</strong> membekalkan tenaga untuk bergerak dan berfikir; membantu pertumbuhan dan pembaikan tisu; menjaga kesihatan badan (fungsi badan, sistem pertahanan dan pencernaan).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kelas nutrien</th>
+<th>Fungsi utama</th>
+<th>Contoh sumber</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Karbohidrat</td>
+<td>Sumber tenaga utama badan</td>
+<td>Nasi, roti, mi, ubi, bijirin</td>
+</tr>
+<tr>
+<td>Protein</td>
+<td>Pertumbuhan dan membaiki tisu rosak</td>
+<td>Ikan, ayam, telur, daging, kekacang, susu</td>
+</tr>
+<tr>
+<td>Lemak</td>
+<td>Tenaga, melindungi organ, serap vitamin</td>
+<td>Minyak, kacang tanah, mentega</td>
+</tr>
+<tr>
+<td>Vitamin</td>
+<td>Mengekalkan kesihatan badan</td>
+<td>Buah-buahan dan sayur-sayuran</td>
+</tr>
+<tr>
+<td>Mineral</td>
+<td>Mengawal atur proses badan</td>
+<td>Susu, ikan, sayur-sayuran, kekacang</td>
+</tr>
+<tr>
+<td>Serat</td>
+<td>Membantu pencernaan dan mencegah sembelit</td>
+<td>Buah-buahan, sayur-sayuran, bijirin</td>
+</tr>
+<tr>
+<td>Air</td>
+<td>Hidrasi, pencernaan dan fungsi optimum</td>
+<td>Air kosong (cadangan 6–8 gelas sehari)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Empat ciri makanan sihat (MDG, 2020):</strong> <strong>Pelbagai</strong> (pelbagai jenis makanan setiap hari), <strong>Mencukupi</strong> (bekal tenaga, nutrien dan serat ikut keperluan individu), <strong>Seimbang</strong> (gabungan nutrien mengikut nisbah <em>Pinggan Suku-Suku Separuh</em>: ½ sayur &amp; buah, ¼ karbohidrat, ¼ protein), dan <strong>Sederhana</strong> (kuantiti betul, tidak berlebihan).</p></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: keselamatan dan sanitasi makanan (BT hlm. 68–69)</h3></div><p><strong>Keselamatan makanan (WHO, 2025):</strong> makanan yang bebas daripada semua bahaya, sama ada kronik atau akut, yang boleh memudaratkan kesihatan pengguna.</p>
+<p><strong>Sanitasi makanan (WHO, 2025):</strong> semua langkah yang diperlukan untuk memastikan keselamatan, kebersihan dan kualiti makanan pada setiap peringkat daripada penghasilan hingga dimakan.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>Perkara utama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pencemaran fizikal</td>
+<td>Bebas daripada objek asing: serpihan kaca, rambut, kuku, plastik</td>
+</tr>
+<tr>
+<td>Pencemaran kimia</td>
+<td>Bebas daripada bahan toksik: racun perosak, bahan pencuci, logam berat, perisa berlebihan</td>
+</tr>
+<tr>
+<td>Pencemaran biologi</td>
+<td>Bebas daripada mikroorganisma berbahaya: bakteria, virus, parasit</td>
+</tr>
+<tr>
+<td>Ciri sanitasi</td>
+<td>Kebersihan diri pengendali; kebersihan premis &amp; peralatan; kawalan serangga &amp; perosak; kaedah pengendalian selamat (masak sempurna, elak pencemaran silang, suhu betul, bahan segar &amp; air bersih)</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="card pdpc-box mt"><div class="box-head"><span class="box-ic">🕒</span><h3>Langkah PdPc</h3></div><p><strong>Minggu 16: Pinggan Optimum &amp; Nutrisi (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Paparkan gambar dua hidangan sarapan (nasi lemak bersaiz besar dengan air bergas vs sandwic telur penuh sayur dengan air kosong). Tanya: "Yang manakah lebih sihat dan mengapa?"</li>
+<li><strong>Simulasi interaktif</strong> <span class="time-pill">⏱ 15 min</span> Murid membalikkan kad 7 kelas nutrien dan melengkapkan <a href="projek2.html#pinggan">Simulasi Pinggan Sihat</a> (Suku-Suku Separuh + 6–8 gelas air).</li>
+<li><strong>Peta Pokok i-Think</strong> <span class="time-pill">⏱ 15 min</span> Kumpulan membina Peta Pokok ciri-ciri makanan sihat (Pelbagai, Mencukupi, Seimbang, Sederhana) dengan contoh makanan harian.</li>
+<li><strong>Misi Pasukan</strong> <span class="time-pill">⏱ 15 min</span> Kumpulan memulakan penyediaan slaid digital <strong>Jejak Nutrisi</strong>.</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Tiga murid menyatakan satu kelas nutrien dan fungsinya secara lisan.</li>
+</ol>
+<p><strong>Minggu 17: Keselamatan &amp; Sanitasi Dapur (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Murid meneroka simulasi <a href="projek2.html#keselamatan">Pencari Bahaya Dapur</a> untuk mengesan 8 amalan tidak selamat dan mengelaskannya kepada fizikal, kimia atau biologi.</li>
+<li><strong>Think-Pair-Share</strong> <span class="time-pill">⏱ 15 min</span> "Mengapakah memotong ayam mentah dan salad pada landas cincang yang sama berbahaya walaupun landas itu nampak bersih?" Bincangkan konsep pencemaran silang.</li>
+<li><strong>Misi Pasukan</strong> <span class="time-pill">⏱ 25 min</span> Kumpulan menggunakan AI/enjin carian untuk menganalisis gambar Situasi 1 dan 2 (BT hlm. 70), kemudian menilai ketepatan jawapan AI dengan justifikasi sendiri.</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 10 min</span> Guru merumuskan 4 tonggak sanitasi makanan melalui soal jawab pantas.</li>
+</ol></div>
+<div class="misi mt"><h4>🎯 Misi Pasukan</h4><ul>
+<li><strong>Jejak Nutrisi (BT hlm. 67):</strong> bincangkan maksud dan 4 ciri makanan sihat; pilih beberapa makanan dan cari nutrien utamanya menggunakan sumber digital/AI; bentang dalam slaid digital; muat naik ke storan awan. <strong>Produk:</strong> slaid digital kumpulan.</li>
+<li><strong>Eh, Selamatkah Keadaan Itu? (BT hlm. 70):</strong> cari maksud keselamatan dan sanitasi makanan; imbas situasi dapur menggunakan AI untuk mengesan makanan terdedah, alat kotor dan pencemaran; nilai dapatan AI dengan justifikasi; bentang dalam slaid dan muat naik. <strong>Produk:</strong> slaid analisis keselamatan makanan.</li>
+</ul></div>
+<div class="card lk mt"><div class="lk-head"><h3>📝 Lembaran kerja 1</h3><div class="lk-meta"><span>Nama: ___________________________</span><span>Kelas: __________</span><span>Tarikh: __________</span></div></div><ol>
+<li>Nyatakan maksud makanan sihat menurut Kementerian Kesihatan Malaysia (KKM).</li>
+<li>Padankan konsep <strong>Pinggan Sihat Malaysia (Suku-Suku Separuh)</strong> dengan jenis makanan yang betul: (a) ½ pinggan (b) ¼ pinggan pertama (c) ¼ pinggan kedua.</li>
+<li>Senaraikan <strong>empat</strong> ciri makanan sihat.</li>
+<li>Bezakan antara <strong>keselamatan makanan</strong> dengan <strong>sanitasi makanan</strong>.</li>
+<li>Nyatakan jenis pencemaran bagi situasi berikut: (a) serpihan kaca di dalam sup (b) racun serangga disimpan bersama tepung (c) lalat hinggap pada kuih yang terdedah.</li>
+<li>Berikan <strong>dua</strong> amalan bagi mengelakkan pencemaran silang di dapur.</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 1 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>Makanan yang segar dan lengkap, membekalkan semua nutrien yang diperlukan tanpa mengandungi lemak, kolesterol, gula dan garam yang berlebihan.</li>
+<li>(a) Sayur-sayuran dan buah-buahan (b) Karbohidrat (nasi, roti, mi, ubi) (c) Protein (ikan, ayam, telur, kekacang).</li>
+<li>Pelbagai, mencukupi, seimbang, sederhana.</li>
+<li>Keselamatan makanan ialah keadaan makanan yang bebas daripada semua bahaya (fizikal, kimia, biologi) yang boleh memudaratkan pengguna; sanitasi makanan ialah semua langkah menjaga kebersihan, keselamatan dan kualiti makanan daripada penghasilan hingga dimakan.</li>
+<li>(a) Pencemaran fizikal (b) Pencemaran kimia (c) Pencemaran biologi.</li>
+<li>Mana-mana dua: guna landas cincang dan pisau berasingan (berkod warna) untuk bahan mentah dan makanan sedia dimakan; simpan bahan mentah di bahagian bawah peti sejuk berasingan daripada makanan siap; basuh tangan serta peralatan sebelum dan selepas mengendalikan bahan mentah.</li>
+</ol></div></details>
+<div class="card pentaksiran-box mt"><div class="box-head"><span class="box-ic">📊</span><h3>Pentaksiran</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Murid menyatakan maksud makanan sihat serta maksud keselamatan dan sanitasi makanan</td>
+<td>Soal jawab, Lembaran kerja 1</td>
+<td><span class="tp-badge tp-1">TP1</span></td>
+</tr>
+<tr>
+<td>Murid menerangkan 4 ciri makanan sihat serta ciri keselamatan dan sanitasi dengan contoh situasi</td>
+<td>Peta Pokok, slaid Jejak Nutrisi &amp; analisis situasi</td>
+<td><span class="tp-badge tp-2">TP2</span></td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-2">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Unit 2</span><span class="pill">🗓️ Minggu 18, 20–21</span><span class="pill gray">⚙️ Fasa Perancangan</span><span class="pill gray">📖 BT hlm. 71–78</span></div><h2>Merancang menu, bahan, peralatan dan anggaran kos</h2><div class="unit-sp-row"><span class="sp-tag">SP 2.2.1</span><span class="sp-tag">SP 2.2.2</span><span class="sp-tag">SP 2.2.3</span><span class="sp-tag">SP 2.2.4</span></div></div>
+<div class="unit-lead"><p>Murid merancang satu menu makanan sihat yang lengkap mengikut faktor agama, budaya dan lokaliti, menyenaraikan bahan serta peralatan dengan fungsinya, dan mengira kos bahan menggunakan hamparan elektronik.</p></div>
+<div class="modul-split mt"><div class="card obj-box"><div class="box-head"><span class="box-ic">🎯</span><h3>Objektif</h3></div><ul>
+<li><span class="sp-code">SP 2.2.1</span> Memilih dan merancang resipi menu makanan sihat.</li>
+<li><span class="sp-code">SP 2.2.2</span> Mengenal pasti bahan yang diperlukan berdasarkan perancangan resipi menu makanan sihat yang dipilih.</li>
+<li><span class="sp-code">SP 2.2.3</span> Mengenal pasti peralatan dan fungsinya berdasarkan perancangan resipi menu makanan sihat yang dipilih.</li>
+<li><span class="sp-code">SP 2.2.4</span> Mengira kos bahan menu makanan sihat yang dipilih.</li>
+<li>Nota DK: pertimbangan sensitiviti agama, budaya dan lokaliti dalam pemilihan menu.</li>
+</ul></div><div><figure class="modul-fig"><img src="assets/img/modul2-menu-kos.jpg" alt="Perancangan menu makanan sihat, peralatan dapur dan jadual anggaran kos bahan" loading="lazy"><figcaption>Ilustrasi 2.1: Pemilihan resipi seimbang, penyenaraian bahan dan peralatan dapur serta pengiraan kos dalam hamparan elektronik.</figcaption></figure></div></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: memilih dan merancang menu (BT hlm. 71–73)</h3></div><p><strong>Langkah 1 — Kenal pasti objektif menu:</strong> jenis makanan digemari, sasaran kesihatan, tempoh masa memasak, bilangan hidangan, anggaran perbelanjaan, ketersediaan bahan, sekatan diet atau alahan.</p>
+<p><strong>Langkah 2 — Pertimbangkan enam faktor pemilihan menu:</strong></p>
+<ol>
+<li><strong>Sensitiviti agama:</strong> mematuhi keperluan halal dan larangan agama.</li>
+<li><strong>Sensitiviti budaya:</strong> menghormati adat dan amalan pemakanan masyarakat setempat.</li>
+<li><strong>Lokaliti:</strong> memilih bahan segar tempatan yang mudah diperoleh.</li>
+<li><strong>Kegemaran / cita rasa:</strong> meningkatkan keseronokan makan sihat secara tekal.</li>
+<li><strong>Keperluan nutrisi:</strong> lengkap semua 7 nutrien dan menepati Pinggan Suku-Suku Separuh.</li>
+<li><strong>Kos makanan:</strong> bersesuaian dengan peruntukan kewangan.</li>
+</ol>
+<p><strong>Langkah 3 — Tetapkan menu lengkap:</strong> bebas gula, garam dan lemak berlebihan, berwarna-warni serta menyelerakan (cth. Sandwic Telur untuk sarapan, Nasi Ayam Kukus untuk makan tengah hari, Nasi Ikan Bakar &amp; Ulam untuk makan malam).</p></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: bahan, peralatan dan pengiraan kos (BT hlm. 74–78)</h3></div><p><strong>Contoh resipi rujukan — Sandwic Telur (1 hidangan):</strong> 2 keping roti, 2 biji telur, 2 sudu besar mayonis, ¼ sudu kecil garam, ⅛ sudu kecil lada sulah, 1 sudu kecil mentega, 2 helai salad, 4–6 hiris tomato, 4–6 hiris timun.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Peralatan (BT hlm. 75)</th>
+<th>Fungsi utama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pisau dapur</td>
+<td>Memotong bahan mentah seperti tomato dan timun</td>
+</tr>
+<tr>
+<td>Landas cincang berkod warna</td>
+<td><strong>Hijau:</strong> memotong sayur-sayuran • <strong>Putih:</strong> memotong roti sandwic</td>
+</tr>
+<tr>
+<td>Periuk kecil</td>
+<td>Merebus telur sehingga masak sempurna</td>
+</tr>
+<tr>
+<td>Garpu</td>
+<td>Melenyekkan telur rebus kepada cebisan kecil</td>
+</tr>
+<tr>
+<td>Mangkuk &amp; sudu</td>
+<td>Mencampur dan menggaul inti telur dengan mayonis, garam dan lada sulah</td>
+</tr>
+<tr>
+<td>Pisau mentega</td>
+<td>Menyapu mentega nipis pada permukaan roti</td>
+</tr>
+<tr>
+<td>Penyepit (<em>tongs</em>)</td>
+<td>Mengambil dan menyusun sayur tanpa sentuhan tangan</td>
+</tr>
+<tr>
+<td>Pinggan</td>
+<td>Meletakkan dan menghidangkan sandwic siap</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Formula kos bahan (BT hlm. 78):</strong>
+- <code>Kos seunit = Harga runcit ÷ Kuantiti dalam pek</code> (cth. roti RM5.00 ÷ 14 keping = RM0.36/keping)
+- <code>Kos bahan = Kuantiti diguna × Kos seunit</code> (cth. 2 keping × RM0.36 = RM0.72)
+- <code>Jumlah kos hidangan = =SUM(sel_mula:sel_akhir)</code> (jumlah contoh Sandwic Telur dalam BT = <strong>RM3.09</strong> sehidangan).</p></div>
+<div class="card pdpc-box mt"><div class="box-head"><span class="box-ic">🕒</span><h3>Langkah PdPc</h3></div><p><strong>Minggu 18: Cef Muda — Rancang Menu (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Guru menunjukkan kes menu yang gagal (cth. salad daging tidak halal atau bahan import mahal yang tiada di kedai berhampiran). Murid meneka puncanya.</li>
+<li><strong>Simulasi Cef Muda</strong> <span class="time-pill">⏱ 15 min</span> Murid mencuba penganalisis menu <a href="projek2.html#menu">Cef Muda</a> dengan bajet RM8.00 untuk memenuhi kesemua 7 nutrien dan Pinggan Suku-Suku Separuh.</li>
+<li><strong>Brainstorming &amp; Misi Pasukan</strong> <span class="time-pill">⏱ 30 min</span> Kumpulan menggunakan AI/enjin carian untuk merancang <strong>satu resipi hidangan lengkap</strong> yang praktikal disediakan di sekolah, lalu menyimpannya dalam pemprosesan kata.</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Setiap kumpulan berkongsi nama menu pilihan dan satu faktor (agama/budaya/lokaliti) yang diambil kira.</li>
+</ol>
+<p><strong>Minggu 20: Bahan, Peralatan &amp; Fungsi (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Murid bermain padanan <a href="projek2.html#peralatan">Arena Dapur</a> untuk memadankan 8 peralatan sandwic telur dengan fungsinya.</li>
+<li><strong>Round Table</strong> <span class="time-pill">⏱ 15 min</span> Dalam kumpulan, kertas diedarkan mengikut pusingan: ahli mencatat bahan basah/kering, peralatan memasak, alat penyukat dan keperluan sanitasi bagi resipi masing-masing.</li>
+<li><strong>Misi Pasukan</strong> <span class="time-pill">⏱ 30 min</span> Kumpulan melengkapkan jadual bahan, kuantiti, peralatan dan fungsi dalam hamparan elektronik (<strong>Persiapan Dapur Sihat</strong>).</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Semakan silang antara kumpulan: adakah sebarang peralatan berisiko pencemaran silang tertinggal?</li>
+</ol>
+<p><strong>Minggu 21: Kira Kos Menu Sihat (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 5 min</span> Tanya: "Jika sebuku roti berharga RM5.00 ada 14 keping, adakah kos 2 keping roti untuk sandwic kita ialah RM5.00?"</li>
+<li><strong>Demonstrasi hamparan &amp; kalkulator</strong> <span class="time-pill">⏱ 15 min</span> Guru menunjukkan pengiraan kos seunit dan formula <code>=SUM(...)</code> menggunakan jadual BT hlm. 78 dan <a href="projek2.html#kos">Kalkulator Kos Menu</a>.</li>
+<li><strong>Misi Pasukan</strong> <span class="time-pill">⏱ 35 min</span> Kumpulan meninjau harga runcit bahan (risalah pasar raya atau dalam talian) dan melengkapkan hamparan <strong>Kira Kos Menu Sihat</strong>.</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Kumpulan membentangkan kos sehidangan masing-masing dan menilai sama ada resipi perlu diubah suai supaya lebih jimat.</li>
+</ol></div>
+<div class="misi mt"><h4>🎯 Misi Pasukan</h4><ul>
+<li><strong>Cef Muda (BT hlm. 73):</strong> rancang menu satu hidangan lengkap dengan mengambil kira 7 nutrien, Pinggan Suku-Suku Separuh, budaya dan kemudahan sekolah; simpan dalam pemprosesan kata dan muat naik. <strong>Produk:</strong> dokumen perancangan menu sihat.</li>
+<li><strong>Persiapan Dapur Sihat (BT hlm. 76):</strong> senaraikan bahan (memenuhi syarat rendah kalori, kaedah masak sihat, halal, budaya, lokaliti) dan peralatan berserta fungsinya dalam hamparan elektronik. <strong>Produk:</strong> senarai bahan &amp; peralatan.</li>
+<li><strong>Kira Kos Menu Sihat (BT hlm. 78):</strong> kenal pasti harga pasaran bahan; bina jadual kiraan kos seunit dan kos keseluruhan menggunakan hamparan elektronik; muat naik ke storan awan. <strong>Produk:</strong> fail hamparan anggaran kos.</li>
+</ul></div>
+<div class="card lk mt"><div class="lk-head"><h3>📝 Lembaran kerja 2</h3><div class="lk-meta"><span>Nama: ___________________________</span><span>Kelas: __________</span><span>Tarikh: __________</span></div></div><ol>
+<li>Nyatakan <strong>empat</strong> faktor yang perlu dipertimbangkan semasa memilih menu makanan sihat.</li>
+<li>Nyatakan fungsi peralatan berikut: (a) landas cincang hijau (b) landas cincang putih (c) penyepit (<em>tongs</em>).</li>
+<li>Lengkapkan jadual pengiraan kos bahan berikut (bundarkan kepada 2 tempat perpuluhan):</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bil.</th>
+<th>Bahan</th>
+<th>Harga runcit (RM)</th>
+<th>Kuantiti pek</th>
+<th>Kuantiti diguna</th>
+<th>Kos bahan (RM)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Roti</td>
+<td>5.00</td>
+<td>14 keping</td>
+<td>2 keping</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Telur</td>
+<td>10.00</td>
+<td>30 biji</td>
+<td>2 biji</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Salad</td>
+<td>4.00</td>
+<td>10 helai</td>
+<td>2 helai</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mayonis</td>
+<td>10.00</td>
+<td>1000 g</td>
+<td>30 g</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Jumlah</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ol start="4">
+<li>Jika kos sehidangan menu anda melebihi bajet RM5.00, cadangkan <strong>dua</strong> cara menurunkannya tanpa mengorbankan nilai nutrisi.</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 2 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>Mana-mana empat: sensitiviti agama (halal); sensitiviti budaya; lokaliti (bahan tempatan segar); kegemaran / alahan; keperluan nutrisi; kos makanan.</li>
+<li>(a) Permukaan khusus untuk memotong sayur-sayuran bagi mengelakkan pencemaran silang (b) Permukaan khusus untuk memotong roti sandwic (c) Mengambil dan menyusun sayur/bahan tanpa sentuhan langsung tangan.</li>
+<li>(1) RM0.71 atau RM0.72 (5.00 ÷ 14 × 2) (2) RM0.67 atau RM0.66 (10.00 ÷ 30 × 2) (3) RM0.80 (4.00 ÷ 10 × 2) (4) RM0.30 (10.00 ÷ 1000 × 30). <strong>Jumlah:</strong> RM2.48 / RM2.49 (terima pengiraan berasaskan kos seunit dibundarkan kepada 2 tempat perpuluhan).</li>
+<li>Mana-mana dua: tukar bahan import mahal kepada bahan tempatan bermusim yang setara nutrisinya; beli secara pek jimat atau berkongsi antara kumpulan; guna kaedah masakan ringkas yang kurang bahan perasa mahal.</li>
+</ol></div></details>
+<div class="card pentaksiran-box mt"><div class="box-head"><span class="box-ic">📊</span><h3>Pentaksiran</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Murid mengenal pasti bahan menu yang dipilih</td>
+<td>Senarai bahan kumpulan</td>
+<td><span class="tp-badge tp-1">TP1</span></td>
+</tr>
+<tr>
+<td>Murid mengenal pasti peralatan dan menerangkan fungsinya</td>
+<td>Padanan Arena Dapur, Lembaran kerja 2</td>
+<td><span class="tp-badge tp-2">TP2</span></td>
+</tr>
+<tr>
+<td>Murid merancang resipi menu sihat dengan justifikasi serta mengira kos bahan dengan tepat</td>
+<td>Dokumen Cef Muda, fail hamparan Kira Kos</td>
+<td><span class="tp-badge tp-3">TP3</span></td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-3">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Unit 3</span><span class="pill">🗓️ Minggu 22</span><span class="pill gray">⚙️ Fasa Perancangan</span><span class="pill gray">📖 BT hlm. 79–82</span></div><h2>Etika digital dan media kreatif promosi</h2><div class="unit-sp-row"><span class="sp-tag">SP 2.2.5</span><span class="sp-tag">SP 2.2.6</span></div></div>
+<div class="unit-lead"><p>Murid memahami hak cipta serta lima prinsip etika penghasilan kandungan digital, lalu memilih media kreatif digital yang paling sesuai dan melakar draf bahan promosi menu sihat.</p></div>
+<div class="modul-split mt"><div class="card obj-box"><div class="box-head"><span class="box-ic">🎯</span><h3>Objektif</h3></div><ul>
+<li><span class="sp-code">SP 2.2.5</span> Mengenal pasti etika digital yang perlu diamalkan (skop: hak cipta).</li>
+<li><span class="sp-code">SP 2.2.6</span> Mengenal pasti media kreatif digital yang digunakan untuk bahan promosi.</li>
+</ul></div><div><figure class="modul-fig"><img src="assets/img/modul2-media-etika.jpg" alt="Media kreatif digital untuk promosi makanan sihat dan etika hak cipta" loading="lazy"><figcaption>Ilustrasi 3.1: Gabungan media promosi (AR, video, podcast, poster digital) yang dihasilkan dengan mematuhi etika hak cipta dan privasi.</figcaption></figure></div></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: hak cipta dan etika digital (BT hlm. 79)</h3></div><p><strong>Hak cipta (Akta Hak Cipta 1987 [pindaan 2022]):</strong> tanggungjawab moral dan perundangan pengguna teknologi untuk menghormati hak eksklusif pencipta terhadap karya digital mereka.</p>
+<p><strong>Lima kepentingan menjaga hak cipta:</strong> mengelakkan plagiat; menghormati usaha dan kreativiti pencipta asal; menghasilkan kandungan jujur dan berkualiti; memupuk integriti dalam dunia digital; mewujudkan budaya penggunaan media yang bertanggungjawab.</p>
+<p><strong>Lima etika penghasilan kandungan digital (ISTE, 2024):</strong></p>
+<ol>
+<li>Hormati hak cipta dan harta intelek (guna bahan asli atau lesen terbuka/bebas royalti).</li>
+<li>Nyatakan sumber atau kredit pencipta asal.</li>
+<li>Pastikan ketepatan dan kesahihan maklumat (tiada dakwaan kesihatan palsu).</li>
+<li>Hormati privasi (jangan paparkan wajah atau data peribadi individu tanpa izin).</li>
+<li>Hasilkan kandungan yang sesuai dan tidak memudaratkan.</li>
+</ol></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: jenis media kreatif digital (BT hlm. 80–81)</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Media kreatif digital</th>
+<th>Penerangan ringkas</th>
+<th>Kegunaan promosi paling sesuai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Video</td>
+<td>Gabungan imej bergerak dan audio</td>
+<td>Demonstrasi langkah menyediakan hidangan atau ulasan rasa</td>
+</tr>
+<tr>
+<td>Realiti Terimbuh (AR)</td>
+<td>Paparan objek maya di atas dunia sebenar melalui skrin peranti</td>
+<td>Memapar model 3D hidangan atau info nutrien melalui imbasan menu</td>
+</tr>
+<tr>
+<td>Realiti Maya (VR)</td>
+<td>Persekitaran maya 3D realistik menggunakan set kepala</td>
+<td>Simulasi ruang dapur interaktif</td>
+</tr>
+<tr>
+<td>Animasi 2D / 3D</td>
+<td>Grafik bergerak memberi ilusi pergerakan</td>
+<td>Infografik bergerak tentang khasiat nutrien atau cerita pendek</td>
+</tr>
+<tr>
+<td>Podcast</td>
+<td>Media berasaskan audio (perbualan / temu bual)</td>
+<td>Perkongsian tip pemakanan sihat dan resipi</td>
+</tr>
+<tr>
+<td>Poster Digital</td>
+<td>Visual elektronik statik (teks, imej, grafik)</td>
+<td>Mesej ringkas pantas dibaca di papan kenyataan digital / media sosial</td>
+</tr>
+<tr>
+<td>Persembahan Multimedia</td>
+<td>Slaid gabungan teks, grafik, audio, video dan animasi</td>
+<td>Katalog menu digital atau pembentangan produk</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="card pdpc-box mt"><div class="box-head"><span class="box-ic">🕒</span><h3>Langkah PdPc (60 minit)</h3></div><ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Paparkan dua contoh poster makanan — satu dengan gambar bertanda air (<em>watermark</em>) tanpa kredit serta dakwaan palsu ("Makan ini pasti kurus dalam 2 hari!"), dan satu lagi poster asli yang menyatakan kredit. Minta murid mengesan kesalahan.</li>
+<li><strong>Aktiviti Pilih Media</strong> <span class="time-pill">⏱ 15 min</span> Murid bermain kuiz situasi <a href="projek2.html#promosi">Pilih Media</a> di laman web untuk memadankan tujuan promosi dengan jenis media yang tepat (AR, VR, video, podcast, animasi, poster, multimedia).</li>
+<li><strong>Table Talkers</strong> <span class="time-pill">⏱ 15 min</span> Kumpulan berbincang memilih satu media kreatif untuk projek mereka dan melakar papan cerita (<em>storyboard</em>) ringkas berserta senarai etika hak cipta yang akan dipatuhi.</li>
+<li><strong>Misi Pasukan</strong> <span class="time-pill">⏱ 15 min</span> Kumpulan mendokumenkan draf bahan promosi dan penyataan etika dalam pemprosesan kata (<strong>Dari Menu ke Media</strong>).</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Guru menyemak 5 perkara dalam senarai semak etika sebelum murid merakam bahan pada minggu hadapan.</li>
+</ol></div>
+<div class="misi mt"><h4>🎯 Misi Pasukan: Dari Menu ke Media (BT hlm. 82)</h4><ul>
+<li><strong>Tugasan:</strong> pilih satu jenis media kreatif digital berdasarkan menu Unit 2; reka draf atau papan cerita bahan promosi yang beretika, menepati tujuan promosi dan menarik; nyatakan amalan etika digital yang dipatuhi; dokumenkan dalam pemprosesan kata dan muat naik ke storan awan.</li>
+<li><strong>Produk:</strong> dokumen draf / papan cerita bahan promosi berserta pelan etika hak cipta.</li>
+</ul></div>
+<div class="card lk mt"><div class="lk-head"><h3>📝 Lembaran kerja 3</h3><div class="lk-meta"><span>Nama: ___________________________</span><span>Kelas: __________</span><span>Tarikh: __________</span></div></div><ol>
+<li>Nyatakan maksud hak cipta dalam konteks penghasilan kandungan digital.</li>
+<li>Senaraikan <strong>tiga</strong> kepentingan menjaga hak cipta.</li>
+<li>Nyatakan <strong>empat</strong> prinsip etika dalam penghasilan kandungan digital.</li>
+<li>Padankan situasi promosi dengan media kreatif digital paling sesuai:
+   - (a) Menunjukkan cara menyapu inti dan melipat sandwic langkah demi langkah berserta suara penerangan.
+   - (b) Mengimbas kad menu kantin dengan telefon untuk melihat model 3D hidangan di atas meja.
+   - (c) Perbualan audio berdurasi 5 minit tentang manfaat serat untuk sarapan pagi.
+   - (d) Paparan visual ringkas untuk dihebahkan pada skrin televisyen sekolah.</li>
+<li>Kumpulan anda mahu menggunakan lagu latar terkenal daripada internet dalam video promosi. Apakah tindakan beretika yang patut diambil?</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 3 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>Tanggungjawab moral dan perundangan pengguna teknologi untuk menghormati hak eksklusif pencipta terhadap karya digital mereka.</li>
+<li>Mana-mana tiga: mengelakkan plagiat; menghormati usaha dan kreativiti pencipta asal; menghasilkan kandungan jujur dan berkualiti; memupuk integriti digital; membudayakan penggunaan media bertanggungjawab.</li>
+<li>Mana-mana empat: hormati hak cipta dan harta intelek; nyatakan sumber; pastikan ketepatan dan kesahihan maklumat; hormati privasi; hasilkan kandungan sesuai dan tidak memudaratkan.</li>
+<li>(a) Video (b) Realiti Terimbuh (AR) (c) Podcast (d) Poster digital.</li>
+<li>Jangan guna muzik berhak cipta tanpa kebenaran; gantikan dengan muzik bebas royalti / lesen Creative Commons yang dibenarkan atau cipta audio sendiri, dan nyatakan kredit sumber dengan tepat.</li>
+</ol></div></details>
+<div class="card pentaksiran-box mt"><div class="box-head"><span class="box-ic">📊</span><h3>Pentaksiran</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Murid mengenal pasti etika digital berkaitan hak cipta</td>
+<td>Lembaran kerja 3, dokumen Dari Menu ke Media</td>
+<td><span class="tp-badge tp-1">TP1</span></td>
+</tr>
+<tr>
+<td>Murid mengenal pasti dan menerangkan media kreatif digital yang sesuai dengan tujuan promosi</td>
+<td>Kuiz Pilih Media, papan cerita kumpulan</td>
+<td><span class="tp-badge tp-2">TP2</span></td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-4">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Unit 4</span><span class="pill">🗓️ Minggu 23–24</span><span class="pill gray">⚙️ Fasa Pelaksanaan</span><span class="pill gray">📖 BT hlm. 83–88</span></div><h2>Penyediaan, masakan dan hidangan kreatif</h2><div class="unit-sp-row"><span class="sp-tag">SP 2.3.1</span><span class="sp-tag">SP 2.3.2</span><span class="sp-tag">SP 2.3.3</span></div></div>
+<div class="unit-lead"><p>Murid menyediakan bahan dan peralatan mengikut resipi, melaksanakan langkah penyediaan makanan sihat dengan mematuhi keselamatan dan sanitasi, serta menghidangkannya secara kreatif sambil merakam bahan visual untuk promosi.</p></div>
+<div class="modul-split mt"><div class="card obj-box"><div class="box-head"><span class="box-ic">🎯</span><h3>Objektif</h3></div><ul>
+<li><span class="sp-code">SP 2.3.1</span> Menyediakan peralatan dan bahan yang diperlukan berdasarkan resipi yang dipilih.</li>
+<li><span class="sp-code">SP 2.3.2</span> Melaksanakan langkah kerja penyediaan makanan sihat mengikut resipi yang dipilih.</li>
+<li><span class="sp-code">SP 2.3.3</span> Menghidang makanan sihat yang telah disediakan dengan kreatif.</li>
+<li>Nota DK: maklum balas persembahan hidangan makanan sihat daripada rakan dan guru direkod bagi tujuan analisis pada SP 2.5.2.</li>
+</ul></div><div><figure class="modul-fig"><img src="assets/img/fasa2-pelaksanaan.jpg" alt="Fasa Pelaksanaan: Penyediaan bahan, peralatan, masakan dan persembahan kreatif" loading="lazy"><figcaption>Ilustrasi 4.0: Fasa Pelaksanaan — menyedia bahan dan peralatan, memasak mengikut prosedur sanitasi dan menghidang secara kreatif.</figcaption></figure></div></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: persediaan dan persembahan kreatif (BT hlm. 83–87)</h3></div><p><strong>Menyediakan peralatan:</strong> kenal pasti peralatan, periksa arahan pengendalian, pastikan semua bersih dan berfungsi, susun ikut urutan penggunaan.</p>
+<p><strong>Menyediakan bahan:</strong> sukat dengan tepat, cuci bersih (air mengalir untuk sayur/buah), potong/hiris mengikut keperluan, asingkan ikut urutan memasak dalam bekas bertutup untuk elak pencemaran silang, simpan bahan mudah rosak dalam peti sejuk sebelum dimasak.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gaya persembahan kreatif (BT hlm. 87)</th>
+<th>Ciri utama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pinggan Variasi Warna</td>
+<td>Susun buah atau sayur mengikut kepelbagaian warna semula jadi</td>
+</tr>
+<tr>
+<td>Bento Sihat</td>
+<td>Hidangan lengkap disusun kemas dalam bekas bertema yang menarik</td>
+</tr>
+<tr>
+<td>Gubahan Buah Potong (<em>Fruit Plating</em>)</td>
+<td>Buah dipotong dalam pelbagai bentuk kreatif</td>
+</tr>
+<tr>
+<td>Sandwic Bentuk Kreatif</td>
+<td>Sandwic dipotong, dibentuk atau dihias menarik</td>
+</tr>
+<tr>
+<td>Salad dalam Balang (<em>Salad Jar</em>)</td>
+<td>Sayur dan buah disusun berlapis dalam balang jernih</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="card amali-box mt"><div class="box-head"><span class="box-ic">🛠️</span><h3>Amali: Sandwic Telur Sihat (Minggu 23–24, BT hlm. 84–88)</h3></div><div class="amali-grid"><div><div class="safety-strip"><b>⚠️ Prosedur keselamatan:</b> basuh tangan dengan sabun sebelum dan selepas mengendalikan bahan; pakai apron dan penutup kepala; ikat rambut panjang; keringkan lantai; kendalikan pisau dan air mendidih dengan berhati-hati; guna landas cincang berasingan; semak tarikh luput roti dan keadaan telur (tidak retak).</div>
+<p><strong>Langkah kerja (set rujukan sandwic telur):</strong></p>
+<ol class="steps-list">
+<li>Sediakan peralatan dan bahan yang bersih mengikut urutan (periuk, mangkuk, garpu, sudu, pisau, penyepit, landas hijau untuk sayur, landas putih untuk roti).</li>
+<li>Basuh salad, tomato dan timun dengan air mengalir sebelum dipotong; potong di atas landas hijau.</li>
+<li>Rebus telur dalam periuk kecil selama <strong>8–10 minit</strong> sehingga masak sempurna (di bawah pengawasan guru jika menggunakan dapur).</li>
+<li>Kupas telur rebus yang telah sejuk sedikit dan lenyekkan isinya menggunakan garpu di dalam mangkuk.</li>
+<li>Masukkan mayonis, sedikit garam dan lada sulah (ambil mayonis dengan sudu bersih dan kering), lalu gaul rata menjadi inti.</li>
+<li>Sapu mentega nipis pada permukaan roti di atas landas putih menggunakan pisau mentega.</li>
+<li>Letakkan inti telur dan susun salad, timun serta tomato menggunakan <strong>penyepit</strong> (elak sentuhan tangan langsung).</li>
+<li>Tutup dengan sekeping lagi roti, potong secara kemas (segi tiga atau bentuk kreatif) dan hidangkan di atas pinggan dengan hiasan menarik.</li>
+</ol>
+<div class="teacher-tip"><b>💡 Nota guru:</b> Sebelum amali bermula, isi dan tandatangani <strong>Lampiran A (Senarai Semak Keselamatan &amp; Sanitasi Dapur)</strong>. Minta murid berlatih urutan langkah dahulu dalam simulasi <a href="projek2.html#sandwic">Aksi Dapur: Sandwic Telur</a>. Pastikan setiap kumpulan melantik seorang jurugambar/juruvideo untuk merakam foto atau klip pendek proses dan hidangan siap (bahan promosi Unit 5) <strong>serta mengedarkan borang penilaian rasa dan persembahan hidangan</strong> daripada rakan dan guru untuk dianalisis dalam Unit 6!</div></div><div class="amali-media"><figure class="modul-fig"><img src="assets/img/modul2-amali-dapur.jpg" alt="Stesen penyediaan sandwic telur: roti pada landas putih, sayur pada landas hijau, penyepit dan pinggan kreatif" loading="lazy"><figcaption>Rajah 4.1: Stesen amali sandwic telur — gunakan landas cincang berkod warna dan penyepit untuk kebersihan serta elakkan pencemaran silang.</figcaption></figure><div class="wire-legend"><span class="wl-item"><i class="wl-dot" style="background:#16a34a"></i><b>Landas Hijau:</b> Sayur-sayuran</span><span class="wl-item"><i class="wl-dot" style="background:#ffffff"></i><b>Landas Putih:</b> Roti sandwic</span><span class="wl-item"><b>🥢 Penyepit:</b> Susun sayur tanpa sentuhan tangan</span></div></div></div></div>
+<div class="card flat mt"><div class="box-head"><span class="box-ic">📋</span><h3>Pengurusan stesen amali</h3></div><ul>
+<li><strong>Agihan peranan kumpulan:</strong> Cef Utama (penyediaan inti &amp; memasak), Pegawai Sanitasi &amp; Keselamatan (menyemak PPE, landas berkod warna, kebersihan stesen), Penggaya Hidangan (persembahan kreatif), Jurugambar &amp; Pencatat Maklum Balas (rakaman promosi dan rekod skor persembahan hidangan).</li>
+<li><strong>Jika kemudahan dapur terhad:</strong> guru boleh merebus telur secara berpusat atau menjalankan giliran stesen; murid yang menunggu giliran menyiapkan skrip rakaman dan senarai semak sanitasi.</li>
+</ul></div>
+<div class="card pdpc-box mt"><div class="box-head"><span class="box-ic">🕒</span><h3>Langkah PdPc</h3></div><p><strong>Minggu 23: Persediaan &amp; Memasak Mengikut Resipi (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi &amp; taklimat sanitasi</strong> <span class="time-pill">⏱ 10 min</span> Semakan PPE (apron, penutup kepala, kuku pendek, tangan dicuci) dan tandatangan <a href="#lampiran">Lampiran A</a>. Uji pengetahuan murid dengan simulasi pantas <a href="projek2.html#sandwic">Aksi Dapur</a>.</li>
+<li><strong>Persediaan bahan dan peralatan</strong> <span class="time-pill">⏱ 15 min</span> Kumpulan menyusun peralatan mengikut urutan, membasuh serta menyukat bahan.</li>
+<li><strong>Amali penyediaan makanan sihat</strong> <span class="time-pill">⏱ 25 min</span> Kumpulan melaksanakan langkah penyediaan mengikut resipi pilihan sambil merakam gambar/video proses kerja.</li>
+<li><strong>Kemas stesen</strong> <span class="time-pill">⏱ 10 min</span> Cuci peralatan, lap meja kerja dan buang sisa organik secara teratur.</li>
+</ol>
+<p><strong>Minggu 24: Cef Kreatif — Sedia, Hias dan Hidang (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 5 min</span> Paparkan 5 gaya persembahan kreatif (BT hlm. 87) sebagai inspirasi.</li>
+<li><strong>Sesi menghias dan fotografi makanan</strong> <span class="time-pill">⏱ 25 min</span> Kumpulan menghias hidangan secara kreatif dan mengambil gambar/video sudut terbaik dalam pencahayaan yang jelas untuk bahan promosi.</li>
+<li><strong>Gallery Walk &amp; Rekod Maklum Balas Hidangan</strong> <span class="time-pill">⏱ 25 min</span> Rakan dan guru menilai persembahan serta rasa hidangan (kreativiti, kebersihan, rasa, keseimbangan nutrien) dan merekodkan komen bertulis atau digital.</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Muat naik semua foto/video dan rekod maklum balas hidangan ke storan awan.</li>
+</ol></div>
+<div class="misi mt"><h4>🎯 Misi Pasukan: Cef Kreatif: Sedia, Hias dan Hidang (BT hlm. 88)</h4><ul>
+<li><strong>Tugasan:</strong> sediakan bahan dan peralatan mengikut perancangan Fasa 1; laksanakan langkah penyediaan makanan sihat; rakam gambar atau video sepanjang proses; hidangkan makanan secara kreatif; kumpul maklum balas hidangan; muat naik semua rakaman ke storan awan.</li>
+<li><strong>Produk:</strong> hidangan makanan sihat yang dihias kreatif, folder gambar/video mentah di storan awan, dan rekod maklum balas persembahan hidangan.</li>
+</ul></div>
+<div class="card lk mt"><div class="lk-head"><h3>📝 Lembaran kerja 4</h3><div class="lk-meta"><span>Nama: ___________________________</span><span>Kelas: __________</span><span>Tarikh: __________</span></div></div><ol>
+<li>Senaraikan <strong>empat</strong> amalan kebersihan dan keselamatan diri pengendali makanan sebelum memulakan kerja di dapur.</li>
+<li>Mengapakah penyepit (<em>tongs</em>) digunakan untuk menyusun hirisan timun, tomato dan daun salad ke atas sandwic?</li>
+<li>Susun langkah menyediakan sandwic telur berikut mengikut urutan betul:
+   - (a) Sapu mentega pada roti
+   - (b) Rebus telur 8–10 minit
+   - (c) Gaul isi telur bersama mayonis, garam dan lada sulah
+   - (d) Tutup dengan sekeping roti dan potong
+   - (e) Kupas dan lenyekkan telur rebus
+   - (f) Letak inti telur dan susun sayur menggunakan penyepit</li>
+<li>Cadangkan <strong>dua</strong> cara menghias sandwic telur atau hidangan sihat supaya lebih menarik minat murid sekolah.</li>
+<li>Mengapakah rakaman foto dan video perlu diambil semasa proses penyediaan dan penghidangan makanan?</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 4 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>Mana-mana empat: basuh tangan dengan sabun; pakai apron bersih; pakai penutup kepala (dan ikat rambut); kuku pendek dan bersih; tidak memakai barang kemas pada tangan; tidak sakit berjangkit / tutup luka dengan plaster kalis air.</li>
+<li>Untuk mengurangkan sentuhan langsung tangan pada makanan sedia dimakan dan mengelakkan pemindahan bakteria / pencemaran silang.</li>
+<li>(b), (e), (c), (a), (f), (d).</li>
+<li>Mana-mana dua: potong bentuk segi tiga/bintang kreatif; susun dalam bekas Bento Sihat dengan pemisah warna; tambah variasi warna sayur/buah (merah tomato, hijau salad, kuning telur); hiaskan pinggan secara seimbang dan kemas.</li>
+<li>Sebagai bahan visual asli milik sendiri untuk menghasilkan iklan/promosi digital yang beretika pada Unit 5, serta sebagai bukti pelaksanaan amali.</li>
+</ol></div></details>
+<div class="card pentaksiran-box mt"><div class="box-head"><span class="box-ic">📊</span><h3>Pentaksiran</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Murid menyediakan bahan, peralatan dan memasak mengikut resipi serta mematuhi sanitasi</td>
+<td>Pemerhatian amali, Lampiran A, gambar proses</td>
+<td><span class="tp-badge tp-3">TP3</span></td>
+</tr>
+<tr>
+<td>Murid menghidang makanan sihat dengan kreatif dan menarik</td>
+<td>Penilaian hasil hidangan, Gallery Walk</td>
+<td><span class="tp-badge tp-4">TP4</span></td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-5">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Unit 5</span><span class="pill">🗓️ Minggu 25–26</span><span class="pill gray">⚙️ Fasa Pelaksanaan</span><span class="pill gray">📖 BT hlm. 89–91</span></div><h2>Bahan promosi digital dan persembahan</h2><div class="unit-sp-row"><span class="sp-tag">SP 2.3.4</span><span class="sp-tag">SP 2.3.5</span></div></div>
+<div class="unit-lead"><p>Murid menyunting rakaman gambar atau video daripada amali Unit 4 menjadi bahan promosi digital yang mematuhi etika hak cipta, menulis kapsyen menarik, dan mempersembahkannya kepada kelas.</p></div>
+<div class="modul-split mt"><div class="card obj-box"><div class="box-head"><span class="box-ic">🎯</span><h3>Objektif</h3></div><ul>
+<li><span class="sp-code">SP 2.3.4</span> Menghasilkan bahan promosi menggunakan media kreatif digital dengan beretika.</li>
+<li><span class="sp-code">SP 2.3.5</span> Mempersembahkan bahan promosi menggunakan media kreatif digital.</li>
+<li>Nota DK: meliputi rakaman gambar/video, penyuntingan dan penerbitan bahan promosi.</li>
+</ul></div><div><figure class="modul-fig"><img src="assets/img/modul2-promosi.svg" alt="Studio suntingan digital untuk menghasilkan poster dan video promosi makanan sihat beretika" loading="lazy"><figcaption>Ilustrasi 5.1: Enam langkah penghasilan promosi digital — perancangan, penghasilan, penyuntingan, penilaian etika, penerbitan dan persembahan.</figcaption></figure></div></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: penghasilan dan persembahan promosi (BT hlm. 89–91)</h3></div><p><strong>Enam langkah menghasilkan bahan promosi digital (BT hlm. 89):</strong></p>
+<ol>
+<li><strong>Perancangan:</strong> tentukan menu, mesej utama dan sasaran penonton; sediakan papan cerita dan draf.</li>
+<li><strong>Penghasilan:</strong> lakukan rakaman video penyediaan atau ambil foto hidangan yang kemas dan jelas pencahayaannya.</li>
+<li><strong>Penyuntingan:</strong> sunting rakaman; tambah teks maklumat (nama menu, nutrien, harga), audio atau grafik bebas hak cipta.</li>
+<li><strong>Penilaian etika:</strong> semak hak cipta teks, audio dan grafik; pastikan tiada plagiat, tiada dakwaan palsu dan privasi terpelihara.</li>
+<li><strong>Penerbitan:</strong> eksport dalam format akhir yang sesuai (cth. PNG, MP4, PDF) dan pilih pelantar promosi sesuai (paparan digital sekolah, media sosial rasmi sekolah atau portal kelas).</li>
+<li><strong>Persembahan &amp; pengedaran:</strong> bentangkan dan kongsikan dengan <strong>kapsyen yang ringkas, jelas dan kreatif</strong> supaya mudah diingati.</li>
+</ol></div>
+<div class="card pdpc-box mt"><div class="box-head"><span class="box-ic">🕒</span><h3>Langkah PdPc</h3></div><p><strong>Minggu 25: Studio Suntingan &amp; Semakan Etika (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Guru memaparkan demo ringkas <a href="projek2.html#promosi">Studio Poster Beretika</a> — menunjukkan bagaimana butang muat turun hanya aktif selepas kesemua 5 kotak semakan etika ditandakan.</li>
+<li><strong>Bengkel penyuntingan</strong> <span class="time-pill">⏱ 35 min</span> Kumpulan menyunting gambar/video daripada Unit 4 menggunakan aplikasi pilihan (Canva, CapCut, Studio Poster laman web atau aplikasi slaid). Pastikan nama hidangan, maklumat nutrien/harga dan kredit sumber dimasukkan.</li>
+<li><strong>Semakan etika rakan sebaya</strong> <span class="time-pill">⏱ 10 min</span> Kumpulan bertukar draf dengan rakan sebelah untuk menyemak 5 kriteria etika (hak cipta, kredit sumber, ketepatan info, privasi, kesesuaian).</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Eksport hasil akhir dan muat naik ke storan awan.</li>
+</ol>
+<p><strong>Minggu 26 (Bahagian A): Persembahan Bahan Promosi (30 minit — disambung Unit 6)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Persembahan kumpulan</strong> <span class="time-pill">⏱ 25 min</span> Setiap kumpulan mempersembahkan bahan promosi digital (3 minit/kumpulan), menerangkan sasaran pengguna, pilihan pelantar, kapsyen dan langkah etika yang dipatuhi.</li>
+<li><strong>Persediaan maklum balas</strong> <span class="time-pill">⏱ 5 min</span> Catat pautan bahan promosi untuk diedarkan dalam borang maklum balas pada minggu berikutnya.</li>
+</ol></div>
+<div class="misi mt"><h4>🎯 Misi Pasukan: Karya Kreatif Promosi Beretika (BT hlm. 91)</h4><ul>
+<li><strong>Tugasan:</strong> sunting gambar atau video Unit 4 menjadi bahan promosi pilihan (poster digital, video pendek, animasi atau persembahan multimedia); tambah teks menu dan audio/grafik bebas hak cipta; semak pematuhan etika digital; muat naik ke storan awan dan bentangkan.</li>
+<li><strong>Produk:</strong> bahan promosi digital akhir (PNG/MP4/pautan) dan slaid atau catatan persembahan.</li>
+</ul></div>
+<div class="card lk mt"><div class="lk-head"><h3>📝 Lembaran kerja 5</h3><div class="lk-meta"><span>Nama: ___________________________</span><span>Kelas: __________</span><span>Tarikh: __________</span></div></div><ol>
+<li>Susun enam langkah menghasilkan bahan promosi secara digital mengikut urutan yang betul: <em>Penerbitan, Perancangan, Penilaian Etika, Penghasilan, Persembahan dan Pengedaran, Penyuntingan</em>.</li>
+<li>Nyatakan <strong>tiga</strong> maklumat penting yang wajar dipaparkan pada poster atau video promosi menu makanan sihat sekolah.</li>
+<li>Senaraikan <strong>empat</strong> perkara dalam senarai semak etika sebelum menerbitkan bahan promosi digital.</li>
+<li>Tulis satu <strong>kapsyen ringkas dan kreatif</strong> (maksimum 15 patah perkataan) untuk mempromosikan hidangan sandwic telur sihat kepada murid sekolah.</li>
+<li>Mengapakah pemilihan format fail dan pelantar pengedaran perlu disesuaikan dengan jenis bahan promosi?</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 5 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>Perancangan → Penghasilan → Penyuntingan → Penilaian Etika → Penerbitan → Persembahan dan Pengedaran.</li>
+<li>Mana-mana tiga: nama hidangan; kandungan nutrien utama / kelebihan sihat; anggaran harga sehidangan; bahan utama / maklumat alahan atau status halal; kredit pencipta.</li>
+<li>Mana-mana empat: gambar/audio milik sendiri atau bebas hak cipta; sumber dinyatakan; maklumat tepat dan sahih tanpa dakwaan palsu; hormati privasi (tiada wajah individu tanpa izin); kandungan sesuai dan tidak memudaratkan.</li>
+<li>Terima kapsyen kreatif dan tepat, cth. <em>"Sarapan bertenaga, sandwic telur segar! Cukup nutrien, jimat cuma RM3.09 setiap pagi!"</em></li>
+<li>Supaya mesej promosi dapat diakses dengan jelas, dimuatkan tanpa ralat dan berkesan menjangkau kumpulan sasaran yang menggunakan pelantar tersebut.</li>
+</ol></div></details>
+<div class="card pentaksiran-box mt"><div class="box-head"><span class="box-ic">📊</span><h3>Pentaksiran</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Murid menghasilkan bahan promosi media kreatif digital dengan mematuhi etika hak cipta</td>
+<td>Fail bahan promosi, senarai semak etika</td>
+<td><span class="tp-badge tp-3">TP3</span></td>
+</tr>
+<tr>
+<td>Murid mempersembahkan bahan promosi dengan jelas dan meyakinkan</td>
+<td>Pembentangan kumpulan Minggu 26</td>
+<td><span class="tp-badge tp-3">TP3</span></td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-6">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Unit 6</span><span class="pill">🗓️ Minggu 26–27</span><span class="pill gray">⚙️ Fasa Pelaksanaan & Penilaian</span><span class="pill gray">📖 BT hlm. 92–101</span></div><h2>Inovasi pemakanan dengan AI dan penilaian maklum balas</h2><div class="unit-sp-row"><span class="sp-tag">SP 2.4.1</span><span class="sp-tag">SP 2.5.1</span><span class="sp-tag">SP 2.5.2</span></div></div>
+<div class="unit-lead"><p>Murid memanfaatkan aplikasi AI secara beretika untuk mencadangkan inovasi makanan sihat, kemudian mengumpul dan menganalisis maklum balas pengguna terhadap persembahan hidangan, bahan promosi dan idea inovasi.</p></div>
+<div class="modul-split mt"><div class="card obj-box"><div class="box-head"><span class="box-ic">🎯</span><h3>Objektif</h3></div><ul>
+<li><span class="sp-code">SP 2.4.1</span> Mencadangkan inovasi berkaitan bidang pemakanan sihat menggunakan aplikasi kecerdasan buatan.</li>
+<li><span class="sp-code">SP 2.5.1</span> Mengumpul maklum balas pengguna mengenai bahan promosi yang dipersembahkan dan cadangan inovasi bidang pemakanan sihat.</li>
+<li><span class="sp-code">SP 2.5.2</span> Menganalisis maklum balas persembahan makanan sihat, bahan promosi dan cadangan inovasi bidang pemakanan sihat yang dikumpulkan.</li>
+<li>Nota DK: analisis persembahan makanan sihat merangkumi maklum balas yang dikumpul semasa pelaksanaan SP 2.3.3.</li>
+</ul></div><div><figure class="modul-fig"><img src="assets/img/modul2-inovasi-maklumbalas.jpg" alt="Inovasi makanan sihat dengan bantuan AI dan carta analisis maklum balas pengguna" loading="lazy"><figcaption>Ilustrasi 6.1: Gabungan idea inovasi pemakanan sihat (cth. Capati Kerabu Mangga Ayam) bersama AI dan analisis maklum balas pengguna.</figcaption></figure></div></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: peranan AI dalam inovasi makanan (BT hlm. 92–94, 162–164)</h3></div><div class="modul-split"><div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Peranan aplikasi AI</th>
+<th>Peranan murid (penilai akhir)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menjana cadangan resipi inovatif berdasarkan <em>prompt</em></td>
+<td>Menapis dan menilai idea agar <strong>realistik, selamat, halal</strong> dan sesuai</td>
+</tr>
+<tr>
+<td>Menganalisis anggaran maklumat nutrisi bahan atau hidangan</td>
+<td>Mengubah suai rasa dan bahan mengikut <strong>selera tempatan dan lokaliti</strong></td>
+</tr>
+<tr>
+<td>Mencipta visual penyajian dan draf konsep promosi</td>
+<td>Melaksanakan uji cuba sebenar serta memastikan <strong>keselamatan makanan</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Contoh inovasi BT hlm. 94 — Capati Kerabu Mangga Ayam:</strong> gabungan tradisional dan moden — capati (karbohidrat), ayam panggang (protein), dan kerabu mangga segar (vitamin, mineral dan serat). Guna 5 elemen <em>prompt</em> (<em>Peranan, Tugasan, Konteks, Format, Kekangan</em>) di <a href="ai.html#prompt">Misi AI</a>.</p></div><div><figure class="modul-fig"><img src="assets/img/ai-cover.jpg" alt="Penggunaan kecerdasan buatan (AI) secara beretika untuk menjana dan menyemak idea inovasi" loading="lazy"><figcaption>Ilustrasi 6.2: AI hanya memberi cadangan awal — murid bertanggungjawab menapis kesesuaian halal, keselamatan, lokaliti dan kos.</figcaption></figure></div></div></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: mengumpul dan menganalisis maklum balas (BT hlm. 95–98)</h3></div><p><strong>Tiga kaedah pengumpulan maklum balas:</strong> pemerhatian/borang semasa hidangan, temu bual ringkas dengan sasaran pengguna/pakar, dan borang soal selidik dalam talian (paling pantas, menjangkau ramai responden, jimat kos dan mesra alam).</p>
+<p><strong>Skala Likert 5 mata (BT hlm. 97):</strong> 1 = Sangat Tidak Faham, 2 = Tidak Faham, 3 = Neutral, 4 = Faham, 5 = Sangat Faham.</p>
+<p><strong>Empat langkah analisis maklum balas (BT hlm. 98):</strong></p>
+<ol>
+<li><strong>Kumpulkan</strong> semua maklum balas (termasuk maklum balas persembahan makanan SP 2.3.3, bahan promosi dan cadangan inovasi).</li>
+<li><strong>Kategorikan</strong> komen kepada <strong>aspek positif (kekuatan)</strong> dan <strong>aspek penambahbaikan (kelemahan)</strong>.</li>
+<li><strong>Nilaikan</strong> komen berdasarkan keperluan pengguna sebenar dan kebolehlaksanaan.</li>
+<li><strong>Cadangkan dan laksanakan penambahbaikan</strong> pada hidangan, bahan promosi atau inovasi.</li>
+</ol></div>
+<div class="card pdpc-box mt"><div class="box-head"><span class="box-ic">🕒</span><h3>Langkah PdPc</h3></div><p><strong>Minggu 26 (Bahagian B): Revolusi Inovasi Pintar (30 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 5 min</span> Paparkan contoh inovasi <strong>Capati Kerabu Mangga Ayam</strong>. Tanya: "Bagaimana AI boleh membantu mencetuskan idea gabungan menu tradisional dan moden?"</li>
+<li><strong>Aktiviti pembina prompt &amp; peranan AI</strong> <span class="time-pill">⏱ 15 min</span> Murid melengkapkan aktiviti isihan <a href="projek2.html#maklumbalas">Peranan AI vs Murid</a> dan membina satu <em>prompt</em> 5 elemen di <a href="ai.html#prompt">Misi AI</a> (pilih preset <em>Menu sihat kreatif</em>).</li>
+<li><strong>Penjanaan idea inovasi</strong> <span class="time-pill">⏱ 10 min</span> Kumpulan menguji <em>prompt</em>, menapis jawapan AI (status halal, kos, kesediaan bahan setempat) dan mencatat satu cadangan inovasi untuk dimuatkan dalam soal selidik minggu depan.</li>
+</ol>
+<p><strong>Minggu 27: Kumpul, Analisis &amp; Tambah Baik (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Murid mencuba simulasi <a href="projek2.html#maklumbalas">Analisis Maklum Balas</a>: mengisih 7 komen kepada Positif vs Penambahbaikan dan membaca carta Skala Likert.</li>
+<li><strong>Pengumpulan maklum balas</strong> <span class="time-pill">⏱ 15 min</span> Kumpulan menyediakan borang soal selidik ringkas (rujuk <a href="#lampiran">Lampiran C</a>) dan mengedarkan pautan/kod QR kepada rakan kelas dan guru untuk menilai bahan promosi serta idea inovasi mereka.</li>
+<li><strong>Analisis bersepadu</strong> <span class="time-pill">⏱ 25 min</span> Kumpulan menggabungkan data soal selidik dengan rekod maklum balas hidangan Unit 4 (SP 2.3.3) dalam hamparan elektronik, membina carta palang/pai, mengenal pasti kekuatan dan kelemahan, lalu mencatat tindakan penambahbaikan (<strong>Inovasi Sihat: Reka, Nilai dan Tambah Baik</strong>).</li>
+<li><strong>Refleksi diri &amp; penutup</strong> <span class="time-pill">⏱ 10 min</span> Murid menjawab 4 soalan Praktis Refleksi (masalah, punca, tindakan, hasil — BT hlm. 99) dan mencuba cabaran slogan 5 patah perkataan.</li>
+</ol></div>
+<div class="misi mt"><h4>🎯 Misi Pasukan: Inovasi Sihat: Reka, Nilai dan Tambah Baik (BT hlm. 98)</h4><ul>
+<li><strong>Tugasan:</strong> pilih kaedah pengumpulan maklum balas; kumpul maklum balas persembahan hidangan (Unit 4), bahan promosi (Unit 5) dan idea inovasi; kategorikan dan pilih komen paling relevan; bincangkan penambahbaikan; perhalusi inovasi makanan sihat dengan bantuan AI secara beretika; bentangkan dan muat naik semua hasil ke storan awan.</li>
+<li><strong>Produk:</strong> borang &amp; data soal selidik, hamparan analisis carta + rumusan penambahbaikan, dan dokumen cadangan inovasi AI (berserta salinan <em>prompt</em>).</li>
+</ul></div>
+<div class="card lk mt"><div class="lk-head"><h3>📝 Lembaran kerja 6</h3><div class="lk-meta"><span>Nama: ___________________________</span><span>Kelas: __________</span><span>Tarikh: __________</span></div></div><ol>
+<li>Nyatakan <strong>dua</strong> peranan aplikasi AI dan <strong>dua</strong> peranan murid semasa mencadangkan inovasi menu makanan sihat.</li>
+<li>Mengapakah cadangan resipi yang dijana oleh AI tidak boleh diterima terus tanpa semakan murid? Berikan <strong>tiga</strong> kriteria semakan.</li>
+<li>Senaraikan <strong>tiga</strong> kaedah mengumpul maklum balas pengguna dan nyatakan kelebihan borang soal selidik dalam talian.</li>
+<li>Susun <strong>empat</strong> langkah menganalisis maklum balas pengguna mengikut urutan betul.</li>
+<li>Berdasarkan data contoh berikut daripada 30 responden terhadap mesej poster: <em>Sangat Tidak Faham (1), Tidak Faham (2), Neutral (5), Faham (12), Sangat Faham (10)</em>.
+   - (a) Berapakah peratus responden yang memahami mesej poster (<em>Faham + Sangat Faham</em>)?
+   - (b) Jika dua komen menyatakan <em>"teks terlalu kecil"</em> dan <em>"harga tidak dipaparkan"</em>, cadangkan tindakan penambahbaikan.</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 6 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li><strong>Peranan AI:</strong> menjana cadangan resipi inovatif; menganalisis maklumat nutrisi; mencipta draf visual penyajian/promosi. <strong>Peranan murid:</strong> menapis/menilai kesesuaian (halal, selamat, realistik); mengubah suai rasa/bahan mengikut lokaliti; menjalankan uji cuba dan bertanggungjawab atas hasil akhir.</li>
+<li>AI boleh memberi cadangan yang tidak tepat, mahal atau tidak sesuai dengan keadaan setempat. Tiga kriteria semakan: status <strong>halal</strong>, <strong>keselamatan makanan</strong> / alahan, <strong>lokaliti / ketersediaan bahan</strong>, atau <strong>kos / bajet</strong>.</li>
+<li>Kaedah: temu bual ringkas, soal selidik bertulis / pemerhatian, borang soal selidik dalam talian. Kelebihan soal selidik dalam talian: menjangkau responden ramai dengan cepat, jimat kos, mudah dianalisis dalam hamparan elektronik dan mesra alam (kurang kertas).</li>
+<li>Kumpul semua maklum balas → Kategorikan kepada aspek positif dan aspek penambahbaikan → Nilai komen mengikut keperluan pengguna sebenar → Buat penambahbaikan.</li>
+<li>(a) (12 + 10) ÷ 30 × 100% = <strong>73.3%</strong> (22 daripada 30 responden). (b) Besarkan saiz fon maklumat utama pada poster supaya mudah dibaca dari jauh dan paparkan harga sehidangan dengan jelas.</li>
+</ol></div></details>
+<div class="card pentaksiran-box mt"><div class="box-head"><span class="box-ic">📊</span><h3>Pentaksiran</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Murid mengumpul maklum balas pengguna menggunakan borang digital</td>
+<td>Pautan borang &amp; respons soal selidik</td>
+<td><span class="tp-badge tp-3">TP3</span></td>
+</tr>
+<tr>
+<td>Murid mencadangkan inovasi pemakanan sihat menggunakan AI secara beretika</td>
+<td>Salinan prompt, draf inovasi, tapisan halal/lokaliti</td>
+<td><span class="tp-badge tp-4">TP4</span></td>
+</tr>
+<tr>
+<td>Murid menganalisis maklum balas hidangan, promosi dan inovasi serta mencadangkan penambahbaikan</td>
+<td>Hamparan analisis carta, rumusan bertulis</td>
+<td><span class="tp-badge tp-4">TP4</span></td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="pbd">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">PBD Projek 2</span><span class="pill">🗓️ Minggu 28</span><span class="pill gray">⚙️ Penilaian Akhir</span><span class="pill gray">📖 Semua Unit</span></div><h2>PBD Projek 2</h2></div>
+<div class="modul-split"><div class="lead-p"><p>TnD ditaksir sepenuhnya melalui PBD Projek. Rubrik rasmi terdapat dalam sistem pentaksiran guru; rubrik kerja di bawah membantu guru mengumpul bukti sepanjang 11 minggu PdPc supaya tahap penguasaan (TP) murid dapat ditentukan dengan tepat pada Minggu 28.</p></div><div><figure class="modul-fig"><img src="assets/img/fasa3-penilaian.jpg" alt="Pentaksiran Bilik Darjah berasaskan portfolio menu, kos, promosi digital dan maklum balas" loading="lazy"><figcaption>Ilustrasi PBD: Pentaksiran menyeluruh berasaskan bukti portfolio projek, amali masakan, bahan promosi, inovasi AI dan analisis maklum balas.</figcaption></figure></div></div>
+<div class="card mt"><div class="box-head"><span class="box-ic">📐</span><h3>Tahap penguasaan umum (DK)</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>TP</th>
+<th>Pengetahuan dan kemahiran</th>
+<th>Pelaksanaan projek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tp-badge tp-1">TP1</span></td>
+<td><strong>Tahu:</strong> menyatakan sesuatu perkara dengan beradab</td>
+<td><strong>Asas:</strong> melaksanakan projek dalam situasi terkawal dengan bimbingan penuh</td>
+</tr>
+<tr>
+<td><span class="tp-badge tp-2">TP2</span></td>
+<td><strong>Faham:</strong> menerangkan sesuatu perkara dengan beradab</td>
+<td><strong>Sederhana:</strong> melaksanakan projek dalam situasi terkawal dengan bimbingan separa</td>
+</tr>
+<tr>
+<td><span class="tp-badge tp-3">TP3</span></td>
+<td><strong>Buat:</strong> membuat sesuatu perkara dengan beradab</td>
+<td><strong>Baik:</strong> melaksanakan projek dalam pelbagai situasi dengan bimbingan minimum</td>
+</tr>
+<tr>
+<td><span class="tp-badge tp-4">TP4</span></td>
+<td><strong>Amal:</strong> mengamalkan perlakuan secara kreatif dan inovatif</td>
+<td><strong>Cekap:</strong> melaksanakan projek secara cekap dan berinovasi dengan bimbingan minimum</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="card mt"><div class="box-head"><span class="box-ic">🏆</span><h3>Cadangan rubrik kerja Projek 2</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>TP1</th>
+<th>TP2</th>
+<th>TP3</th>
+<th>TP4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Makanan sihat &amp; sanitasi (Unit 1)</td>
+<td>Menyatakan maksud makanan sihat, keselamatan &amp; sanitasi</td>
+<td>Menerangkan ciri makanan sihat dan bahaya pencemaran dengan contoh</td>
+<td>Mengaplikasikan Pinggan Suku-Suku Separuh &amp; sanitasi secara konsisten</td>
+<td>Menganalisis situasi dapur secara kritis dan memberi justifikasi tepat</td>
+</tr>
+<tr>
+<td>Perancangan menu &amp; kos (Unit 2)</td>
+<td>Menyenaraikan sebahagian bahan resipi</td>
+<td>Mengenal pasti peralatan dan menerangkan fungsinya</td>
+<td>Merancang menu sihat lengkap dan mengira kos bahan tepat dalam hamparan</td>
+<td>Mewajarkan pilihan menu berdasarkan nutrisi, kos, budaya dan lokaliti</td>
+</tr>
+<tr>
+<td>Etika &amp; media promosi (Unit 3, 5)</td>
+<td>Menyatakan konsep hak cipta secara asas</td>
+<td>Menerangkan jenis media kreatif yang sesuai untuk promosi</td>
+<td>Menghasilkan dan mempersembahkan bahan promosi digital dengan beretika</td>
+<td>Menghasilkan promosi sangat kreatif, kapsyen berimpak tinggi &amp; etika lengkap</td>
+</tr>
+<tr>
+<td>Amali masakan &amp; hidangan (Unit 4)</td>
+<td>Menyedia makanan dengan bimbingan penuh</td>
+<td>Menyedia makanan dengan bimbingan separa dan menjaga asas kebersihan</td>
+<td>Menyedia bahan, peralatan dan memasak mengikut resipi dengan selamat</td>
+<td>Menghidangkan makanan secara sangat kreatif serta mengurus sanitasi teladan</td>
+</tr>
+<tr>
+<td>Inovasi AI &amp; maklum balas (Unit 6)</td>
+<td>Mengumpul maklum balas dengan bimbingan</td>
+<td>Merekod maklum balas dalam borang tanpa analisis lengkap</td>
+<td>Mengumpul dan menyusun data maklum balas ke dalam carta</td>
+<td>Mencadangkan inovasi AI beretika dan merumus penambahbaikan berjustifikasi</td>
+</tr>
+<tr>
+<td>Nilai &amp; kerja sepasukan (semua unit)</td>
+<td>Bekerjasama apabila diarahkan</td>
+<td>Menghormati rakan serta sensitiviti agama &amp; budaya</td>
+<td>Bertanggungjawab terhadap peranan kumpulan dan sanitasi</td>
+<td>Memimpin, membimbing rakan dan mengamalkan integriti digital tinggi</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="card flat mt"><div class="box-head"><span class="box-ic">🔍</span><h3>Instrumen dan bukti</h3></div><ul>
+<li><strong>Pemerhatian amali:</strong> senarai semak keselamatan &amp; sanitasi dapur (<a href="#lampiran">Lampiran A</a>), catatan anekdot guru.</li>
+<li><strong>Portfolio digital (storan awan):</strong> slaid Jejak Nutrisi, analisis situasi dapur, dokumen resipi Cef Muda, hamparan kos bahan, papan cerita, foto/video amali, bahan promosi akhir, rekod prompt inovasi AI, borang &amp; carta analisis maklum balas.</li>
+<li><strong>Rekod maklum balas hidangan (SP 2.3.3):</strong> skor dan komen persembahan hidangan daripada rakan dan guru.</li>
+<li><strong>Refleksi kendiri &amp; kuiz:</strong> Praktis Refleksi BT hlm. 99 dan <a href="projek2.html#kuiz">Kuiz Promo Saji</a> sebagai semakan formatif.</li>
+</ul></div>
+<div class="card pdpc-box mt"><div class="box-head"><span class="box-ic">🕒</span><h3>Langkah PdPc Minggu 28 (60 minit)</h3></div><ol class="pdpc-steps">
+<li><strong>Pembentangan portfolio kumpulan</strong> <span class="time-pill">⏱ 40 min</span> setiap kumpulan 5–6 minit membentangkan menu sihat, pengiraan kos, bahan promosi, cadangan inovasi AI serta analisis maklum balas (termasuk maklum balas hidangan). Gunakan <a href="guru.html#alat">pemasa</a> di Sudut Guru.</li>
+<li><strong>Penilaian rakan sebaya</strong> <span class="time-pill">⏱ 10 min</span> kumpulan lain memberi maklum balas membina menggunakan borang ringkas.</li>
+<li><strong>Refleksi dan rumusan</strong> <span class="time-pill">⏱ 10 min</span> guru merumuskan projek dengan Rumusan Infografik BT hlm. 100–101 dan memuktamadkan rekod PBD.</li>
+</ol></div>
+<div class="card mt"><div class="box-head"><span class="box-ic">🌱</span><h3>Pemulihan dan pengayaan</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Murid</th>
+<th>Cadangan aktiviti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Belum mencapai TP3</td>
+<td>Ulang simulasi laman web (<a href="projek2.html#pinggan">Pinggan Sihat</a>, <a href="projek2.html#peralatan">Arena Dapur</a>, <a href="projek2.html#sandwic">Aksi Dapur</a>); betulkan jadual kos bahan atau lengkapkan kredit hak cipta pada poster promosi dengan bimbingan rakan pembimbing</td>
+</tr>
+<tr>
+<td>Telah mencapai TP3</td>
+<td>Tambah baik bahan promosi dengan elemen interaktif (cth. kod QR ke maklumat nutrien penuh atau animasi pendek)</td>
+</tr>
+<tr>
+<td>Telah mencapai TP4</td>
+<td>Hasilkan kompilasi <em>e-Buku Resipi Sihat Tingkatan 1</em> untuk dikongsikan di papan kenyataan digital sekolah atau portal kantin</td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="lampiran">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Lampiran</span><span class="pill gray">📎 Bahan Cetak &amp; Templat</span></div><h2>Lampiran</h2></div>
+<div class="card mt"><div class="box-head"><span class="box-ic">📎</span><h3>Lampiran A: Senarai semak keselamatan dan sanitasi dapur sebelum amali</h3></div><p>Diisi oleh pegawai sanitasi kumpulan dan ditandatangani guru sebelum kerja penyediaan makanan dimulakan.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bil.</th>
+<th>Perkara</th>
+<th>Ya</th>
+<th>Tidak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Semua ahli membasuh tangan dengan sabun dan mengeringkannya dengan tuala bersih</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Semua ahli memakai apron bersih dan penutup kepala; rambut panjang diikat kemas</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Kuku pendek dan bersih; tiada barang kemas, jam atau cincin pada tangan</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sebarang luka pada tangan ditutup kemas dengan plaster kalis air</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Semua bahan mentah diperiksa: segar, tidak berkulat, belum tamat tempoh dan telur tidak retak</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sayur-sayuran dan buah-buahan dicuci bersih di bawah air mengalir sebelum dipotong</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Landas cincang dan pisau diasingkan mengikut kod warna (hijau: sayur • putih: roti)</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Semua peralatan (periuk, mangkuk, garpu, sudu, penyepit) bersih dan kering</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Meja kerja bersih dan kering; lantai tidak licin; bahan kimia/pencuci dijauhkan daripada makanan</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Semua ahli faham peraturan pengendalian pisau, peralatan panas dan peranan masing-masing</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Tandatangan guru: ________________ Tarikh: ____________</p></div>
+<div class="card mt"><div class="box-head"><span class="box-ic">📎</span><h3>Lampiran B: Templat perancangan menu, kos dan papan cerita promosi</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bahagian</th>
+<th>Perkara yang perlu dilengkapkan kumpulan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: Identiti menu</td>
+<td>Nama kumpulan, nama hidangan, waktu makan (sarapan/tengah hari/malam), bilangan hidangan</td>
+</tr>
+<tr>
+<td>B: Nutrisi &amp; sensitiviti</td>
+<td>Pecahan Suku-Suku Separuh (karbohidrat, protein, sayur/buah), senarai 7 nutrien, semakan halal, budaya &amp; lokaliti</td>
+</tr>
+<tr>
+<td>C: Bahan &amp; peralatan</td>
+<td>Senarai bahan dengan kuantiti tepat + senarai peralatan dan fungsinya (nyatakan kod warna landas cincang)</td>
+</tr>
+<tr>
+<td>D: Jadual kos bahan</td>
+<td><code>Bil. \| Bahan \| Harga runcit (RM) \| Kuantiti pek \| Kos seunit \| Kuantiti diguna \| Jumlah (RM)</code> menggunakan formula <code>=SUM(...)</code></td>
+</tr>
+<tr>
+<td>E: Pelan promosi beretika</td>
+<td>Jenis media kreatif dipilih, mesej utama, draf lakaran/papan cerita, kapsyen ringkas, dan senarai kredit sumber bebas hak cipta</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="card doc-tpl mt"><div class="box-head"><span class="box-ic">📄</span><h3>Lampiran C: Templat borang soal selidik maklum balas digital</h3></div><pre><code>BORANG MAKLUM BALAS PROMO SAJI: [Nama Hidangan / Kumpulan]
+
+Bahagian A: Maklumat Responden
+1. Peranan:  [ ] Murid   [ ] Guru   [ ] Ibu bapa / Pelawat
+
+Bahagian B: Penilaian Persembahan &amp; Promosi (Skala Likert 1–5)
+   (1 = Sangat Tidak Setuju/Faham ... 5 = Sangat Setuju/Faham)
+2. Hidangan yang dipersembahkan kelihatan menarik, kemas dan bersih.    (1 - 5)
+3. Bahan promosi (poster/video/AR) mudah difahami mesej pemakanannya.   (1 - 5)
+4. Maklumat nutrien, harga dan kapsyen promosi jelas serta meyakinkan.  (1 - 5)
+5. Cadangan inovasi makanan sihat yang dibentangkan praktikal &amp; kreatif.(1 - 5)
+
+Bahagian C: Komen Terbuka
+6. Apakah kekuatan utama hidangan, promosi atau inovasi kumpulan ini?
+7. Apakah satu aspek yang paling perlu ditambah baik?
+</code></pre></div>
+<div class="card flat mt"><div class="box-head"><span class="box-ic">📚</span><h3>Rujukan</h3></div><ul>
+<li>Bahagian Pembangunan Kurikulum (2026). <em>Dokumen Kurikulum Teknologi dan Digital Tingkatan 1, KP2027</em> (ISBN 9789674208394), Projek 2.0: Promo Saji, hlm. 30–36.</li>
+<li>Kementerian Pendidikan Malaysia (2026). <em>Buku Teks Teknologi dan Digital Tingkatan 1</em>, Projek 2: Promo Saji, hlm. 62–101; Lampiran AI, hlm. 162–164.</li>
+<li>Kementerian Pendidikan Malaysia. <em>Kalendar Akademik Tahun 2027</em>.</li>
+<li>Laman web pembelajaran TekDigi T1: <a href="projek2.html">Projek 2</a>, <a href="ai.html">Misi AI</a>, <a href="guru.html">Sudut Guru</a>, <a href="sumber.html">Sumber</a>.</li>
+</ul></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+</main>
+<a class="btn sm top-fab no-print" id="topFab" href="#top" aria-label="Kembali ke atas">↑ Atas</a>
+<script src="assets/js/app.js?v=2"></script>
+<script>
+(function () {
+  const btn = document.getElementById("bukaSkema");
+  const all = () => [...document.querySelectorAll("details.skema")];
+  btn.onclick = () => {
+    const open = !all().every(d => d.open);
+    all().forEach(d => d.open = open);
+    btn.textContent = open ? "🔑 Tutup semua skema" : "🔑 Buka semua skema";
+  };
+
+  document.getElementById("cetakModul").onclick = () => {
+    document.body.classList.remove("print-lk-only");
+    all().forEach(d => d.open = true);
+    window.print();
+  };
+
+  document.getElementById("cetakLk").onclick = () => {
+    document.body.classList.add("print-lk-only");
+    window.print();
+  };
+
+  window.addEventListener("afterprint", () => {
+    document.body.classList.remove("print-lk-only");
+  });
+
+  /* Bar kemajuan bacaan & butang ke atas */
+  const prog = document.getElementById("readProg");
+  const fab = document.getElementById("topFab");
+  const links = [...document.querySelectorAll(".subnav a")];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+  function onScroll() {
+    const y = window.scrollY;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    if (prog) prog.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + "%";
+    if (fab) fab.classList.toggle("show", y > 420);
+
+    let cur = secs[0];
+    for (const s of secs) {
+      if (s.getBoundingClientRect().top <= 160) cur = s;
+    }
+    if (cur) {
+      links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur.id));
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

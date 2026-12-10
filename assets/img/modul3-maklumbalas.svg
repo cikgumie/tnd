@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Plus Jakarta Sans, system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg3f" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <filter id="sh3f" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg3f)"/>
+  <text x="36" y="42" font-size="20" font-weight="800" fill="#312e81">📊 Analisis Maklum Balas Pemain &amp; Penambahbaikan</text>
+  <text x="36" y="64" font-size="13" font-weight="600" fill="#64748b">Unit 6 • Penilaian Skala Likert (1–5), Pencapaian Objektif &amp; Kitaran Penambahbaikan (BT hlm. 154–158)</text>
+
+  <!-- Kad Kiri: Carta Purata Likert -->
+  <g transform="translate(36, 90)" filter="url(#sh3f)">
+    <rect width="420" height="330" rx="16" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+    <text x="20" y="30" font-size="14" font-weight="800" fill="#4338ca">Purata Penilaian Pemain (Skala 1 – 5)</text>
+
+    <!-- Bar 1 -->
+    <text x="20" y="72" font-size="12" font-weight="700" fill="#0f172a">Kepuasan &amp; Keseronokan</text>
+    <rect x="20" y="80" width="320" height="20" rx="10" fill="#f1f5f9"/>
+    <rect x="20" y="80" width="282" height="20" rx="10" fill="#6366f1"/>
+    <text x="352" y="95" font-size="12" font-weight="800" fill="#4338ca">4.4 / 5</text>
+
+    <!-- Bar 2 -->
+    <text x="20" y="132" font-size="12" font-weight="700" fill="#0f172a">Kawalan &amp; Navigasi Mudah</text>
+    <rect x="20" y="140" width="320" height="20" rx="10" fill="#f1f5f9"/>
+    <rect x="20" y="140" width="243" height="20" rx="10" fill="#3b82f6"/>
+    <text x="352" y="155" font-size="12" font-weight="800" fill="#1d4ed8">3.8 / 5</text>
+
+    <!-- Bar 3 -->
+    <text x="20" y="192" font-size="12" font-weight="700" fill="#0f172a">Kelancaran Bebas Ralat</text>
+    <rect x="20" y="200" width="320" height="20" rx="10" fill="#f1f5f9"/>
+    <rect x="20" y="200" width="294" height="20" rx="10" fill="#16a34a"/>
+    <text x="352" y="215" font-size="12" font-weight="800" fill="#15803d">4.6 / 5</text>
+
+    <!-- Bar 4 -->
+    <text x="20" y="252" font-size="12" font-weight="700" fill="#0f172a">Reka Bentuk UI &amp; Animasi</text>
+    <rect x="20" y="260" width="320" height="20" rx="10" fill="#f1f5f9"/>
+    <rect x="20" y="260" width="268" height="20" rx="10" fill="#8b5cf6"/>
+    <text x="352" y="275" font-size="12" font-weight="800" fill="#6d28d9">4.2 / 5</text>
+
+    <rect x="20" y="294" width="380" height="24" rx="8" fill="#eef2ff"/>
+    <text x="210" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">Syor kepada rakan: Ya 80% • Mungkin 15% • Tidak 5%</text>
+  </g>
+
+  <!-- Kad Kanan: Kitaran Analisis DK -->
+  <g transform="translate(476, 90)" filter="url(#sh3f)">
+    <rect width="288" height="330" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+    <text x="18" y="30" font-size="14" font-weight="800" fill="#065f46">🔄 Tindakan Penambahbaikan</text>
+
+    <rect x="18" y="48" width="252" height="58" rx="12" fill="#ecfdf5"/>
+    <text x="30" y="68" font-size="12.5" font-weight="800" fill="#047857">1. Kenal Pasti Kekuatan</text>
+    <text x="30" y="86" font-size="11" fill="#475569">Aspek skor tertinggi dikekalkan</text>
+    <text x="30" y="99" font-size="11" fill="#475569">(cth. visual menarik &amp; lancar).</text>
+
+    <rect x="18" y="118" width="252" height="58" rx="12" fill="#fffbeb"/>
+    <text x="30" y="138" font-size="12.5" font-weight="800" fill="#b45309">2. Kesan Kelemahan &amp; Objektif</text>
+    <text x="30" y="156" font-size="11" fill="#475569">Adakah pemain berjaya capai</text>
+    <text x="30" y="169" font-size="11" fill="#475569">objektif permainan?</text>
+
+    <rect x="18" y="188" width="252" height="58" rx="12" fill="#eff6ff"/>
+    <text x="30" y="208" font-size="12.5" font-weight="800" fill="#1d4ed8">3. Cadang Penambahbaikan</text>
+    <text x="30" y="226" font-size="11" fill="#475569">Baiki kawalan, tambah arahan</text>
+    <text x="30" y="239" font-size="11" fill="#475569">atau seimbangkan tahap sukar.</text>
+
+    <rect x="18" y="258" width="252" height="54" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="30" y="278" font-size="12" font-weight="800" fill="#0f172a">4. Praktis Refleksi (hlm. 159)</text>
+    <text x="30" y="296" font-size="11" fill="#475569">Masalah → Punca → Tindakan → Hasil</text>
+  </g>
+</svg>

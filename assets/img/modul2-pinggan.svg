@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Plus Jakarta Sans, system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- Header -->
+  <text x="40" y="44" font-size="20" font-weight="800" fill="#064e3b">Pinggan Sihat Malaysia: Suku-Suku Separuh</text>
+  <text x="40" y="66" font-size="13" font-weight="600" fill="#64748b">Panduan Diet Malaysia (MDG 2020) • Lengkap 7 Kelas Nutrien &amp; Sanitasi</text>
+
+  <!-- Pinggan Utama -->
+  <g transform="translate(215, 245)" filter="url(#sh)">
+    <circle r="154" fill="#ffffff" stroke="#cbd5e1" stroke-width="5"/>
+    <circle r="134" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+    <!-- ½ Sayur & Buah (kiri) -->
+    <path d="M 0,-134 A 134,134 0 0,0 0,134 Z" fill="#bbf7d0"/>
+    <!-- ¼ Karbohidrat (kanan atas) -->
+    <path d="M 0,-134 A 134,134 0 0,1 134,0 L 0,0 Z" fill="#fef08a"/>
+    <!-- ¼ Protein (kanan bawah) -->
+    <path d="M 134,0 A 134,134 0 0,1 0,134 L 0,0 Z" fill="#fecaca"/>
+    <!-- Garis pembahagi -->
+    <line x1="0" y1="-134" x2="0" y2="134" stroke="#ffffff" stroke-width="6"/>
+    <line x1="0" y1="0" x2="134" y2="0" stroke="#ffffff" stroke-width="6"/>
+    <!-- Label atas pinggan -->
+    <text x="-66" y="-22" text-anchor="middle" font-size="26">🥦🍎</text>
+    <text x="-66" y="10" text-anchor="middle" font-size="16" font-weight="800" fill="#14532d">½ Pinggan</text>
+    <text x="-66" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">Sayur &amp; Buah</text>
+    <text x="-66" y="48" text-anchor="middle" font-size="11" fill="#15803d">Vitamin, Mineral, Serat</text>
+
+    <text x="64" y="-66" text-anchor="middle" font-size="24">🍚🍞</text>
+    <text x="64" y="-38" text-anchor="middle" font-size="14" font-weight="800" fill="#713f12">¼ Karbohidrat</text>
+    <text x="64" y="-20" text-anchor="middle" font-size="11" fill="#854d0e">Sumber Tenaga</text>
+
+    <text x="64" y="42" text-anchor="middle" font-size="24">🐟🥚</text>
+    <text x="64" y="70" text-anchor="middle" font-size="14" font-weight="800" fill="#7f1d1d">¼ Protein</text>
+    <text x="64" y="88" text-anchor="middle" font-size="11" fill="#991b1b">Bina &amp; Baiki Tisu</text>
+  </g>
+
+  <!-- Kad Kanan 1: Air Kosong -->
+  <g transform="translate(415, 95)" filter="url(#sh)">
+    <rect width="345" height="92" rx="16" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+    <rect x="14" y="16" width="60" height="60" rx="14" fill="#e0f2fe"/>
+    <text x="44" y="55" text-anchor="middle" font-size="30">💧</text>
+    <text x="90" y="38" font-size="15" font-weight="800" fill="#0369a1">Air Kosong: 6–8 Gelas Sehari</text>
+    <text x="90" y="58" font-size="12" fill="#475569">Kekalkan hidrasi dan fungsi tubuh</text>
+    <text x="90" y="74" font-size="12" fill="#475569">optimum tanpa gula berlebihan.</text>
+  </g>
+
+  <!-- Kad Kanan 2: 4 Ciri Makanan Sihat -->
+  <g transform="translate(415, 203)" filter="url(#sh)">
+    <rect width="345" height="98" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+    <text x="18" y="28" font-size="14" font-weight="800" fill="#065f46">✅ 4 Ciri Makanan Sihat</text>
+    <rect x="18" y="40" width="148" height="22" rx="8" fill="#ecfdf5"/>
+    <text x="92" y="55" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">🌈 Pelbagai</text>
+    <rect x="178" y="40" width="148" height="22" rx="8" fill="#ecfdf5"/>
+    <text x="252" y="55" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">🔋 Mencukupi</text>
+    <rect x="18" y="68" width="148" height="22" rx="8" fill="#ecfdf5"/>
+    <text x="92" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">⚖️ Seimbang</text>
+    <rect x="178" y="68" width="148" height="22" rx="8" fill="#ecfdf5"/>
+    <text x="252" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">🤏 Sederhana</text>
+  </g>
+
+  <!-- Kad Kanan 3: 3 Bahaya Pencemaran -->
+  <g transform="translate(415, 317)" filter="url(#sh)">
+    <rect width="345" height="96" rx="16" fill="#ffffff" stroke="#fecaca" stroke-width="2"/>
+    <text x="18" y="28" font-size="14" font-weight="800" fill="#991b1b">🛡️ Bebas 3 Pencemaran Makanan</text>
+    <rect x="18" y="42" width="98" height="40" rx="10" fill="#fef2f2"/>
+    <text x="67" y="59" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">🔩 Fizikal</text>
+    <text x="67" y="74" text-anchor="middle" font-size="10" fill="#7f1d1d">Kaca, rambut</text>
+
+    <rect x="124" y="42" width="98" height="40" rx="10" fill="#fffbeb"/>
+    <text x="173" y="59" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">🧪 Kimia</text>
+    <text x="173" y="74" text-anchor="middle" font-size="10" fill="#78350f">Racun, pencuci</text>
+
+    <rect x="230" y="42" width="98" height="40" rx="10" fill="#fef2f2"/>
+    <text x="279" y="59" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">🦠 Biologi</text>
+    <text x="279" y="74" text-anchor="middle" font-size="10" fill="#7f1d1d">Bakteria, lalat</text>
+  </g>
+</svg>

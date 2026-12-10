@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul Guru Projek 3: Adiwira Digital</title>
+<meta name="description" content="Modul guru Projek 3.0 Adiwira Digital, Teknologi dan Digital Tingkatan 1: konsep permainan, IPO, GDD, algoritma, kod blok, nyahpepijat, pelancaran dan PBD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📙</text></svg>">
+<style>
+  /* Bar kemajuan bacaan di atas skrin */
+  .read-prog { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 250; transition: width .1s linear; }
+
+  /* Susun atur dan tipografi modul */
+  .modul h3 { margin-top: 1.4em; }
+  .modul .card h3, .modul .misi h4 { margin-top: 0; }
+  .modul .lead-p p { font-size: 1.02rem; }
+  .modul .table-wrap { margin: 12px 0; }
+  .modul td { min-width: 3.5em; }
+  .modul ol ul { margin-top: 4px; }
+  .modul li { margin-bottom: 5px; }
+  .modul pre { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px; overflow-x: auto; font-family: var(--mono); font-size: .86rem; line-height: 1.65; margin: 0; }
+  .modul code { font-family: var(--mono); font-size: .9em; background: var(--surface-2); padding: 1px 6px; border-radius: 5px; }
+  .modul pre code { background: none; padding: 0; }
+  .modul blockquote { margin: 14px 0 0; padding: 12px 16px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: .94rem; }
+  .modul blockquote p { margin: 0; }
+
+  /* Jalur statistik ringkas Pengenalan */
+  .modul-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  @media (max-width: 760px) { .modul-stats { grid-template-columns: repeat(2, 1fr); } }
+  .mstat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow-xs); }
+  .mstat b { display: block; font-size: 1.25rem; font-weight: 800; color: var(--accent); letter-spacing: -.02em; }
+  .mstat span { font-size: .82rem; color: var(--text-muted); font-weight: 600; }
+
+  /* Kepala setiap unit */
+  .unit-head { margin-bottom: 16px; }
+  .unit-head h2 { margin: 8px 0 6px; }
+  .unit-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .unit-badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: var(--radius-full); background: var(--accent); color: #fff; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+  .unit-sp-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .unit-sp-row .sp-tag { margin-bottom: 0; }
+  .unit-lead { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: 14px 18px; margin-bottom: 16px; }
+  .unit-lead p:last-child { margin-bottom: 0; }
+
+  /* Grid 2 lajur (Objektif / Nota + Gambar) */
+  .modul-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr); gap: 20px; align-items: start; }
+  @media (max-width: 880px) { .modul-split { grid-template-columns: 1fr; } }
+
+  /* Bingkai gambar pendidikan */
+  .modul-fig { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-card); }
+  .modul-fig img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface-2); }
+  .modul-fig figcaption { padding: 10px 14px; font-size: .84rem; color: var(--text-muted); line-height: 1.45; border-top: 1px solid var(--line); background: var(--surface-2); }
+
+  /* Kepala kad dengan ikon */
+  .box-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .box-head h3 { margin: 0; font-size: 1.12rem; }
+  .box-ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); border: 1px solid var(--accent-border); font-size: 17px; flex-shrink: 0; }
+
+  /* Objektif & pil SP */
+  .obj-box ul { padding-left: 18px; margin: 0; }
+  .sp-code { display: inline-block; font-family: var(--mono); font-size: .78rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); margin-right: 4px; }
+
+  /* Garis masa Langkah PdPc */
+  .pdpc-steps { list-style: none; padding: 0; margin: 0 0 14px; counter-reset: pdpc; }
+  .pdpc-steps:last-child { margin-bottom: 0; }
+  .pdpc-steps li { counter-increment: pdpc; position: relative; padding: 10px 14px 10px 46px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); margin-bottom: 8px; }
+  .pdpc-steps li:last-child { margin-bottom: 0; }
+  .pdpc-steps li::before { content: counter(pdpc); position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .78rem; font-weight: 800; display: grid; place-items: center; }
+  .time-pill { display: inline-block; font-family: var(--mono); font-size: .75rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); margin: 0 4px 0 2px; vertical-align: 1px; }
+
+  /* Kad Amali Bengkel / Dapur */
+  .amali-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr); gap: 20px; align-items: start; }
+  @media (max-width: 880px) { .amali-grid { grid-template-columns: 1fr; } }
+  .safety-strip { background: var(--bad-soft); border: 1px solid var(--bad-border); color: var(--text); border-radius: var(--radius-sm); padding: 10px 14px; font-size: .92rem; margin-bottom: 12px; }
+  .safety-strip b { color: var(--bad); }
+  .teacher-tip { background: var(--warn-soft); border: 1px solid var(--warn-border); border-radius: var(--radius-sm); padding: 10px 14px; font-size: .92rem; margin-top: 12px; }
+  .teacher-tip b { color: var(--warn); }
+  .wire-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: .82rem; }
+  .wl-item { display: inline-flex; align-items: center; gap: 6px; }
+  .wl-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); flex-shrink: 0; }
+
+  /* Lembaran kerja & Skema jawapan */
+  .lk-head { border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 14px; }
+  .lk-head h3 { margin: 0 0 8px; }
+  .lk-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: .84rem; color: var(--text-muted); font-family: var(--mono); }
+  .skema { border: 2px dashed var(--warn); background: var(--warn-soft); border-radius: var(--radius); padding: 12px 18px; }
+  .skema summary { cursor: pointer; font-weight: 700; color: var(--warn); }
+  .skema-body { margin-top: 10px; }
+
+  /* Lencana Tahap Penguasaan & Senarai Semak */
+  .tp-badge { display: inline-block; font-family: var(--mono); font-size: .78rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
+  .tp-1 { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--line); }
+  .tp-2 { background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand-border); }
+  .tp-3 { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-border); }
+  .tp-4 { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+  .chk-cell { text-align: center !important; width: 54px; }
+  .chk-sq { display: inline-block; width: 16px; height: 16px; border: 1.5px solid var(--text-muted); border-radius: 4px; vertical-align: middle; }
+
+  /* Subnav aktif & butang kembali ke atas */
+  .subnav a.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .top-fab { position: fixed; right: 20px; bottom: 20px; z-index: 95; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all .2s ease; box-shadow: var(--shadow-md); }
+  .top-fab.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+  @media print {
+    .read-prog, .top-fab, .hero-banner-img { display: none !important; }
+    .skema { border: 1px solid #999; background: #fff; }
+    .skema summary span { display: none; }
+    .section { break-inside: auto; padding: 18px 0; }
+    .card, .misi, .modul-fig { break-inside: avoid; box-shadow: none; }
+    .modul-fig img { max-height: 210px; object-fit: contain; }
+    .modul-split, .amali-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Mod Cetak Lembaran Kerja Sahaja */
+    body.print-lk-only .hero,
+    body.print-lk-only main.modul > section:not(:has(.lk)),
+    body.print-lk-only main.modul > section > *:not(.lk) { display: none !important; }
+    body.print-lk-only .lk { border: 1px solid #666; margin: 0 0 18px; break-after: page; }
+    body.print-lk-only main.modul > section { border: 0; padding: 0; }
+  }
+</style>
+</head>
+<body class="p3">
+<div class="read-prog" id="readProg" aria-hidden="true"></div>
+<a id="top"></a>
+<section class="hero hero-proj">
+  <div class="wrap hero-split">
+    <div>
+      <div class="kicker">Modul Guru • Projek 3 • Pengaturcaraan</div>
+      <h1>📙 Modul Guru: Adiwira Digital</h1>
+      <p class="lead">Panduan PdPc Projek 3.0 untuk Minggu 29 hingga 40 (2027): enam unit dan PBD Projek, lengkap dengan rajah MDA/IPO, carta alir, kod blok Scratch, nyahpepijat, manual pengguna, lembaran kerja dan rubrik, berdasarkan DK KP2027 dan buku teks.</p>
+      <div class="row mt no-print">
+        <a class="btn" href="#pengenalan">Mula membaca</a>
+        <a class="btn ghost" href="projek3.html">🎮 Simulasi Projek 3</a>
+        <button class="btn ghost" type="button" id="bukaSkema">🔑 Buka semua skema</button>
+        <button class="btn ghost" type="button" id="cetakModul">🖨️ Cetak modul</button>
+        <button class="btn soft" type="button" id="cetakLk">📝 Cetak lembaran kerja</button>
+      </div>
+    </div>
+    <div>
+      <img src="assets/img/projek3-cover.jpg" alt="Adiwira Digital: Pengaturcaraan dan Pembangunan Permainan" class="hero-banner-img" style="aspect-ratio:16/10;">
+    </div>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="Bahagian modul"><div class="subnav-in"><a href="#pengenalan">Pengenalan</a><a href="#unit-1">Unit 1</a><a href="#unit-2">Unit 2</a><a href="#unit-3">Unit 3</a><a href="#unit-4">Unit 4</a><a href="#unit-5">Unit 5</a><a href="#unit-6">Unit 6</a><a href="#pbd">PBD</a><a href="#lampiran">Lampiran</a></div></nav>
+
+<main class="wrap modul">
+<section class="section" id="pengenalan">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Pengenalan</span><span class="pill">🗓️ Minggu 29–40 (2027)</span><span class="pill gray">📖 BT hlm. 102–161</span></div><h2>Pengenalan modul</h2></div>
+<div class="modul-stats"><div class="mstat"><b>11 Minggu</b><span>PdPc (M29–M40)</span></div><div class="mstat"><b>6 Unit + PBD</b><span>Berstruktur RPT</span></div><div class="mstat"><b>3 Fokus</b><span>Reka • Kod • Lancar</span></div><div class="mstat"><b>TP1 – TP4</b><span>Pentaksiran Projek</span></div></div>
+<div class="modul-split mt"><div class="lead-p"><p>Modul ini memandu guru melaksanakan Projek 3.0 Adiwira Digital dalam 11 minggu PdPc (Minggu 29 hingga 40, 9 Ogos hingga 5 November 2027), melalui enam unit dan satu sesi PBD Projek. Setiap unit dipadankan dengan Standard Pembelajaran (SP) Dokumen Kurikulum (DK) KP2027, halaman buku teks (BT) dan simulasi interaktif dalam laman web TekDigi T1.</p>
+<blockquote>
+<p><strong>Nota giliran kumpulan:</strong> Tarikh Minggu 29–40 adalah untuk <strong>Kumpulan 1</strong>. Bagi kelas <strong>Kumpulan 2</strong> dan <strong>Kumpulan 3</strong>, rujuk giliran minggu dalam <a href="sumber.html#rpt">RPT 2027</a>.</p>
+</blockquote>
+<p><strong>Bidang pembelajaran:</strong> Pengaturcaraan</p>
+<p><strong>Penerangan projek (DK):</strong> Murid bertindak sebagai pembangun aplikasi permainan digital interaktif. Murid mengaplikasi konsep pengaturcaraan dengan teknik pemikiran komputasional, menghasilkan algoritma dalam bentuk pseudokod dan carta alir, membina serta menyahpepijat kod arahan, menyediakan manual pengguna dan melancarkan permainan, serta mengumpul dan menganalisis maklum balas pemain secara kreatif, inovatif dan beretika.</p>
+<p><strong>Kompetensi yang dibina:</strong> Fasih Digital (pemikiran komputasional &amp; kewarganegaraan digital), Tanggungjawab (kesedaran kerjaya digital), Kemahiran Berfikir, Literasi Pelbagai.</p></div><div><figure class="modul-fig"><img src="assets/img/fasa1-perancangan.jpg" alt="Fasa Perancangan Projek: Peta konsep, lakaran dan jadual kerja" loading="lazy"><figcaption>Aliran Perancangan → Pelaksanaan → Penilaian menjadi kerangka utama Projek 3.0 Adiwira Digital.</figcaption></figure></div></div>
+<div class="card mt"><div class="box-head"><span class="box-ic">🗺️</span><h3>Peta modul</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Tajuk</th>
+<th>SP</th>
+<th>Minggu RPT</th>
+<th>Fasa PBP</th>
+<th>BT hlm.</th>
+<th>Simulasi laman web</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#unit-1">1</a></td>
+<td>Konsep permainan, etika, jenis dan IPO</td>
+<td>3.1.1–3.1.5</td>
+<td>M29–M31</td>
+<td>Perancangan</td>
+<td>102–115</td>
+<td><a href="projek3.html#konsep">Konsep &amp; MDA</a>, <a href="projek3.html#jenis">Hub Permainan</a>, <a href="projek3.html#etika">Etika</a>, <a href="projek3.html#ipo">IPO</a></td>
+</tr>
+<tr>
+<td><a href="#unit-2">2</a></td>
+<td>Reka bentuk permainan, algoritma dan UI/UX</td>
+<td>3.2.1–3.2.4</td>
+<td>M32–M34</td>
+<td>Perancangan</td>
+<td>116–129</td>
+<td><a href="projek3.html#gdd">Pembina GDD</a>, <a href="projek3.html#algoritma">Algoritma</a>, <a href="projek3.html#uiux">UI &amp; UX</a></td>
+</tr>
+<tr>
+<td><a href="#unit-3">3</a></td>
+<td>Pembangunan kod arahan permainan</td>
+<td>3.3.1</td>
+<td>M35–M36</td>
+<td>Pelaksanaan</td>
+<td>130–141</td>
+<td><a href="projek3.html#kod">Kod Blok</a>, <a href="projek3.html#main">Main &amp; Lihat Kod</a></td>
+</tr>
+<tr>
+<td><a href="#unit-4">4</a></td>
+<td>Mengesan dan membaiki ralat kod arahan</td>
+<td>3.3.2</td>
+<td>M37</td>
+<td>Pelaksanaan</td>
+<td>142–144</td>
+<td><a href="projek3.html#ralat">Pemburu Pepijat</a></td>
+</tr>
+<tr>
+<td><a href="#unit-5">5</a></td>
+<td>Manual pengguna dan pelancaran permainan</td>
+<td>3.4.1, 3.4.2</td>
+<td>M38</td>
+<td>Pelaksanaan</td>
+<td>145–153</td>
+<td><a href="projek3.html#lancar">Langkah Perkongsian &amp; Manual</a></td>
+</tr>
+<tr>
+<td><a href="#unit-6">6</a></td>
+<td>Pengumpulan dan analisis maklum balas</td>
+<td>3.5.1–3.5.3</td>
+<td>M39</td>
+<td>Penilaian</td>
+<td>154–161</td>
+<td><a href="projek3.html#lancar">Borang &amp; Analisis</a>, <a href="projek3.html#kuiz">Kuiz</a></td>
+</tr>
+<tr>
+<td><a href="#pbd">PBD</a></td>
+<td>Demonstrasi permainan dan pentaksiran projek</td>
+<td>Semua</td>
+<td>M40</td>
+<td>Penilaian</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cuti Penggal 2 jatuh antara Minggu 31 dan 32 (28 Ogos – 5 September 2027), manakala Minggu 39 mempunyai Cuti Deepavali (27–29 Oktober 2027). Minggu 41–44 dikhususkan untuk Pameran Projek TnD, Pemulihan/Pengayaan dan Pelaporan PBD Akhir Tahun.</p></div>
+<div class="card mt"><div class="box-head"><span class="box-ic">🧭</span><h3>Struktur setiap unit</h3></div><ol>
+<li><strong>Objektif:</strong> SP daripada DK dan hasil yang murid perlu tunjukkan.</li>
+<li><strong>Nota isi guru:</strong> isi teras daripada BT dalam bentuk ringkas untuk penerangan.</li>
+<li><strong>Langkah PdPc:</strong> set induksi, aktiviti utama, penutup, dengan anggaran masa bagi satu waktu 60 minit.</li>
+<li><strong>Misi Pasukan:</strong> tugasan berkumpulan daripada BT, berserta produk yang perlu dihasilkan.</li>
+<li><strong>Lembaran kerja dan skema jawapan:</strong> soalan untuk semakan kefahaman.</li>
+<li><strong>Pentaksiran:</strong> sasaran TP dan bukti yang dikumpul untuk PBD Projek.</li>
+</ol></div>
+<div class="card flat mt"><div class="box-head"><span class="box-ic">🧰</span><h3>Persediaan guru</h3></div><ul>
+<li><strong>Peralatan dan bahan (cadangan DK):</strong> peralatan digital (komputer meja/riba/tablet), aplikasi digital dan capaian internet.</li>
+<li><strong>Perisian pembangunan permainan:</strong> pastikan pelayar boleh mengakses <strong>Scratch</strong> (<a href="https://scratch.mit.edu">scratch.mit.edu</a>) atau aplikasi luar talian seperti <strong>TurboWarp</strong> / <strong>MakeCode Arcade</strong>, selain penyunting grafik (Canva/GIMP) dan audio (Audacity) jika diperlukan.</li>
+<li><strong>Aplikasi dokumentasi &amp; analisis:</strong> pemprosesan kata (Google Docs/Word) untuk Dokumen Reka Bentuk Permainan &amp; Manual Pengguna, Google Forms &amp; Google Sheets untuk maklum balas pemain, serta storan awan kelas (Google Drive/Classroom).</li>
+<li><strong>Laman web:</strong> paparkan <a href="projek3.html">Projek 3</a> di skrin besar bagi demonstrasi Penjejak Algoritma, IPO, Kod Blok, Pemburu Pepijat dan permainan <em>Tangkap Pisang</em>.</li>
+</ul></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-1">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Unit 1</span><span class="pill">🗓️ Minggu 29–31</span><span class="pill gray">⚙️ Fasa Perancangan</span><span class="pill gray">📖 BT hlm. 102–115</span></div><h2>Konsep permainan, etika, jenis dan IPO</h2><div class="unit-sp-row"><span class="sp-tag">SP 3.1.1</span><span class="sp-tag">SP 3.1.2</span><span class="sp-tag">SP 3.1.3</span><span class="sp-tag">SP 3.1.4</span><span class="sp-tag">SP 3.1.5</span></div></div>
+<div class="unit-lead"><p>Murid mengenal pasti konsep dan jenis permainan digital interaktif, perkakasan dan perisian yang terlibat, menghuraikan etika serta amalan sihat bermain, dan memahami aliran Input–Proses–Output (IPO).</p></div>
+<div class="modul-split mt"><div class="card obj-box"><div class="box-head"><span class="box-ic">🎯</span><h3>Objektif</h3></div><ul>
+<li><span class="sp-code">SP 3.1.1</span> Mengenal pasti konsep permainan digital interaktif.</li>
+<li><span class="sp-code">SP 3.1.2</span> Menyenaraikan contoh permainan digital interaktif, perkakasan dan perisian yang berkaitan.</li>
+<li><span class="sp-code">SP 3.1.3</span> Menghuraikan etika dan amalan sihat dalam bermain permainan digital interaktif.</li>
+<li><span class="sp-code">SP 3.1.4</span> Mengenal pasti jenis permainan, perkakasan dan perisian serta sasaran pengguna dalam pembangunan permainan digital interaktif.</li>
+<li><span class="sp-code">SP 3.1.5</span> Mengenal pasti input, proses dan output bagi permainan digital interaktif yang dibina.</li>
+<li>Nota DK: pencarian maklumat sahih menggunakan sumber digital.</li>
+</ul></div><div><figure class="modul-fig"><img src="assets/img/modul3-konsep-ipo.svg" alt="Model MDA, aliran Input-Proses-Output serta etika dan amalan sihat bermain permainan digital" loading="lazy"><figcaption>Ilustrasi 1.1: Lima konsep teras dan Model MDA, aliran Input–Proses–Output (IPO), serta etika dan amalan sihat permainan digital.</figcaption></figure></div></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: konsep, jenis dan Model MDA (BT hlm. 103–110, 113–114)</h3></div><p><strong>Lima konsep permainan digital interaktif:</strong> <strong>Interaktif</strong> (pemain memberi input untuk mengawal permainan), <strong>Ada objektif</strong> (matlamat dicapai), <strong>Ada peraturan</strong> (syarat yang dipatuhi), <strong>Maklum balas</strong> (paparan, bunyi, skor), dan <strong>Ada cabaran</strong> (menguji kemahiran).</p>
+<p><strong>Model MDA:</strong> <strong>Mekanik</strong> (peraturan, kawalan, skor, nyawa) → <strong>Dinamik</strong> (apa yang berlaku semasa bermain seperti musuh mengejar dan tahap makin laju) → <strong>Estetika</strong> (perasaan pemain seperti seronok, teruja dan tercabar).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Perkara utama (BT hlm. 106–114)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 jenis permainan</td>
+<td>Strategi, Simulasi, Sukan, Main Peranan (RPG), Aksi, Perlumbaan, Puzzle (teka-teki)</td>
+</tr>
+<tr>
+<td>Perkakasan</td>
+<td>Komputer meja/riba, monitor, pembesar suara/fon kepala, pen digital (<em>stylus</em>), tetikus/papan kekunci (permainan 3D perlukan spesifikasi lebih tinggi daripada 2D)</td>
+</tr>
+<tr>
+<td>Perisian</td>
+<td><strong>Pembangunan:</strong> Scratch, mBlock, Godot, Unity • <strong>Grafik:</strong> Canva, GIMP, Inkscape • <strong>Audio:</strong> Audacity, Ocenaudio • <strong>OS:</strong> Windows, macOS, Linux</td>
+</tr>
+<tr>
+<td>Sasaran pengguna</td>
+<td><strong>Kanak-kanak:</strong> grafik ceria, kawalan mudah, kesukaran rendah • <strong>Remaja:</strong> cabaran tinggi, strategi &amp; interaksi • <strong>Dewasa:</strong> situasi realistik, pengurusan sumber</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: etika, amalan sihat dan IPO (BT hlm. 111–115)</h3></div><p><strong>Etika bermain (7 perkara):</strong> pilih permainan sesuai peringkat umur; guna bahasa dan komunikasi yang baik; jaga privasi data peribadi; bersikap inklusif; hormati masa orang lain; tidak menipu (<em>cheat</em>); amalkan semangat kesukanan.</p>
+<p><strong>Amalan sihat (6 perkara):</strong> postur badan betul; kawal masa skrin; rehat berkala &amp; regangan setiap 30–45 minit; kekal penghidratan (minum air); tidur mencukupi; lakukan aktiviti fizikal harian. <em>Sebagai pembangun, murid boleh menambah had umur, penapis bahasa, peringatan rehat dan kawalan masa skrin.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Contoh fungsi (BT hlm. 115)</th>
+<th>Input</th>
+<th>Proses</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menggerakkan watak</td>
+<td>Pemain menekan kekunci anak panah ke kanan</td>
+<td>Sistem menggerakkan watak ke arah kanan (<code>x + 10</code>)</td>
+<td>Watak bergerak ke kanan pada skrin</td>
+</tr>
+<tr>
+<td>Mengutip syiling</td>
+<td>Watak menyentuh syiling</td>
+<td>Sistem mengesan sentuhan, menambah markah <code>+1</code> dan menghapuskan syiling</td>
+<td>Markah bertambah dan syiling hilang dari skrin</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="card pdpc-box mt"><div class="box-head"><span class="box-ic">🕒</span><h3>Langkah PdPc</h3></div><p><strong>Minggu 29: Jejak Alam Digital (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Paparkan satu permainan kuiz ringkas atau klip permainan digital. Tanya: "Apakah yang membezakan permainan interaktif dengan menonton video biasa?"</li>
+<li><strong>Kad Konsep &amp; Model MDA</strong> <span class="time-pill">⏱ 15 min</span> Murid membalikkan 5 kad konsep dan mengisih 9 contoh Model MDA di <a href="projek3.html#konsep">Konsep &amp; MDA</a>.</li>
+<li><strong>Peta Buih i-Think</strong> <span class="time-pill">⏱ 15 min</span> Kumpulan membina Peta Buih contoh permainan popular, perkakasan dan perisian berkaitan (rujuk tab <em>Contoh &amp; perisian</em> di <a href="projek3.html#jenis">Hub Permainan</a>).</li>
+<li><strong>Misi Pasukan</strong> <span class="time-pill">⏱ 15 min</span> Kumpulan menyiapkan slaid/dokumen <strong>Jejak Alam Digital</strong> dan memuat naik ke storan awan.</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Tiga murid menyatakan satu perbezaan antara Mekanik, Dinamik dan Estetika.</li>
+</ol>
+<p><strong>Minggu 30: Perwira Beradab (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Murid melaraskan <a href="projek3.html#etika">Simulator Masa Skrin</a> (cth. 6 jam bermain tanpa rehat atau postur) dan memerhatikan kejatuhan meter kesihatan.</li>
+<li><strong>Isihan Etika vs Amalan Sihat</strong> <span class="time-pill">⏱ 10 min</span> Murid melengkapkan aktiviti seret dan lepas 10 kad etika &amp; amalan sihat di laman web.</li>
+<li><strong>Role Play</strong> <span class="time-pill">⏱ 20 min</span> Pasangan kumpulan melakonkan situasi ringkas (cth. rakan membuli dalam sembang permainan atau bermain hingga lewat malam) dan cara pembangun mencegahnya.</li>
+<li><strong>Misi Pasukan</strong> <span class="time-pill">⏱ 15 min</span> Kumpulan menjana infografik <strong>Perwira Beradab</strong> dengan bantuan AI secara beretika.</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Ikrar amalan sihat dan etika digital kelas.</li>
+</ol>
+<p><strong>Minggu 31: Logik, Sasaran Pengguna &amp; IPO (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Murid mencuba cabaran padanan 7 jenis permainan di <a href="projek3.html#jenis">Hub Permainan</a>.</li>
+<li><strong>Simulator IPO</strong> <span class="time-pill">⏱ 15 min</span> Murid menggerakkan watak monyet dan melompat mengutip syiling dalam <a href="projek3.html#ipo">Simulator IPO</a> sambil memerhatikan kotak <strong>Input → Proses → Output</strong> menyala.</li>
+<li><strong>Misi Pasukan</strong> <span class="time-pill">⏱ 30 min</span> Kumpulan memilih jenis permainan, sasaran pengguna, perkakasan, perisian serta jadual IPO bagi projek permainan mereka (<strong>Logik dan Mekanik Permainan</strong>).</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Semakan silang jadual IPO antara kumpulan.</li>
+</ol></div>
+<div class="misi mt"><h4>🎯 Misi Pasukan</h4><ul>
+<li><strong>Jejak Alam Digital (BT hlm. 108):</strong> pilih satu permainan digital popular; kenal pasti 5 konsep permainan, perkakasan dan perisian berserta fungsinya; bentang dan muat naik ke storan awan. <strong>Produk:</strong> peta minda/slaid digital.</li>
+<li><strong>Perwira Beradab (BT hlm. 111):</strong> bincangkan etika dan amalan sihat bermain serta tindakan pembangun memupuknya; hasilkan infografik interaktif dengan bantuan AI secara beretika; muat naik. <strong>Produk:</strong> infografik digital.</li>
+<li><strong>Logik dan Mekanik Permainan (BT hlm. 115):</strong> tentukan jenis permainan, sasaran pengguna, perkakasan/perisian dan jadual Input–Proses–Output bagi permainan yang bakal dibina. <strong>Produk:</strong> dokumen spesifikasi awal permainan.</li>
+</ul></div>
+<div class="card lk mt"><div class="lk-head"><h3>📝 Lembaran kerja 1</h3><div class="lk-meta"><span>Nama: ___________________________</span><span>Kelas: __________</span><span>Tarikh: __________</span></div></div><ol>
+<li>Senaraikan <strong>lima</strong> konsep permainan digital interaktif.</li>
+<li>Nyatakan maksud setiap komponen <strong>Model MDA</strong>: (a) Mekanik (b) Dinamik (c) Estetika.</li>
+<li>Berikan <strong>dua</strong> contoh etika bermain dan <strong>dua</strong> contoh amalan sihat semasa bermain permainan digital.</li>
+<li>Kenal pasti jenis permainan bagi penerangan berikut: (a) Meniru situasi atau pekerjaan sebenar seperti menerbangkan pesawat (b) Menguji kepantasan, refleks dan kawalan watak.</li>
+<li>Lengkapkan jadual <strong>IPO</strong> apabila pemain menekan butang <strong>Space</strong> untuk watak melompat mengelak halangan:
+   - <strong>Input:</strong> ________________________
+   - <strong>Proses:</strong> ________________________
+   - <strong>Output:</strong> ________________________</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 1 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>Interaktif, ada objektif, ada peraturan, ada maklum balas, ada cabaran.</li>
+<li>(a) Peraturan, kawalan, skor dan komponen asas sistem permainan (b) Tindak balas dan interaksi yang berlaku semasa permainan dijalankan (c) Pengalaman emosi atau perasaan pemain (seronok, teruja, tercabar).</li>
+<li><strong>Etika (mana-mana dua):</strong> pilih ikut peringkat umur; bahasa sopan; jaga privasi; inklusif; hormat masa orang lain; tidak menipu; semangat kesukanan. <strong>Amalan sihat (mana-mana dua):</strong> postur betul; had masa skrin; rehat &amp; regangan berkala; minum air cukup; tidur cukup; aktiviti fizikal.</li>
+<li>(a) Simulasi (b) Aksi.</li>
+<li><strong>Input:</strong> Pemain menekan kekunci Space. <strong>Proses:</strong> Sistem menukar kedudukan paksi-y watak ke atas kemudian turun semula. <strong>Output:</strong> Watak kelihatan melompat di skrin permainan.</li>
+</ol></div></details>
+<div class="card pentaksiran-box mt"><div class="box-head"><span class="box-ic">📊</span><h3>Pentaksiran</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Murid mengenal pasti konsep, contoh, jenis, perkakasan dan perisian permainan</td>
+<td>Peta Buih, slaid Jejak Alam Digital</td>
+<td><span class="tp-badge tp-1">TP1</span></td>
+</tr>
+<tr>
+<td>Murid menghuraikan etika, amalan sihat dan IPO permainan dengan contoh</td>
+<td>Role Play, infografik Perwira Beradab, Lembaran kerja 1</td>
+<td><span class="tp-badge tp-2">TP2</span></td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-2">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Unit 2</span><span class="pill">🗓️ Minggu 32–34</span><span class="pill gray">⚙️ Fasa Perancangan</span><span class="pill gray">📖 BT hlm. 116–129</span></div><h2>Reka bentuk permainan, algoritma dan UI/UX</h2><div class="unit-sp-row"><span class="sp-tag">SP 3.2.1</span><span class="sp-tag">SP 3.2.2</span><span class="sp-tag">SP 3.2.3</span><span class="sp-tag">SP 3.2.4</span></div></div>
+<div class="unit-lead"><p>Murid menghasilkan Dokumen Reka Bentuk Permainan (GDD), melakar algoritma aliran permainan menggunakan pseudokod dan carta alir, serta mereka bentuk antara muka pengguna (UI) dan pengalaman pengguna (UX).</p></div>
+<div class="modul-split mt"><div class="card obj-box"><div class="box-head"><span class="box-ic">🎯</span><h3>Objektif</h3></div><ul>
+<li><span class="sp-code">SP 3.2.1</span> Menyediakan konsep permainan digital interaktif (objektif, tema/watak, pengguna sasaran).</li>
+<li><span class="sp-code">SP 3.2.2</span> Mereka bentuk mekanik permainan digital interaktif (enjin permainan, peraturan/kawalan, pemarkahan/ganjaran).</li>
+<li><span class="sp-code">SP 3.2.3</span> Mereka bentuk algoritma permainan digital interaktif (pseudokod, carta alir).</li>
+<li><span class="sp-code">SP 3.2.4</span> Mereka bentuk antara muka pengguna (UI) dan pengalaman pengguna (UX) permainan digital interaktif.</li>
+</ul></div><div><figure class="modul-fig"><img src="assets/img/modul3-algoritma.svg" alt="Simbol carta alir, tiga struktur kawalan algoritma serta lakaran antara muka UI dan UX" loading="lazy"><figcaption>Ilustrasi 2.1: Enam simbol asas carta alir, tiga struktur kawalan (jujukan, ulangan, pilihan) dan lakaran susun atur UI permainan.</figcaption></figure></div></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: Dokumen Reka Bentuk Permainan / GDD (BT hlm. 116–121)</h3></div><p><strong>Sembilan elemen GDD (rujuk <a href="projek3.html#gdd">Pembina GDD</a>):</strong></p>
+<ol>
+<li><strong>Konsep:</strong> tema, jenis permainan, jalan cerita, objektif dan pengguna sasaran.</li>
+<li><strong>Reka bentuk watak:</strong> rupa, pergerakan, kebolehan dan peranan (<em>sprite</em>).</li>
+<li><strong>Aliran permainan:</strong> Menu utama → Mula permainan → Tahap 1 → Tahap 2 → Tamat permainan → Main semula.</li>
+<li><strong>Mekanik permainan:</strong> peraturan, tindakan pemain, objektif, ganjaran/pemarkahan, halangan dan maklum balas.</li>
+<li><strong>Gaya permainan:</strong> kawalan, interaksi, perkembangan dan peningkatan tahap kesukaran.</li>
+<li><strong>Antara muka pengguna (UI):</strong> menu, butang mula/jeda, ikon skor/nyawa.</li>
+<li><strong>Pengalaman pengguna (UX):</strong> arahan jelas, maklum balas jelas, pengalaman menyeronokkan (grafik/audio/animasi).</li>
+<li><strong>Enjin permainan:</strong> cth. Scratch, MakeCode Arcade, Godot, Unity — urus aset &amp; logik, percepat pembangunan dan sokong pengujian.</li>
+<li><strong>Manual pengguna:</strong> panduan mengakses dan bermain permainan.</li>
+</ol></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: algoritma, pseudokod, carta alir dan UI/UX (BT hlm. 122–129)</h3></div><p><strong>Teknik pemikiran komputasional:</strong> <strong>Leraian</strong> (pecah masalah besar kepada bahagian kecil), <strong>Pengecaman corak</strong> (kesan persamaan), <strong>Peniskalaan</strong> (fokus maklumat penting), dan <strong>Algoritma</strong> (langkah tersusun).</p>
+<p><strong>Tiga struktur kawalan algoritma (uji di <a href="projek3.html#algoritma">Penjejak Algoritma</a>):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Struktur kawalan</th>
+<th>Fungsi</th>
+<th>Kata kunci pseudokod</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jujukan</td>
+<td>Arahan dilaksanakan satu demi satu mengikut urutan</td>
+<td><code>MULA</code>, <code>PAPAR</code>, <code>TAMAT</code></td>
+</tr>
+<tr>
+<td>Ulangan</td>
+<td>Mengulang arahan selagi syarat dipenuhi</td>
+<td><code>SETKAN</code>, <code>SELAGI ... TAMAT SELAGI</code>, <code>ULANG</code>, <code>UNTUK</code></td>
+</tr>
+<tr>
+<td>Pilihan</td>
+<td>Memilih cabang tindakan berdasarkan syarat</td>
+<td><code>MASUKKAN</code>, <code>JIKA ... JIKA TIDAK JIKA ... JIKA TIDAK ... TAMAT JIKA</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lima prinsip UI yang baik (BT hlm. 127):</strong> <strong>Konsistensi</strong> (susun atur, warna &amp; ikon seragam), <strong>Mudah dipelajari</strong>, <strong>Kebolehan menjangka</strong> (maklumat penting dipapar jelas), <strong>Kebolehan pemerhatian</strong> (ringkas &amp; tidak sesak), dan <strong>Maklum balas</strong> (tindak balas segera terhadap tindakan pemain).</p></div>
+<div class="card pdpc-box mt"><div class="box-head"><span class="box-ic">🕒</span><h3>Langkah PdPc</h3></div><p><strong>Minggu 32: Kanvas Permainan Digital Interaktif (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Murid menyusun 6 kad <em>Aliran Permainan</em> dalam <a href="projek3.html#gdd">Pembina GDD</a> daripada <em>Menu utama</em> hingga <em>Main semula</em>.</li>
+<li><strong>Penerangan 9 elemen GDD</strong> <span class="time-pill">⏱ 15 min</span> Guru memaparkan borang interaktif Pembina GDD sebagai templat panduan.</li>
+<li><strong>Storyboard &amp; Misi Pasukan</strong> <span class="time-pill">⏱ 30 min</span> Kumpulan melengkapkan dokumen <strong>Kanvas Permainan Digital Interaktif</strong> (konsep, watak, aliran dan mekanik permainan) dan memuat turun <code>.doc</code> atau simpan di storan awan.</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Setiap kumpulan berkongsi nama permainan, watak utama dan enjin yang dipilih (cth. Scratch).</li>
+</ol>
+<p><strong>Minggu 33: Algoritma — Pseudokod &amp; Carta Alir (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Guru menjalankan aktiviti pantas padanan 6 simbol carta alir di <a href="projek3.html#algoritma">Simbol Carta Alir</a>.</li>
+<li><strong>Demonstrasi penjejak beranimasi</strong> <span class="time-pill">⏱ 15 min</span> Guru menekan <strong>Langkah ▶</strong> pada tiga kes buku teks (<em>Penyelamat Istana</em>, <em>Syiling Emas</em>, <em>Pulau Misteri</em>) untuk menunjukkan hubungan setiap baris pseudokod dengan simbol carta alir serta perubahan pemboleh ubah.</li>
+<li><strong>Think-Pair-Share</strong> <span class="time-pill">⏱ 30 min</span> Pasangan melakar pseudokod dan carta alir untuk satu fungsi teras permainan kumpulan mereka (cth. kutip item &amp; kira skor, atau nyawa berkurang apabila kena halangan).</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Semakan penggunaan kata kunci (<code>MULA</code>, <code>JIKA</code>, <code>SELAGI</code>, <code>TAMAT</code>) dan arah anak panah carta alir.</li>
+</ol>
+<p><strong>Minggu 34: Interaksi Pintar — UI &amp; UX (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Murid melengkapkan aktiviti seret dan lepas <a href="projek3.html#uiux">Lakaran UI Tangkap Bintang</a> (skor kiri atas, nyawa tengah atas, jeda kanan atas, arahan di tengah, kawalan di bawah).</li>
+<li><strong>Misi Pasukan</strong> <span class="time-pill">⏱ 35 min</span> Kumpulan melakar skrin menu utama dan skrin permainan (UI) serta menyenaraikan perancangan UX (arahan, maklum balas bunyi/visual, animasi) dan menggabungkannya dengan algoritma dalam <strong>Interaksi Pintar</strong>.</li>
+<li><strong>Gallery Walk</strong> <span class="time-pill">⏱ 15 min</span> Kumpulan memberi komen positif dan cadangan pada lakaran UI rakan berdasarkan 5 prinsip UI.</li>
+</ol></div>
+<div class="misi mt"><h4>🎯 Misi Pasukan</h4><ul>
+<li><strong>Kanvas Permainan Digital Interaktif (BT hlm. 120):</strong> sediakan dokumen GDD merangkumi konsep (objektif, tema/watak, sasaran) dan mekanik (enjin, peraturan/kawalan, pemarkahan/ganjaran); muat naik ke storan awan. <strong>Produk:</strong> dokumen GDD kumpulan.</li>
+<li><strong>Interaksi Pintar (BT hlm. 129):</strong> hasilkan algoritma permainan (pseudokod &amp; carta alir) dan lakaran reka bentuk UI serta perancangan UX (butang mula/henti, menu, skor, masa, animasi); muat naik. <strong>Produk:</strong> helaian algoritma + lakaran skrin UI/UX.</li>
+</ul></div>
+<div class="card lk mt"><div class="lk-head"><h3>📝 Lembaran kerja 2</h3><div class="lk-meta"><span>Nama: ___________________________</span><span>Kelas: __________</span><span>Tarikh: __________</span></div></div><ol>
+<li>Nyatakan <strong>tiga</strong> perkara yang perlu ditetapkan dalam bahagian <strong>Konsep</strong> dan <strong>tiga</strong> perkara dalam bahagian <strong>Mekanik</strong> Dokumen Reka Bentuk Permainan (GDD).</li>
+<li>Namakan simbol carta alir bagi fungsi berikut: (a) Menunjukkan mula dan tamat atur cara (b) Membuat semakan syarat Ya/Tidak (c) Memaparkan output atau menerima input pengguna.</li>
+<li>Kenal pasti jenis struktur kawalan (Jujukan, Ulangan atau Pilihan) bagi situasi berikut:
+   - (a) Jika <code>NYAWA = 0</code>, papar <code>"Permainan Tamat"</code>, jika tidak teruskan bermain.
+   - (b) Selagi <code>bilangan_bintang &lt; 10</code>, tambah <code>1</code> kepada <code>bilangan_bintang</code> apabila disentuh.
+   - (c) Tunjukkan skrin tajuk, mainkan muzik pembukaan, kemudian buka Tahap 1.</li>
+<li>Senaraikan <strong>empat</strong> prinsip antara muka pengguna (UI) yang baik.</li>
+<li>Mengapakah butang kawalan dan paparan skor tidak patut diletakkan bertindih di tengah kawasan aksi pemain?</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 2 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li><strong>Konsep:</strong> objektif, tema/watak, pengguna sasaran (atau jenis &amp; jalan cerita). <strong>Mekanik:</strong> enjin permainan, peraturan/kawalan, pemarkahan/ganjaran (atau halangan).</li>
+<li>(a) Terminal (bentuk kapsul/bujur) (b) Keputusan (bentuk berlian) (c) Input/Output (bentuk segi empat selari).</li>
+<li>(a) Struktur kawalan pilihan (b) Struktur kawalan ulangan (c) Struktur kawalan jujukan.</li>
+<li>Mana-mana empat: konsistensi; mudah dipelajari; kebolehan menjangka; kebolehan pemerhatian; maklum balas.</li>
+<li>Supaya tidak menghalang pandangan dan tumpuan pemain terhadap watak serta halangan (mematuhi prinsip kebolehan pemerhatian dan UX yang baik).</li>
+</ol></div></details>
+<div class="card pentaksiran-box mt"><div class="box-head"><span class="box-ic">📊</span><h3>Pentaksiran</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Murid menyediakan konsep permainan (objektif, tema/watak, sasaran)</td>
+<td>Dokumen GDD</td>
+<td><span class="tp-badge tp-2">TP2</span></td>
+</tr>
+<tr>
+<td>Murid mereka bentuk mekanik, algoritma (pseudokod &amp; carta alir) dan UI/UX permainan</td>
+<td>Pembina GDD, lakaran algoritma &amp; Gallery Walk UI/UX</td>
+<td><span class="tp-badge tp-3">TP3</span></td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-3">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Unit 3</span><span class="pill">🗓️ Minggu 35–36</span><span class="pill gray">⚙️ Fasa Pelaksanaan</span><span class="pill gray">📖 BT hlm. 130–141</span></div><h2>Pembangunan kod arahan permainan</h2><div class="unit-sp-row"><span class="sp-tag">SP 3.3.1</span></div></div>
+<div class="unit-lead"><p>Murid meneroka bahasa pengaturcaraan berasaskan blok dan teks, lalu membangunkan kod arahan permainan digital interaktif berpandukan GDD dan algoritma kumpulan.</p></div>
+<div class="modul-split mt"><div class="card obj-box"><div class="box-head"><span class="box-ic">🎯</span><h3>Objektif</h3></div><ul>
+<li><span class="sp-code">SP 3.3.1</span> Membangunkan kod arahan berpandukan dokumen dan algoritma permainan digital interaktif yang disediakan.</li>
+<li>Nota DK: merangkumi bahasa pengaturcaraan berasaskan blok dan bahasa pengaturcaraan berasaskan teks.</li>
+</ul></div><div><figure class="modul-fig"><img src="assets/img/modul3-kod-blok.svg" alt="Susunan blok Scratch permainan Tangkap Pisang dan perbandingan pengaturcaraan blok vs teks" loading="lazy"><figcaption>Ilustrasi 3.1: Perbandingan bahasa pengaturcaraan berasaskan blok vs teks serta logik kod blok watak Pisang dan pemboleh ubah.</figcaption></figure></div></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: bahasa pengaturcaraan dan kod blok (BT hlm. 130–141)</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Jenis</th>
+<th>Ciri utama</th>
+<th>Contoh bahasa / aplikasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Berasaskan blok</td>
+<td>Seret &amp; lepas blok visual; mudah difahami; tiada taip kod; sesuai untuk permainan asas &amp; pemula</td>
+<td>Scratch, Blockly, MakeCode, PictoBlox, Gamefroot</td>
+</tr>
+<tr>
+<td>Berasaskan teks</td>
+<td>Perlu taip arahan mengikut sintaks tepat; kawalan penuh; sesuai untuk permainan kompleks</td>
+<td>Python, JavaScript, C++, HTML</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kategori blok teras dalam Scratch (kajian kes <em>Tangkap Pisang</em>, <a href="projek3.html#main">Main &amp; Lihat Kod</a>):</strong>
+- <strong>Events (Peristiwa):</strong> <code>apabila bendera hijau diklik</code> — memulakan atur cara.
+- <strong>Motion (Gerakan):</strong> <code>ubah x sebanyak 10 / -10</code>, <code>ubah y sebanyak (-5 - LEVEL)</code>, <code>pergi ke kedudukan rawak</code> — menggerakkan watak dan objek jatuh.
+- <strong>Looks (Rupa) &amp; Sound (Bunyi):</strong> <code>tetapkan saiz kepada 80%</code>, tukar kostum, <code>mainkan bunyi Bite</code> — menambah maklum balas UX.
+- <strong>Control (Kawalan) &amp; Sensing (Penderiaan):</strong> <code>ulang selama-lamanya</code>, <code>ulang sehingga &lt;NYAWA = 0&gt;</code>, <code>jika &lt;menyentuh Monyet?&gt; maka</code>, <code>hentikan semua</code>.
+- <strong>Variables (Pemboleh ubah) &amp; Operators:</strong> <code>SKOR</code> (mula <code>0</code>, menang pada <code>20</code>), <code>NYAWA</code> (mula <code>3</code>), <code>LEVEL</code> (<code>SKOR / 5 + 1</code> setiap gandaan 5 skor).</p></div>
+<div class="card pdpc-box mt"><div class="box-head"><span class="box-ic">🕒</span><h3>Langkah PdPc</h3></div><p><strong>Minggu 35: Pair Programming — Watak, Pergerakan &amp; Input (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Murid mencuba permainan <em>Tangkap Pisang</em> di <a href="projek3.html#main">Main &amp; Lihat Kod</a> dan meneliti tab <em>Kod Monyet</em>, <em>Kod Pisang</em> dan <em>Pseudokod</em>.</li>
+<li><strong>Teka-teki kod blok</strong> <span class="time-pill">⏱ 15 min</span> Murid melengkapkan 3 tahap teka-teki <a href="projek3.html#kod">Kod Blok</a> (termasuk menggunakan blok <code>ulang ...</code> untuk memendekkan atur cara).</li>
+<li><strong>Aktiviti Makmal Komputer — Pair Programming</strong> <span class="time-pill">⏱ 30 min</span> Secara berpasangan (satu <em>Driver</em> menaip/menyusun blok, satu <em>Navigator</em> menyemak algoritma), murid membina latar, <em>sprite</em> watak utama, dan kod kawalan pergerakan input (papan kekunci / tetikus) dalam Scratch/MakeCode.</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Simpan projek permainan (<code>.sb3</code> atau akaun awan) dan uji pergerakan watak.</li>
+</ol>
+<p><strong>Minggu 36: Logik Permainan, Pemboleh Ubah &amp; Kreativiti (60 minit)</strong></p>
+<ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 5 min</span> Paparkan bagaimana <code>LEVEL</code> bertambah secara automatik apabila <code>SKOR mod 5 = 0</code> dalam tab <em>Kod Pisang</em>.</li>
+<li><strong>Pembangunan kod penuh</strong> <span class="time-pill">⏱ 45 min</span> Kumpulan melengkapkan kod objek/halangan, pemboleh ubah (<code>SKOR</code>, <code>NYAWA</code>, <code>MASA</code> atau <code>LEVEL</code>), syarat menang dan kalah, serta elemen kreativiti (kesan bunyi, animasi kostum, skrin mula dan skrin tamat).</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 10 min</span> Guru menyemak kemajuan setiap kumpulan: adakah kod menepati algoritma dan GDD asal?</li>
+</ol></div>
+<div class="misi mt"><h4>🎯 Misi Pasukan / Aktiviti Makmal: Bina Kod Permainan</h4><ul>
+<li><strong>Tugasan:</strong> bangunkan kod arahan permainan digital interaktif yang berfungsi berpandukan GDD dan algoritma Unit 2; masukkan elemen kawalan input, skor/nyawa, tahap kesukaran dan kesan bunyi/grafik yang kreatif.</li>
+<li><strong>Produk:</strong> fail kod projek permainan yang berfungsi (cth. <code>.sb3</code> atau pautan Scratch/MakeCode).</li>
+</ul></div>
+<div class="card lk mt"><div class="lk-head"><h3>📝 Lembaran kerja 3</h3><div class="lk-meta"><span>Nama: ___________________________</span><span>Kelas: __________</span><span>Tarikh: __________</span></div></div><ol>
+<li>Berikan <strong>dua</strong> perbezaan antara pengaturcaraan <strong>berasaskan blok</strong> dengan pengaturcaraan <strong>berasaskan teks</strong>, berserta <strong>dua</strong> contoh bagi setiap satu.</li>
+<li>Nyatakan kategori blok Scratch yang sesuai bagi arahan berikut: (a) <code>apabila bendera hijau diklik</code> (b) <code>ubah x sebanyak 10</code> (c) <code>tetapkan SKOR kepada 0</code> (d) <code>jika &lt;menyentuh Monyet?&gt; maka</code>.</li>
+<li>Mengapakah blok <strong>ulangan</strong> (<code>ulang ... kali</code> atau <code>ulang selama-lamanya</code>) lebih baik daripada menyusun 10 blok pergerakan yang sama satu per satu?</li>
+<li>Dalam permainan <em>Tangkap Pisang</em>, terangkan fungsi formula kelajuan jatuh pisang: <code>ubah y sebanyak (-5 - LEVEL)</code>.</li>
+<li>Cadangkan <strong>dua</strong> elemen kreativiti yang boleh ditambah ke dalam kod permainan untuk meningkatkan pengalaman pengguna (UX).</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 3 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li><strong>Berasaskan blok:</strong> seret &amp; lepas blok visual, tiada ralat taip sintaks, sesuai untuk pemula (cth. Scratch, Blockly, MakeCode). <strong>Berasaskan teks:</strong> perlu taip arahan mengikut sintaks tepat, sesuai untuk aplikasi kompleks dengan kawalan penuh (cth. Python, JavaScript, C++).</li>
+<li>(a) Events / Peristiwa (b) Motion / Gerakan (c) Variables / Pemboleh ubah (d) Control / Kawalan &amp; Sensing / Penderiaan.</li>
+<li>Menjadikan kod lebih ringkas, kemas, mudah dibaca dan mudah diubah suai jika bilangan ulangan bertukar.</li>
+<li>Tanda negatif menggerakkan pisang ke bawah (paksi-y menurun); apabila <code>LEVEL</code> meningkat, nilai negatif menjadi lebih besar supaya pisang jatuh lebih laju dan permainan semakin mencabar.</li>
+<li>Mana-mana dua: kesan bunyi apabila kutip item/kena halangan; animasi tukar kostum watak; perubahan latar belakang setiap tahap; muzik latar; skrin pengenalan dan tahniah.</li>
+</ol></div></details>
+<div class="card pentaksiran-box mt"><div class="box-head"><span class="box-ic">📊</span><h3>Pentaksiran</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Murid membangunkan kod arahan berpandukan GDD dan algoritma</td>
+<td>Pemerhatian makmal, fail projek <code>.sb3</code></td>
+<td><span class="tp-badge tp-3">TP3</span></td>
+</tr>
+<tr>
+<td>Murid membangunkan kod arahan lengkap dan berfungsi dengan elemen kreativiti</td>
+<td>Semakan permainan &amp; ciri tambahan</td>
+<td><span class="tp-badge tp-4">TP4</span></td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-4">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Unit 4</span><span class="pill">🗓️ Minggu 37</span><span class="pill gray">⚙️ Fasa Pelaksanaan</span><span class="pill gray">📖 BT hlm. 142–144</span></div><h2>Mengesan dan membaiki ralat kod arahan</h2><div class="unit-sp-row"><span class="sp-tag">SP 3.3.2</span></div></div>
+<div class="unit-lead"><p>Murid mengenal pasti tiga jenis ralat utama dalam pengaturcaraan (sintaks, logik dan masa larian), kemudian menguji dan memurnikan kod arahan permainan kumpulan sehingga bebas ralat.</p></div>
+<div class="modul-split mt"><div class="card obj-box"><div class="box-head"><span class="box-ic">🎯</span><h3>Objektif</h3></div><ul>
+<li><span class="sp-code">SP 3.3.2</span> Mengesan dan membaiki ralat pada kod arahan.</li>
+<li>Nota DK: meliputi ralat sintaks, ralat logik dan ralat masa larian.</li>
+</ul></div><div><figure class="modul-fig"><img src="assets/img/modul3-ralat.svg" alt="Tiga jenis ralat pengaturcaraan: ralat sintaks, ralat logik dan ralat masa larian" loading="lazy"><figcaption>Ilustrasi 4.1: Perbezaan Ralat Sintaks, Ralat Logik dan Ralat Masa Larian berserta contoh pembetulan kod.</figcaption></figure></div></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: tiga jenis ralat (BT hlm. 142–144)</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Jenis ralat</th>
+<th>Maksud &amp; punca</th>
+<th>Kesan</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ralat sintaks</td>
+<td>Kesalahan tatabahasa bahasa pengaturcaraan (salah ejaan, tertinggal <code>:</code> atau <code>)</code>, huruf besar/kecil)</td>
+<td>Kod <strong>tidak dapat dijalankan</strong></td>
+<td><code>else</code> tanpa <code>:</code> dalam Python</td>
+</tr>
+<tr>
+<td>Ralat logik</td>
+<td>Kesalahan formula, operator atau syarat logik</td>
+<td>Kod <strong>berjalan tetapi hasil salah</strong></td>
+<td><code>ubah SKOR sebanyak -1</code> sepatutnya <code>+1</code> apabila tangkap pisang</td>
+</tr>
+<tr>
+<td>Ralat masa larian</td>
+<td>Operasi tidak sah berlaku ketika program sedang berjalan</td>
+<td>Kod <strong>terhenti secara tiba-tiba</strong></td>
+<td>Membahagi dengan sifar (<code>10 / 0</code>) atau mengakses fail/indeks yang tiada</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="card amali-box mt"><div class="box-head"><span class="box-ic">🛠️</span><h3>Amali: Pemburu Pepijat &amp; Pemurnian Kod (Minggu 37, BT hlm. 142–144)</h3></div><div class="amali-grid"><div><div class="safety-strip"><b>⚠️ Prosedur keselamatan &amp; pengujian:</b> pastikan fail asal projek disandarkan (<em>Save a copy</em>) sebelum menyunting; uji setiap fungsi secara berasingan dan periksa keadaan tepi (cth. apabila <code>NYAWA = 0</code>, skor mencapai sasaran menang, atau watak di tepi skrin).</div>
+<p><strong>Langkah kerja nyahpepijat permainan:</strong></p>
+<ol class="steps-list">
+<li>Jalankan permainan dari mula (bendera hijau) dan uji semua kawalan input (kiri, kanan, lompat, jeda).</li>
+<li>Periksa tingkah laku pemboleh ubah pada skrin (<code>SKOR</code>, <code>NYAWA</code>, <code>LEVEL</code>): adakah nilai bertambah/berkurang dengan betul?</li>
+<li>Kenal pasti bahagian yang gagal (cth. watak tembus dinding, skor bertukar negatif, bunyi tidak berhenti, atau permainan tidak tamat apabila <code>NYAWA = 0</code>).</li>
+<li>Kategorikan ralat yang ditemui (sintaks, logik atau masa larian) dan betulkan blok atau baris kod terlibat.</li>
+<li>Uji semula permainan secara menyeluruh dan minta pasangan rakan mengujinya (<em>Peer Review</em>) untuk mengesahkan tiada ralat tertinggal.</li>
+</ol>
+<div class="teacher-tip"><b>💡 Nota guru:</b> Minta murid menyelesaikan kesemua 7 kes dalam aktiviti <a href="projek3.html#ralat">Pemburu Pepijat</a> terlebih dahulu untuk mengukuhkan kebolehan membezakan ralat sintaks, logik dan masa larian sebelum memeriksa permainan kumpulan sendiri.</div></div><div class="amali-media"><figure class="modul-fig"><img src="assets/img/fasa2-pelaksanaan.jpg" alt="Kitaran Pemurnian Kod: Kesan ralat sintaks, logik dan masa larian hingga kod lancar" loading="lazy"><figcaption>Rajah 4.1: Proses pengujian dan pemurnian kod — semak logik pergerakan, pemboleh ubah skor/nyawa dan syarat tamat.</figcaption></figure></div></div></div>
+<div class="card pdpc-box mt"><div class="box-head"><span class="box-ic">🕒</span><h3>Langkah PdPc (60 minit)</h3></div><ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Paparkan kod <em>Tangkap Pisang</em> yang sengaja diubah (cth. <code>SKOR - 1</code> bila tangkap pisang, atau lupa blok <code>hentikan semua</code>). Minta murid meneka apa yang pelik ketika dimainkan.</li>
+<li><strong>Pemburu Pepijat</strong> <span class="time-pill">⏱ 15 min</span> Murid menyelesaikan 7 kes pepijat di <a href="projek3.html#ralat">Pemburu Pepijat</a> (klik baris salah dan pilih jenis ralat).</li>
+<li><strong>Peer Review &amp; Misi Pasukan</strong> <span class="time-pill">⏱ 30 min</span> Kumpulan menguji permainan rakan sebelah untuk mencari pepijat tersembunyi, mencatatnya, kemudian membaiki ralat permainan sendiri (<strong>Pengaturcara Muda</strong>).</li>
+<li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Setiap kumpulan berkongsi satu pepijat yang berjaya ditemui dan cara membaikinya.</li>
+</ol></div>
+<div class="misi mt"><h4>🎯 Misi Pasukan: Pengaturcara Muda (BT hlm. 144)</h4><ul>
+<li><strong>Tugasan:</strong> uji permainan yang dibina; kesan dan baiki semua ralat sintaks, logik dan masa larian supaya permainan berjalan lancar; tambah baik kesan latar, watak dan bunyi; bentangkan hasil kumpulan.</li>
+<li><strong>Produk:</strong> permainan bebas ralat yang telah diuji dan rekod ringkas pembetulan ralat.</li>
+</ul></div>
+<div class="card lk mt"><div class="lk-head"><h3>📝 Lembaran kerja 4</h3><div class="lk-meta"><span>Nama: ___________________________</span><span>Kelas: __________</span><span>Tarikh: __________</span></div></div><ol>
+<li>Padankan jenis ralat dengan kesannya: (a) Ralat sintaks (b) Ralat logik (c) Ralat masa larian. Kesan: (i) Atur cara berjalan tetapi menghasilkan keputusan salah (ii) Atur cara terhenti semasa sedang dijalankan (iii) Atur cara langsung tidak dapat dijalankan.</li>
+<li>Kenal pasti jenis ralat bagi kod atau situasi berikut:
+   - (a) <code>if skor == 10</code> (tertinggal tanda titik bertindih <code>:</code> dalam Python).
+   - (b) Watak sepatutnya hilang <code>1</code> nyawa apabila kena batu, tetapi nyawa bertambah <code>+1</code>.
+   - (c) Program mengira <code>purata = jumlah / bilangan</code> apabila <code>bilangan = 0</code>.</li>
+<li>Betulkan ralat logik berikut: dalam permainan kuiz, markah bertambah apabila jawapan salah. Terangkan pembetulan yang perlu dibuat.</li>
+<li>Mengapakah pengujian oleh rakan (<em>Peer Review</em>) penting sebelum permainan dilancarkan?</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 4 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>(a) iii (b) i (c) ii.</li>
+<li>(a) Ralat sintaks (b) Ralat logik (c) Ralat masa larian.</li>
+<li>Syarat pemilihan atau blok penambahan markah terbalik: tukarkan blok <code>ubah SKOR sebanyak 1</code> ke dalam cabang <code>JIKA jawapan betul</code>, dan <code>ubah SKOR sebanyak 0</code> (atau kurangkan nyawa) pada cabang <code>JIKA TIDAK</code>.</li>
+<li>Pemain luar yang tidak menulis kod sering menekan butang atau melakukan tindakan luar jangkaan pembangun, jadi lebih mudah mengesan pepijat tersembunyi dan masalah arahan yang kurang jelas.</li>
+</ol></div></details>
+<div class="card pentaksiran-box mt"><div class="box-head"><span class="box-ic">📊</span><h3>Pentaksiran</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Murid mengesan dan membaiki ralat sintaks, logik dan masa larian</td>
+<td>Skor Pemburu Pepijat, Lembaran kerja 4, rekod pemurnian kod</td>
+<td><span class="tp-badge tp-3">TP3</span></td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-5">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Unit 5</span><span class="pill">🗓️ Minggu 38</span><span class="pill gray">⚙️ Fasa Pelaksanaan</span><span class="pill gray">📖 BT hlm. 145–153</span></div><h2>Manual pengguna dan pelancaran permainan</h2><div class="unit-sp-row"><span class="sp-tag">SP 3.4.1</span><span class="sp-tag">SP 3.4.2</span></div></div>
+<div class="unit-lead"><p>Murid menyediakan Manual Pengguna yang lengkap, memasang atau menukar format permainan mengikut keperluan (dalam talian atau luar talian), dan melancarkannya supaya dapat dimainkan oleh pengguna lain.</p></div>
+<div class="modul-split mt"><div class="card obj-box"><div class="box-head"><span class="box-ic">🎯</span><h3>Objektif</h3></div><ul>
+<li><span class="sp-code">SP 3.4.1</span> Menyediakan langkah-langkah permainan digital interaktif.</li>
+<li><span class="sp-code">SP 3.4.2</span> Melancarkan permainan digital interaktif (termasuk berkongsi permainan).</li>
+</ul></div><div><figure class="modul-fig"><img src="assets/img/modul3-lancar.svg" alt="Langkah perkongsian Scratch dalam talian vs TurboWarp HTML luar talian dan 4 komponen Manual Pengguna" loading="lazy"><figcaption>Ilustrasi 5.1: Proses perkongsian permainan dalam talian (Scratch Share) atau luar talian (TurboWarp Plain HTML) berserta kandungan Manual Pengguna.</figcaption></figure></div></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: pemasangan, pelancaran dan manual pengguna (BT hlm. 145–153)</h3></div><p><strong>Tujuan memasang dan menguji sebelum pelancaran:</strong> memastikan semua fungsi berjalan lancar, mencegah ralat sebelum dihantar, dan memastikan permainan sedia dikongsi atau dipersembahkan.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kaedah pelancaran</th>
+<th>Langkah utama (rujuk <a href="projek3.html#lancar">Langkah Perkongsian</a>)</th>
+<th>Kelebihan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dalam talian (Scratch)</td>
+<td>Log masuk Scratch → Buka projek → Klik <strong>Share</strong> → <strong>Copy Link</strong> → Kongsi pautan</td>
+<td>Mudah diakses melalui pelayar dan boleh dikemas kini terus</td>
+</tr>
+<tr>
+<td>Luar talian (TurboWarp)</td>
+<td>Save <code>.sb3</code> → Buka dalam <strong>TurboWarp Packager</strong> → <em>Package project</em> → pilih <strong>Plain HTML</strong> → Save</td>
+<td>Fail <code>.html</code> tunggal boleh dimainkan melalui pelayar walaupun <strong>tanpa capaian internet</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Empat bahagian Manual Pengguna (BT hlm. 152 — bina di <a href="projek3.html#lancar">Penjana Manual</a>):</strong></p>
+<ol>
+<li><strong>Pengenalan permainan:</strong> nama permainan, tujuan, keperluan sistem, cara mengakses.</li>
+<li><strong>Cara bermain:</strong> arahan asas kawalan (kekunci anak panah/tetikus/sentuh, butang jeda).</li>
+<li><strong>Peraturan permainan:</strong> syarat menang dan syarat kalah.</li>
+<li><strong>Antara muka permainan &amp; bantuan:</strong> maksud ikon (<code>SKOR</code>, <code>NYAWA</code>, <code>⏸</code>) serta langkah penyelesaian masalah ringkas dan maklumat pembangun.</li>
+</ol></div>
+<div class="card pdpc-box mt"><div class="box-head"><span class="box-ic">🕒</span><h3>Langkah PdPc (60 minit)</h3></div><ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 5 min</span> Tanya: "Jika sekolah tiada capaian internet semasa hari pameran, bagaimana rakan boleh bermain permainan Scratch anda?" Perkenalkan TurboWarp Packager.</li>
+<li><strong>Penjana Manual Pengguna</strong> <span class="time-pill">⏱ 20 min</span> Kumpulan mengisi medan dalam <a href="projek3.html#lancar">Penjana Manual Pengguna</a> untuk menjana draf manual <code>.doc</code>, menyemak kesemua 4 komponen, dan menyesuaikannya untuk permainan sendiri.</li>
+<li><strong>Pemasangan &amp; Pelancaran — Misi Pasukan</strong> <span class="time-pill">⏱ 25 min</span> Kumpulan berkongsi pautan Scratch (atau menukar <code>.sb3</code> ke <code>.html</code> luar talian menggunakan TurboWarp), memuat naik fail permainan dan manual ke storan awan, dan menyemak senarai semak <a href="#lampiran">Lampiran A</a>.</li>
+<li><strong>Sesi cuba main rakan</strong> <span class="time-pill">⏱ 10 min</span> Kumpulan bertukar stesen atau pautan dan membaca manual pengguna rakan sebelum mula bermain (<strong>Detik Keramat</strong>).</li>
+</ol></div>
+<div class="misi mt"><h4>🎯 Misi Pasukan: Detik Keramat (BT hlm. 153)</h4><ul>
+<li><strong>Tugasan:</strong> sediakan manual pengguna lengkap yang menerangkan cara memasang, mengawal dan bermain; lancarkan dan kongsikan permainan kepada rakan untuk dicuba; muat naik permainan serta manual ke storan awan.</li>
+<li><strong>Produk:</strong> Manual Pengguna (<code>.doc</code>/PDF) dan pautan permainan dalam talian atau fail <code>.html</code> luar talian.</li>
+</ul></div>
+<div class="card lk mt"><div class="lk-head"><h3>📝 Lembaran kerja 5</h3><div class="lk-meta"><span>Nama: ___________________________</span><span>Kelas: __________</span><span>Tarikh: __________</span></div></div><ol>
+<li>Nyatakan <strong>dua</strong> tujuan memasang dan menguji permainan digital sebelum dilancarkan kepada pengguna.</li>
+<li>Senaraikan <strong>empat</strong> bahagian utama yang perlu ada dalam sebuah <strong>Manual Pengguna</strong> permainan digital.</li>
+<li>Bandingkan perkongsian permainan melalui pautan <strong>Scratch (Share)</strong> berbanding fail <strong>Plain HTML (TurboWarp)</strong>. Bilakah setiap satunya lebih sesuai digunakan?</li>
+<li>Tulis contoh bahagian <strong>Penyelesaian Masalah</strong> ringkas jika watak permainan rakan anda tidak bergerak atau tiada bunyi kedengaran.</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 5 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>Mana-mana dua: memastikan semua fungsi permainan berjalan lancar; mengesan dan mencegah ralat sebelum dihantar; memastikan permainan sedia dikongsi dan mudah diakses oleh pemain.</li>
+<li>Pengenalan permainan (nama, tujuan, keperluan sistem, cara akses); Cara bermain (arahan kawalan); Peraturan permainan (syarat menang dan kalah); Antara muka permainan (panduan ikon &amp; penyelesaian masalah).</li>
+<li><strong>Scratch (Share):</strong> sesuai apabila ada internet dan ingin berkongsi pautan pantas atau mengemas kini projek secara terus. <strong>Plain HTML (TurboWarp):</strong> sesuai untuk permainan luar talian (cth. pameran tanpa Wi-Fi atau melalui pemacu pena) dengan prestasi lebih laju.</li>
+<li>Jika watak tidak bergerak: klik di dalam tetingkap permainan terlebih dahulu atau tekan semula bendera hijau / muat semula pelayar. Jika tiada bunyi: periksa tahap kelantangan peranti dan pastikan tab pelayar tidak dibisukan (<em>mute</em>).</li>
+</ol></div></details>
+<div class="card pentaksiran-box mt"><div class="box-head"><span class="box-ic">📊</span><h3>Pentaksiran</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Murid menyediakan langkah-langkah / manual pengguna permainan</td>
+<td>Fail Manual Pengguna</td>
+<td><span class="tp-badge tp-3">TP3</span></td>
+</tr>
+<tr>
+<td>Murid melancarkan dan berkongsi permainan kepada pengguna</td>
+<td>Pautan Scratch atau fail HTML berfungsi, Lampiran A</td>
+<td><span class="tp-badge tp-3">TP3</span></td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="unit-6">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Unit 6</span><span class="pill">🗓️ Minggu 39</span><span class="pill gray">⚙️ Fasa Penilaian</span><span class="pill gray">📖 BT hlm. 154–161</span></div><h2>Pengumpulan dan analisis maklum balas</h2><div class="unit-sp-row"><span class="sp-tag">SP 3.5.1</span><span class="sp-tag">SP 3.5.2</span><span class="sp-tag">SP 3.5.3</span></div></div>
+<div class="unit-lead"><p>Murid membina borang maklum balas digital, mengumpul pengalaman pemain yang telah mencuba permainan mereka, menganalisis sejauh mana permainan membantu pemain mencapai objektif, dan mencadangkan penambahbaikan.</p></div>
+<div class="modul-split mt"><div class="card obj-box"><div class="box-head"><span class="box-ic">🎯</span><h3>Objektif</h3></div><ul>
+<li><span class="sp-code">SP 3.5.1</span> Mengumpul maklum balas pengguna mengenai permainan digital interaktif.</li>
+<li><span class="sp-code">SP 3.5.2</span> Menganalisis maklum balas yang dikumpul.</li>
+<li><span class="sp-code">SP 3.5.3</span> Mencadangkan penambahbaikan permainan digital interaktif yang dihasilkan.</li>
+<li>Nota DK: penilaian sejauh mana permainan membantu pengguna mencapai objektif permainan.</li>
+</ul></div><div><figure class="modul-fig"><img src="assets/img/modul3-maklumbalas.svg" alt="Carta purata penilaian skala Likert pemain dan kitaran penambahbaikan permainan" loading="lazy"><figcaption>Ilustrasi 6.1: Analisis purata skor pemain (Skala 1–5) untuk menilai pencapaian objektif permainan dan mencadangkan penambahbaikan.</figcaption></figure></div></div>
+<div class="card nota-box mt"><div class="box-head"><span class="box-ic">💡</span><h3>Nota isi guru: borang maklum balas dan analisis (BT hlm. 154–159)</h3></div><p><strong>Item penilaian Skala Likert (1 = Sangat Tidak Setuju hingga 5 = Sangat Setuju — BT hlm. 154 &amp; <a href="projek3.html#lancar">Lancar &amp; Nilai</a>):</strong></p>
+<ol>
+<li>Kepuasan dan keseronokan keseluruhan bermain permainan.</li>
+<li>Kemudahan kawalan permainan dan navigasi menu.</li>
+<li>Kelancaran aplikasi tanpa ralat tersekat atau terkeluar.</li>
+<li>Kualiti reka bentuk grafik, antara muka (UI) dan animasi.</li>
+<li>Kesediaan mengesyorkan permainan (<code>Ya</code> / <code>Tidak</code> / <code>Mungkin</code>) serta komen penambahbaikan terbuka.</li>
+</ol>
+<p><strong>Langkah analisis dan penambahbaikan (BT hlm. 156–158):</strong> kumpul respons dalam hamparan elektronik → kira purata skor setiap aspek &amp; peratusan syor → kenal pasti <strong>kekuatan</strong>, <strong>kelemahan</strong> dan <strong>sejauh mana pemain berjaya mencapai objektif permainan</strong> → cadangkan penambahbaikan konkrit untuk fasa seterusnya.</p></div>
+<div class="card pdpc-box mt"><div class="box-head"><span class="box-ic">🕒</span><h3>Langkah PdPc (60 minit)</h3></div><ol class="pdpc-steps">
+<li><strong>Set induksi</strong> <span class="time-pill">⏱ 10 min</span> Guru menunjukkan contoh simulasi <a href="projek3.html#lancar">Borang &amp; Analisis Maklum Balas</a> (klik <code>+ 20 respons contoh</code>) dan membincangkan carta purata skala 1–5.</li>
+<li><strong>Bina borang &amp; main uji</strong> <span class="time-pill">⏱ 20 min</span> Kumpulan membina borang digital (Google Forms) berdasarkan item BT hlm. 154 / <a href="#lampiran">Lampiran C</a> dan berkongsi dengan rakan yang bermain permainan mereka.</li>
+<li><strong>Analisis &amp; Misi Pasukan</strong> <span class="time-pill">⏱ 20 min</span> Kumpulan memindahkan data ke Google Sheets, menjana carta purata, menilai pencapaian objektif permainan, lalu menyenaraikan kekuatan, kelemahan dan cadangan penambahbaikan (<strong>Evolusi Keunggulan</strong>).</li>
+<li><strong>Praktis Refleksi &amp; Kuiz</strong> <span class="time-pill">⏱ 10 min</span> Murid melengkapkan Praktis Refleksi (BT hlm. 159) dan mencuba <a href="projek3.html#kuiz">Kuiz Adiwira Digital</a>.</li>
+</ol></div>
+<div class="misi mt"><h4>🎯 Misi Pasukan: Evolusi Keunggulan (BT hlm. 158)</h4><ul>
+<li><strong>Tugasan:</strong> hasilkan borang digital maklum balas pemain; kumpul respons daripada rakan yang mencuba permainan Unit 5; analisis kekuatan, kelemahan, pencapaian objektif serta cadangan penambahbaikan dan kesimpulan; muat naik ke storan awan.</li>
+<li><strong>Produk:</strong> borang digital, hamparan data &amp; graf analisis, serta laporan ringkas cadangan penambahbaikan.</li>
+</ul></div>
+<div class="card lk mt"><div class="lk-head"><h3>📝 Lembaran kerja 6</h3><div class="lk-meta"><span>Nama: ___________________________</span><span>Kelas: __________</span><span>Tarikh: __________</span></div></div><ol>
+<li>Nyatakan <strong>empat</strong> aspek yang dinilai dalam borang soal selidik maklum balas permainan digital interaktif.</li>
+<li>Mengapakah penilaian maklum balas perlu menyemak sama ada pemain berjaya <strong>mencapai objektif permainan</strong>?</li>
+<li>Data maklum balas 20 pemain menunjukkan purata skor: <em>UI &amp; Animasi (4.6)</em>, <em>Kelancaran bebas ralat (4.5)</em>, <em>Kawalan &amp; navigasi (2.9)</em>, dan <em>Komen: "Butang terlalu kecil pada skrin telefon"</em>.
+   - (a) Nyatakan <strong>dua</strong> kekuatan permainan berdasarkan data tersebut.
+   - (b) Nyatakan kelemahan utama dan cadangkan <strong>dua</strong> penambahbaikan khusus.</li>
+<li>Lengkapkan empat soalan <strong>Praktis Refleksi</strong> bagi projek permainan kumpulan anda: masalah dihadapi, punca utama, tindakan penyelesaian dan hasilnya.</li>
+</ol></div>
+<details class="skema mt"><summary>🔑 Skema jawapan 6 <span class="small muted">(klik untuk buka)</span></summary><div class="skema-body"><ol>
+<li>Kepuasan &amp; keseronokan keseluruhan; kemudahan kawalan &amp; navigasi; kelancaran bebas ralat; kualiti reka bentuk grafik, UI &amp; animasi (serta kesediaan mengesyorkan permainan).</li>
+<li>Untuk memastikan mekanik, tahap kesukaran dan arahan permainan benar-benar berfungsi dengan adil serta membolehkan pemain memahami cara menang, bukan sekadar cantik secara visual.</li>
+<li>(a) Kekuatan: reka bentuk UI &amp; animasi sangat menarik (4.6/5) dan permainan berjalan lancar tanpa ralat (4.5/5). (b) Kelemahan: kawalan &amp; navigasi kurang mesra pengguna (2.9/5). Cadangan: besarkan saiz butang kawalan sentuh pada skrin dan tambah arahan kawalan ringkas sebelum permainan bermula.</li>
+<li>Terima jawapan refleksi murid yang menyatakan masalah sebenar projek (cth. pepijat logik atau kawalan lambat), punca, langkah membaikinya dan hasil ujian selepas diperbaiki.</li>
+</ol></div></details>
+<div class="card pentaksiran-box mt"><div class="box-head"><span class="box-ic">📊</span><h3>Pentaksiran</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bukti</th>
+<th>Kaedah</th>
+<th>Sasaran TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Murid mengumpul dan menganalisis maklum balas pengguna berdasarkan objektif permainan</td>
+<td>Borang digital &amp; carta hamparan</td>
+<td><span class="tp-badge tp-3">TP3</span></td>
+</tr>
+<tr>
+<td>Murid mencadangkan penambahbaikan permainan dengan justifikasi berasaskan data</td>
+<td>Laporan Evolusi Keunggulan, Praktis Refleksi</td>
+<td><span class="tp-badge tp-4">TP4</span></td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="pbd">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">PBD Projek 3</span><span class="pill">🗓️ Minggu 40</span><span class="pill gray">⚙️ Penilaian Akhir</span><span class="pill gray">📖 Semua Unit</span></div><h2>PBD Projek 3</h2></div>
+<div class="modul-split"><div class="lead-p"><p>TnD ditaksir sepenuhnya melalui PBD Projek. Rubrik rasmi terdapat dalam sistem pentaksiran guru; rubrik kerja di bawah membantu guru mengumpul bukti sepanjang 11 minggu PdPc (Minggu 29–40) serta menyelaras Pameran Projek TnD dan Pelaporan PBD Akhir Tahun pada Minggu 41–44.</p></div><div><figure class="modul-fig"><img src="assets/img/fasa3-penilaian.jpg" alt="Pentaksiran Bilik Darjah berasaskan demonstrasi permainan, GDD, kod arahan dan analisis maklum balas" loading="lazy"><figcaption>Ilustrasi PBD: Pentaksiran menyeluruh merangkumi GDD, algoritma, kod bebas ralat, manual pengguna, demonstrasi permainan dan maklum balas.</figcaption></figure></div></div>
+<div class="card mt"><div class="box-head"><span class="box-ic">📐</span><h3>Tahap penguasaan umum (DK)</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>TP</th>
+<th>Pengetahuan dan kemahiran</th>
+<th>Pelaksanaan projek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tp-badge tp-1">TP1</span></td>
+<td><strong>Tahu:</strong> menyatakan sesuatu perkara dengan beradab</td>
+<td><strong>Asas:</strong> melaksanakan projek dalam situasi terkawal dengan bimbingan penuh</td>
+</tr>
+<tr>
+<td><span class="tp-badge tp-2">TP2</span></td>
+<td><strong>Faham:</strong> menerangkan sesuatu perkara dengan beradab</td>
+<td><strong>Sederhana:</strong> melaksanakan projek dalam situasi terkawal dengan bimbingan separa</td>
+</tr>
+<tr>
+<td><span class="tp-badge tp-3">TP3</span></td>
+<td><strong>Buat:</strong> membuat sesuatu perkara dengan beradab</td>
+<td><strong>Baik:</strong> melaksanakan projek dalam pelbagai situasi dengan bimbingan minimum</td>
+</tr>
+<tr>
+<td><span class="tp-badge tp-4">TP4</span></td>
+<td><strong>Amal:</strong> mengamalkan perlakuan secara kreatif dan inovatif</td>
+<td><strong>Cekap:</strong> melaksanakan projek secara cekap dan berinovasi dengan bimbingan minimum</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="card mt"><div class="box-head"><span class="box-ic">🏆</span><h3>Cadangan rubrik kerja Projek 3</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>TP1</th>
+<th>TP2</th>
+<th>TP3</th>
+<th>TP4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Konsep, etika &amp; IPO (Unit 1)</td>
+<td>Menyatakan konsep, jenis &amp; contoh permainan dengan bimbingan</td>
+<td>Menghuraikan etika, amalan sihat &amp; jadual IPO dengan contoh</td>
+<td>Mengaplikasikan etika &amp; amalan sihat pembangun dalam rekaan</td>
+<td>Menganalisis kaitan MDA &amp; IPO secara mendalam dengan justifikasi</td>
+</tr>
+<tr>
+<td>GDD, algoritma &amp; UI/UX (Unit 2)</td>
+<td>Menyediakan sebahagian konsep GDD</td>
+<td>Menyediakan konsep lengkap &amp; menyenaraikan simbol carta alir</td>
+<td>Menghasilkan GDD, pseudokod, carta alir &amp; lakaran UI/UX tersusun</td>
+<td>Mereka bentuk algoritma &amp; UI/UX yang sangat intuitif serta selaras GDD</td>
+</tr>
+<tr>
+<td>Pembangunan kod &amp; nyahpepijat (Unit 3, 4)</td>
+<td>Membina kod asas dengan bimbingan penuh</td>
+<td>Membina kod asas dengan bimbingan separa; masih ada ralat</td>
+<td>Membina kod berfungsi ikut algoritma serta membaiki 3 jenis ralat</td>
+<td>Membina kod lengkap bebas ralat dengan elemen kreatif (skor/tahap/bunyi)</td>
+</tr>
+<tr>
+<td>Manual &amp; pelancaran (Unit 5)</td>
+<td>Menyediakan arahan ringkas yang tidak lengkap</td>
+<td>Menyediakan sebahagian manual tanpa panduan masalah</td>
+<td>Menyediakan Manual Pengguna lengkap &amp; melancarkan permainan</td>
+<td>Pelancaran kemas (dalam/luar talian) dengan manual sangat jelas &amp; mesra</td>
+</tr>
+<tr>
+<td>Maklum balas &amp; penambahbaikan (Unit 6)</td>
+<td>Mengumpul maklum balas dengan bimbingan</td>
+<td>Merekod maklum balas tanpa analisis pencapaian objektif</td>
+<td>Mengumpul &amp; menganalisis maklum balas berdasarkan objektif permainan</td>
+<td>Mencadangkan penambahbaikan berjustifikasi &amp; mengemas kini permainan</td>
+</tr>
+<tr>
+<td>Nilai &amp; kerja sepasukan (semua unit)</td>
+<td>Bekerjasama apabila diingatkan</td>
+<td>Mengamalkan adab komunikasi &amp; berkongsi tugas</td>
+<td>Bertanggungjawab menyiapkan modul kod &amp; etika hak cipta aset</td>
+<td>Menjadi pemudah cara rakan, menguji dengan teliti &amp; berintegriti tinggi</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="card flat mt"><div class="box-head"><span class="box-ic">🔍</span><h3>Instrumen dan bukti</h3></div><ul>
+<li><strong>Portfolio digital (storan awan):</strong> slaid <em>Jejak Alam Digital</em>, infografik <em>Perwira Beradab</em>, dokumen GDD (<code>.doc</code>), lakaran algoritma &amp; UI/UX, fail kod permainan (<code>.sb3</code> / <code>.html</code> / pautan Scratch), rekod semakan pepijat, Manual Pengguna, serta hamparan analisis maklum balas (<em>Evolusi Keunggulan</em>).</li>
+<li><strong>Pemerhatian &amp; senarai semak:</strong> senarai semak kesediaan pelancaran (<a href="#lampiran">Lampiran A</a>) dan pemerhatian <em>Pair Programming</em>.</li>
+<li><strong>Refleksi kendiri &amp; kuiz:</strong> Praktis Refleksi BT hlm. 159 dan <a href="projek3.html#kuiz">Kuiz Adiwira Digital</a>.</li>
+</ul></div>
+<div class="card pdpc-box mt"><div class="box-head"><span class="box-ic">🕒</span><h3>Langkah PdPc Minggu 40 (60 minit) &amp; Hala Tuju Minggu 41–44</h3></div><ol class="pdpc-steps">
+<li><strong>Demonstrasi permainan kumpulan</strong> <span class="time-pill">⏱ 40 min</span> setiap kumpulan 5 minit membentangkan konsep GDD, algoritma, demo permainan langsung, dan dapatan analisis maklum balas pemain. Gunakan <a href="guru.html#alat">pemasa</a> di Sudut Guru.</li>
+<li><strong>Penilaian rakan sebaya</strong> <span class="time-pill">⏱ 10 min</span> pemain mencuba dan memberi skor penilaian ringkas.</li>
+<li><strong>Rumusan &amp; persediaan Minggu 41–44</strong> <span class="time-pill">⏱ 10 min</span> guru merumuskan projek dengan Rumusan Infografik BT hlm. 160–161, memilih karya terbaik untuk <strong>Karnival / Pameran Projek TnD (Minggu 41)</strong>, merancang sesi <strong>Pemulihan &amp; Pengayaan (Minggu 42)</strong>, serta memuktamadkan <strong>Pelaporan PBD Akhir Tahun (Minggu 43–44)</strong>.</li>
+</ol></div>
+<div class="card mt"><div class="box-head"><span class="box-ic">🌱</span><h3>Pemulihan dan pengayaan</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Murid</th>
+<th>Cadangan aktiviti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Belum mencapai TP3</td>
+<td>Ulang simulasi <a href="projek3.html#algoritma">Algoritma</a>, <a href="projek3.html#kod">Kod Blok</a> dan <a href="projek3.html#ralat">Pemburu Pepijat</a>; baiki ralat permainan asas bersama rakan pembimbing; lengkapkan Manual Pengguna</td>
+</tr>
+<tr>
+<td>Telah mencapai TP3</td>
+<td>Tambah tahap kesukaran dinamik (<em>LEVEL</em> meningkat), skrin tetapan audio atau kesan animasi tambahan</td>
+</tr>
+<tr>
+<td>Telah mencapai TP4</td>
+<td>Tukarkan permainan ke format <em>Plain HTML</em> untuk <strong>Karnival Pameran Projek TnD (Minggu 41)</strong> atau teroka penukaran logik asas kepada pengaturcaraan teks (Python/JavaScript)</td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+
+<section class="section" id="lampiran">
+<div class="unit-head"><div class="unit-pills"><span class="unit-badge">Lampiran</span><span class="pill gray">📎 Bahan Cetak &amp; Templat</span></div><h2>Lampiran</h2></div>
+<div class="card mt"><div class="box-head"><span class="box-ic">📎</span><h3>Lampiran A: Senarai semak pengujian dan kesediaan pelancaran permainan</h3></div><p>Diisi oleh kumpulan dan disemak guru sebelum permainan dilancarkan kepada rakan atau untuk pameran.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bil.</th>
+<th>Perkara</th>
+<th>Ya</th>
+<th>Tidak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Skrin mula, arahan bermain dan objektif permainan dipaparkan dengan jelas</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Semua kawalan input (papan kekunci / tetikus / sentuhan) bertindak balas dengan tepat</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Pemboleh ubah (<code>SKOR</code>, <code>NYAWA</code>, <code>MASA</code> atau <code>LEVEL</code>) berfungsi dan ditetapkan semula apabila mula semula</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Syarat menang dan syarat kalah berfungsi tanpa ralat logik</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tiada ralat sintaks atau ralat masa larian (permainan tidak terhenti tiba-tiba)</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Grafik, audio dan teks adalah karya sendiri atau mematuhi etika hak cipta (kredit dinyatakan)</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Tiada unsur keganasan, bahasa kasar atau pendedahan maklumat peribadi pemain</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Manual Pengguna lengkap (pengenalan, cara bermain, peraturan, ikon &amp; penyelesaian masalah)</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Pautan Scratch telah diuji pada mod umum (<em>Share</em>) atau fail TurboWarp <em>Plain HTML</em> berjaya dibuka</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Borang maklum balas pemain sedia untuk dikongsi bersama permainan</td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+<td class="chk-cell"><span class="chk-sq" aria-hidden="true"></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Tandatangan guru: ________________ Tarikh: ____________</p></div>
+<div class="card mt"><div class="box-head"><span class="box-ic">📎</span><h3>Lampiran B: Templat Dokumen Reka Bentuk Permainan (GDD)</h3></div><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Elemen GDD</th>
+<th>Kandungan yang perlu dilengkapkan kumpulan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Konsep</td>
+<td>Nama permainan, tema, jenis permainan, objektif utama, jalan cerita ringkas, pengguna sasaran</td>
+</tr>
+<tr>
+<td>2. Reka bentuk watak</td>
+<td>Nama &amp; peranan <em>sprite</em> utama, rupa, pergerakan dan kebolehan</td>
+</tr>
+<tr>
+<td>3. Aliran permainan</td>
+<td>Urutan skrin: Menu utama → Mula → Tahap 1 → Tahap 2 → Tamat → Main semula</td>
+</tr>
+<tr>
+<td>4. Mekanik permainan</td>
+<td>Peraturan, tindakan pemain, cara mendapat markah/ganjaran, jenis halangan &amp; maklum balas</td>
+</tr>
+<tr>
+<td>5. Gaya permainan</td>
+<td>Kawalan input (kekunci/tetikus/sentuh) dan peningkatan tahap kesukaran</td>
+</tr>
+<tr>
+<td>6. Antara muka (UI)</td>
+<td>Lakaran susun atur skrin (skor, nyawa, butang jeda, arahan, kawalan)</td>
+</tr>
+<tr>
+<td>7. Pengalaman (UX)</td>
+<td>Elemen kejelasan arahan, bunyi, animasi dan keseronokan pemain</td>
+</tr>
+<tr>
+<td>8. Enjin permainan</td>
+<td>Aplikasi dipilih (cth. Scratch / MakeCode Arcade / GDevelop) berserta sebab</td>
+</tr>
+<tr>
+<td>9. Manual pengguna</td>
+<td>Lampiran panduan pemasangan, kawalan dan penyelesaian masalah</td>
+</tr>
+</tbody>
+</table></div></div>
+<div class="card doc-tpl mt"><div class="box-head"><span class="box-ic">📄</span><h3>Lampiran C: Templat Manual Pengguna dan Borang Maklum Balas Pemain</h3></div><pre><code>MANUAL PENGGUNA: [Nama Permainan]
+Kumpulan / Pembangun: ___________________   Enjin: Scratch / HTML
+
+1. PENGENALAN      - Tujuan permainan dan keperluan sistem (pelayar / peranti)
+2. CARA AKSES      - Pautan Scratch atau langkah membuka fail HTML luar talian
+3. KAWALAN         - Kekunci / tetikus / skrin sentuh serta butang Jeda (P)
+4. PERATURAN       - Syarat menang (cth. 20 mata) dan syarat kalah (cth. NYAWA = 0)
+5. PANDUAN IKON    - Maksud ikon SKOR, NYAWA, MASA dan butang navigasi
+6. SELESAI MASALAH - Tindakan jika watak tidak bergerak atau tiada bunyi
+
+-------------------------------------------------------------------------------
+BORANG MAKLUM BALAS PEMAIN (SKALA LIKERT 1–5)
+1 = Sangat Tidak Setuju  ...  5 = Sangat Setuju
+
+[1–5] Secara keseluruhan, saya berpuas hati dan seronok bermain permainan ini.
+[1–5] Kawalan permainan dan navigasi menu mudah difahami serta digunakan.
+[1–5] Permainan berjalan lancar tanpa tersekat atau menghadapi ralat.
+[1–5] Reka bentuk grafik, antara muka (UI) dan animasi kelihatan menarik.
+[Ya / Tidak / Mungkin] Adakah anda akan mengesyorkan permainan ini?
+Komen kekuatan &amp; cadangan penambahbaikan: _________________________________
+</code></pre></div>
+<div class="card flat mt"><div class="box-head"><span class="box-ic">📚</span><h3>Rujukan</h3></div><ul>
+<li>Bahagian Pembangunan Kurikulum (2026). <em>Dokumen Kurikulum Teknologi dan Digital Tingkatan 1, KP2027</em> (ISBN 9789674208394), Projek 3.0: Adiwira Digital, hlm. 38–44.</li>
+<li>Kementerian Pendidikan Malaysia (2026). <em>Buku Teks Teknologi dan Digital Tingkatan 1</em>, Projek 3: Adiwira Digital, hlm. 102–161.</li>
+<li>Kementerian Pendidikan Malaysia. <em>Kalendar Akademik Tahun 2027</em>.</li>
+<li>Laman web pembelajaran TekDigi T1: <a href="projek3.html">Projek 3</a>, <a href="guru.html">Sudut Guru</a>, <a href="sumber.html">Sumber</a>.</li>
+</ul></div>
+<p class="small no-print mt"><a href="#top">↑ Kembali ke atas</a></p></section>
+</main>
+<a class="btn sm top-fab no-print" id="topFab" href="#top" aria-label="Kembali ke atas">↑ Atas</a>
+<script src="assets/js/app.js?v=2"></script>
+<script>
+(function () {
+  const btn = document.getElementById("bukaSkema");
+  const all = () => [...document.querySelectorAll("details.skema")];
+  btn.onclick = () => {
+    const open = !all().every(d => d.open);
+    all().forEach(d => d.open = open);
+    btn.textContent = open ? "🔑 Tutup semua skema" : "🔑 Buka semua skema";
+  };
+
+  document.getElementById("cetakModul").onclick = () => {
+    document.body.classList.remove("print-lk-only");
+    all().forEach(d => d.open = true);
+    window.print();
+  };
+
+  document.getElementById("cetakLk").onclick = () => {
+    document.body.classList.add("print-lk-only");
+    window.print();
+  };
+
+  window.addEventListener("afterprint", () => {
+    document.body.classList.remove("print-lk-only");
+  });
+
+  /* Bar kemajuan bacaan & butang ke atas */
+  const prog = document.getElementById("readProg");
+  const fab = document.getElementById("topFab");
+  const links = [...document.querySelectorAll(".subnav a")];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+  function onScroll() {
+    const y = window.scrollY;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    if (prog) prog.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + "%";
+    if (fab) fab.classList.toggle("show", y > 420);
+
+    let cur = secs[0];
+    for (const s of secs) {
+      if (s.getBoundingClientRect().top <= 160) cur = s;
+    }
+    if (cur) {
+      links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur.id));
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

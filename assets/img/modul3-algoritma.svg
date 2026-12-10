@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Plus Jakarta Sans, system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg3b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <filter id="sh3b" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg3b)"/>
+  <text x="36" y="42" font-size="20" font-weight="800" fill="#312e81">Reka Bentuk Permainan: Algoritma, Carta Alir &amp; UI/UX</text>
+  <text x="36" y="64" font-size="13" font-weight="600" fill="#64748b">Unit 2 • Dokumen Reka Bentuk (GDD), 6 Simbol Carta Alir &amp; Susun Atur Skrin (BT hlm. 116–129)</text>
+
+  <!-- Kad Kiri: Simbol Carta Alir -->
+  <g transform="translate(36, 86)" filter="url(#sh3b)">
+    <rect width="278" height="334" rx="16" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+    <text x="18" y="28" font-size="13.5" font-weight="800" fill="#4338ca">📐 Simbol Asas Carta Alir</text>
+
+    <!-- Terminal -->
+    <rect x="20" y="46" width="90" height="30" rx="15" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="65" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">MULA/TAMAT</text>
+    <text x="122" y="59" font-size="12" font-weight="700" fill="#0f172a">Terminal</text>
+    <text x="122" y="74" font-size="10.5" fill="#64748b">Mula / tamat aliran</text>
+
+    <!-- Proses -->
+    <rect x="20" y="92" width="90" height="30" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="65" y="111" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">PROSES</text>
+    <text x="122" y="105" font-size="12" font-weight="700" fill="#0f172a">Proses</text>
+    <text x="122" y="120" font-size="10.5" fill="#64748b">Tindakan / kiraan</text>
+
+    <!-- Input/Output -->
+    <polygon points="30,138 110,138 100,168 20,168" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+    <text x="65" y="157" text-anchor="middle" font-size="11" font-weight="800" fill="#9d174d">INPUT / OUT</text>
+    <text x="122" y="151" font-size="12" font-weight="700" fill="#0f172a">Input / Output</text>
+    <text x="122" y="166" font-size="10.5" fill="#64748b">Baca atau papar data</text>
+
+    <!-- Keputusan -->
+    <polygon points="65,182 110,203 65,224 20,203" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="65" y="207" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">SYARAT?</text>
+    <text x="122" y="199" font-size="12" font-weight="700" fill="#0f172a">Keputusan</text>
+    <text x="122" y="214" font-size="10.5" fill="#64748b">Cabang Ya / Tidak</text>
+
+    <!-- Garis alir & Penyambung -->
+    <line x1="26" y1="246" x2="100" y2="246" stroke="#334155" stroke-width="2.5"/>
+    <polygon points="100,240 110,246 100,252" fill="#334155"/>
+    <text x="122" y="244" font-size="12" font-weight="700" fill="#0f172a">Garis Alir</text>
+    <text x="122" y="258" font-size="10.5" fill="#64748b">Arah urutan langkah</text>
+
+    <circle cx="65" cy="292" r="14" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text x="65" y="296" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">A</text>
+    <text x="122" y="290" font-size="12" font-weight="700" fill="#0f172a">Penyambung</text>
+    <text x="122" y="304" font-size="10.5" fill="#64748b">Sambung aliran carta</text>
+  </g>
+
+  <!-- Kad Tengah: 3 Struktur Kawalan -->
+  <g transform="translate(330, 86)" filter="url(#sh3b)">
+    <rect width="208" height="334" rx="16" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+    <text x="16" y="28" font-size="13.5" font-weight="800" fill="#4338ca">🔁 3 Struktur Kawalan</text>
+
+    <rect x="16" y="44" width="176" height="82" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="26" y="64" font-size="12.5" font-weight="800" fill="#0f172a">1. Jujukan</text>
+    <text x="26" y="82" font-size="11" fill="#475569">Arahan dilaksana satu</text>
+    <text x="26" y="97" font-size="11" fill="#475569">demi satu mengikut urutan</text>
+    <text x="26" y="114" font-size="10.5" font-weight="700" fill="#4f46e5">MULA → Aksi 1 → TAMAT</text>
+
+    <rect x="16" y="138" width="176" height="86" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="26" y="158" font-size="12.5" font-weight="800" fill="#0f172a">2. Ulangan</text>
+    <text x="26" y="176" font-size="11" fill="#475569">Mengulang arahan selagi</text>
+    <text x="26" y="191" font-size="11" fill="#475569">syarat dipenuhi</text>
+    <text x="26" y="209" font-size="10.5" font-weight="700" fill="#d97706">SELAGI / ULANG / UNTUK</text>
+
+    <rect x="16" y="236" width="176" height="84" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="26" y="256" font-size="12.5" font-weight="800" fill="#0f172a">3. Pilihan</text>
+    <text x="26" y="274" font-size="11" fill="#475569">Cabang keputusan ikut</text>
+    <text x="26" y="289" font-size="11" fill="#475569">jawapan atau keadaan</text>
+    <text x="26" y="307" font-size="10.5" font-weight="700" fill="#059669">JIKA ... JIKA TIDAK</text>
+  </g>
+
+  <!-- Kad Kanan: Lakaran UI & UX -->
+  <g transform="translate(554, 86)" filter="url(#sh3b)">
+    <rect width="210" height="334" rx="16" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+    <text x="16" y="28" font-size="13.5" font-weight="800" fill="#4338ca">✨ Lakaran UI &amp; UX</text>
+
+    <!-- Skrin permainan mini -->
+    <rect x="16" y="44" width="178" height="132" rx="12" fill="#1e1b4b"/>
+    <rect x="24" y="52" width="48" height="20" rx="6" fill="#312e81" stroke="#818cf8"/>
+    <text x="48" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">SKOR: 12</text>
+    <rect x="78" y="52" width="54" height="20" rx="6" fill="#312e81" stroke="#818cf8"/>
+    <text x="105" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fda4af">❤️❤️❤️</text>
+    <rect x="138" y="52" width="48" height="20" rx="6" fill="#312e81" stroke="#818cf8"/>
+    <text x="162" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fde047">⏸ JEDA</text>
+
+    <text x="64" y="102" font-size="18">⭐</text>
+    <text x="134" y="114" font-size="16">🍌</text>
+    <rect x="44" y="142" width="122" height="24" rx="8" fill="#4f46e5"/>
+    <text x="105" y="158" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">◀ KAWALAN ▶</text>
+
+    <text x="16" y="198" font-size="12" font-weight="800" fill="#0f172a">5 Prinsip UI:</text>
+    <text x="16" y="216" font-size="11" fill="#475569">• Konsistensi susun atur</text>
+    <text x="16" y="233" font-size="11" fill="#475569">• Mudah dipelajari</text>
+    <text x="16" y="250" font-size="11" fill="#475569">• Kebolehan menjangka</text>
+    <text x="16" y="267" font-size="11" fill="#475569">• Kebolehan pemerhatian</text>
+    <text x="16" y="284" font-size="11" fill="#475569">• Maklum balas jelas</text>
+    <rect x="16" y="296" width="178" height="26" rx="8" fill="#eef2ff"/>
+    <text x="105" y="313" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">UX = Mudah + Seronok</text>
+  </g>
+</svg>

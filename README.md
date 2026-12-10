@@ -13,6 +13,8 @@ Laman web pembelajaran interaktif untuk mata pelajaran **Teknologi dan Digital T
 | `ai.html` — **Misi AI** | Kegunaan & etika AI, pembina prompt 5 elemen, doktor prompt |
 | `guru.html` — **Sudut Guru** | Pemasa, pemilih nama rawak, penjana kumpulan, papan mata, peta DSKP → aktiviti, cadangan PdP |
 | `modul-projek1.html` — **Modul Guru Projek 1** | Panduan PdPc Minggu 2–15: 6 unit + PBD, nota isi, Misi Pasukan, lembaran kerja, skema jawapan (boleh dibuka/tutup), rubrik, lampiran; boleh dicetak. Dijana daripada `_penjana_modul/` |
+| `modul-projek2.html` — **Modul Guru Projek 2** | Panduan PdPc Minggu 16–28: 6 unit + PBD untuk Teknologi Makanan (makanan sihat, sanitasi, kos, amali sandwic, promosi beretika, inovasi AI & maklum balas). Dijana daripada `_penjana_modul/` |
+| `modul-projek3.html` — **Modul Guru Projek 3** | Panduan PdPc Minggu 29–40: 6 unit + PBD untuk Pengaturcaraan (MDA, IPO, GDD, algoritma, kod blok Scratch, nyahpepijat, pelancaran & maklum balas). Dijana daripada `_penjana_modul/` |
 
 ## Ciri
 

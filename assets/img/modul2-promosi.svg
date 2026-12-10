@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Plus Jakarta Sans, system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <filter id="sh2" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg2)"/>
+  <text x="40" y="44" font-size="20" font-weight="800" fill="#064e3b">Aliran Kerja Penghasilan Promosi Digital Beretika</text>
+  <text x="40" y="66" font-size="13" font-weight="600" fill="#64748b">Buku Teks Teknologi dan Digital Tingkatan 1 (hlm. 89–91)</text>
+
+  <!-- Langkah 1 -->
+  <g transform="translate(40, 96)" filter="url(#sh2)">
+    <rect width="220" height="145" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+    <circle cx="32" cy="32" r="16" fill="#059669"/>
+    <text x="32" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">1</text>
+    <text x="58" y="37" font-size="15" font-weight="800" fill="#0f172a">Perancangan</text>
+    <text x="20" y="68" font-size="12" fill="#475569">• Tentukan menu &amp; mesej</text>
+    <text x="20" y="88" font-size="12" fill="#475569">• Kenal pasti sasaran</text>
+    <text x="20" y="108" font-size="12" fill="#475569">• Sedia papan cerita &amp; draf</text>
+    <text x="190" y="130" text-anchor="end" font-size="20">📝</text>
+  </g>
+  <path d="M 266 168 L 284 168" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Langkah 2 -->
+  <g transform="translate(290, 96)" filter="url(#sh2)">
+    <rect width="220" height="145" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+    <circle cx="32" cy="32" r="16" fill="#059669"/>
+    <text x="32" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">2</text>
+    <text x="58" y="37" font-size="15" font-weight="800" fill="#0f172a">Penghasilan</text>
+    <text x="20" y="68" font-size="12" fill="#475569">• Rakam video penyediaan</text>
+    <text x="20" y="88" font-size="12" fill="#475569">• Ambil foto hidangan siap</text>
+    <text x="20" y="108" font-size="12" fill="#475569">• Pastikan cahaya &amp; sudut jelas</text>
+    <text x="190" y="130" text-anchor="end" font-size="20">📸</text>
+  </g>
+  <path d="M 516 168 L 534 168" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Langkah 3 -->
+  <g transform="translate(540, 96)" filter="url(#sh2)">
+    <rect width="220" height="145" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+    <circle cx="32" cy="32" r="16" fill="#059669"/>
+    <text x="32" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">3</text>
+    <text x="58" y="37" font-size="15" font-weight="800" fill="#0f172a">Penyuntingan</text>
+    <text x="20" y="68" font-size="12" fill="#475569">• Sunting rakaman/visual</text>
+    <text x="20" y="88" font-size="12" fill="#475569">• Tambah teks menu &amp; harga</text>
+    <text x="20" y="108" font-size="12" fill="#475569">• Audio/grafik bebas royalti</text>
+    <text x="190" y="130" text-anchor="end" font-size="20">🎬</text>
+  </g>
+
+  <!-- Langkah 4 -->
+  <g transform="translate(40, 268)" filter="url(#sh2)">
+    <rect width="220" height="145" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <circle cx="32" cy="32" r="16" fill="#2563eb"/>
+    <text x="32" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">4</text>
+    <text x="58" y="37" font-size="15" font-weight="800" fill="#0f172a">Penilaian Etika</text>
+    <text x="20" y="68" font-size="12" fill="#475569">• Semak hak cipta &amp; kredit</text>
+    <text x="20" y="88" font-size="12" fill="#475569">• Tiada plagiat/dakwaan palsu</text>
+    <text x="20" y="108" font-size="12" fill="#475569">• Hormati privasi individu</text>
+    <text x="190" y="130" text-anchor="end" font-size="20">🛡️</text>
+  </g>
+  <path d="M 266 340 L 284 340" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Langkah 5 -->
+  <g transform="translate(290, 268)" filter="url(#sh2)">
+    <rect width="220" height="145" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <circle cx="32" cy="32" r="16" fill="#2563eb"/>
+    <text x="32" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">5</text>
+    <text x="58" y="37" font-size="15" font-weight="800" fill="#0f172a">Penerbitan</text>
+    <text x="20" y="68" font-size="12" fill="#475569">• Eksport format sesuai</text>
+    <text x="20" y="88" font-size="12" fill="#475569">  (PNG / MP4 / PDF)</text>
+    <text x="20" y="108" font-size="12" fill="#475569">• Pilih pelantar bersesuaian</text>
+    <text x="190" y="130" text-anchor="end" font-size="20">🚀</text>
+  </g>
+  <path d="M 516 340 L 534 340" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Langkah 6 -->
+  <g transform="translate(540, 268)" filter="url(#sh2)">
+    <rect width="220" height="145" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <circle cx="32" cy="32" r="16" fill="#2563eb"/>
+    <text x="32" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">6</text>
+    <text x="58" y="37" font-size="15" font-weight="800" fill="#0f172a">Persembahan</text>
+    <text x="20" y="68" font-size="12" fill="#475569">• Kapsyen ringkas &amp; kreatif</text>
+    <text x="20" y="88" font-size="12" fill="#475569">• Kongsi di pelantar sekolah</text>
+    <text x="20" y="108" font-size="12" fill="#475569">• Sedia untuk maklum balas</text>
+    <text x="190" y="130" text-anchor="end" font-size="20">📣</text>
+  </g>
+</svg>

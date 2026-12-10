@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Plus Jakarta Sans, system-ui, -apple-system, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg3a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <filter id="sh3a" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg3a)"/>
+  <text x="36" y="42" font-size="20" font-weight="800" fill="#312e81">Teras Permainan Digital: Model MDA &amp; Aliran IPO</text>
+  <text x="36" y="64" font-size="13" font-weight="600" fill="#64748b">Unit 1 • Konsep, Jenis Permainan, Etika Sihat &amp; Input–Proses–Output (BT hlm. 103–115)</text>
+
+  <!-- Bahagian Atas: Model MDA -->
+  <g transform="translate(36, 86)" filter="url(#sh3a)">
+    <rect width="728" height="122" rx="16" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+    <text x="20" y="28" font-size="13" font-weight="800" fill="#4338ca">MODEL MDA (MEKANIK → DINAMIK → ESTETIKA)</text>
+
+    <rect x="20" y="42" width="214" height="64" rx="12" fill="#eef2ff" stroke="#a5b4fc"/>
+    <text x="34" y="64" font-size="14" font-weight="800" fill="#3730a3">⚙️ Mekanik</text>
+    <text x="34" y="83" font-size="11.5" fill="#475569">Peraturan, kawalan, skor,</text>
+    <text x="34" y="97" font-size="11.5" fill="#475569">nyawa &amp; komponen sistem</text>
+
+    <path d="M 240 74 L 266 74" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="266,68 276,74 266,80" fill="#6366f1"/>
+
+    <rect x="280" y="42" width="214" height="64" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="294" y="64" font-size="14" font-weight="800" fill="#1d4ed8">🌀 Dinamik</text>
+    <text x="294" y="83" font-size="11.5" fill="#475569">Interaksi masa nyata, musuh</text>
+    <text x="294" y="97" font-size="11.5" fill="#475569">mengejar, tahap makin sukar</text>
+
+    <path d="M 500 74 L 526 74" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="526,68 536,74 526,80" fill="#6366f1"/>
+
+    <rect x="540" y="42" width="168" height="64" rx="12" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="554" y="64" font-size="14" font-weight="800" fill="#047857">😄 Estetika</text>
+    <text x="554" y="83" font-size="11.5" fill="#475569">Perasaan pemain: seronok,</text>
+    <text x="554" y="97" font-size="11.5" fill="#475569">teruja &amp; tercabar</text>
+  </g>
+
+  <!-- Bahagian Tengah: Aliran IPO -->
+  <g transform="translate(36, 224)" filter="url(#sh3a)">
+    <rect width="728" height="110" rx="16" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+    <text x="20" y="26" font-size="13" font-weight="800" fill="#4338ca">MODEL INPUT – PROSES – OUTPUT (CONTOH: KUTIP SYILING)</text>
+
+    <rect x="20" y="38" width="214" height="56" rx="12" fill="#fef3c7" stroke="#fcd34d"/>
+    <text x="34" y="58" font-size="13" font-weight="800" fill="#92400e">⌨️ INPUT</text>
+    <text x="34" y="76" font-size="11.5" fill="#78350f">Pemain tekan anak panah /</text>
+    <text x="34" y="89" font-size="11.5" fill="#78350f">watak menyentuh syiling</text>
+
+    <path d="M 240 66 L 266 66" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="266,60 276,66 266,72" fill="#d97706"/>
+
+    <rect x="280" y="38" width="214" height="56" rx="12" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="294" y="58" font-size="13" font-weight="800" fill="#0369a1">⚡ PROSES</text>
+    <text x="294" y="76" font-size="11.5" fill="#0c4a6e">Sistem kesan sentuhan,</text>
+    <text x="294" y="89" font-size="11.5" fill="#0c4a6e">tambah markah +1 &amp; kemas kini</text>
+
+    <path d="M 500 66 L 526 66" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="526,60 536,66 526,72" fill="#0284c7"/>
+
+    <rect x="540" y="38" width="168" height="56" rx="12" fill="#dcfce7" stroke="#86efac"/>
+    <text x="554" y="58" font-size="13" font-weight="800" fill="#166534">🖥️ OUTPUT</text>
+    <text x="554" y="76" font-size="11.5" fill="#14532d">Skor bertambah pada skrin</text>
+    <text x="554" y="89" font-size="11.5" fill="#14532d">&amp; bunyi ganjaran dimainkan</text>
+  </g>
+
+  <!-- Bahagian Bawah: Etika & Amalan Sihat -->
+  <g transform="translate(36, 350)" filter="url(#sh3a)">
+    <rect width="354" height="76" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="18" y="26" font-size="13" font-weight="800" fill="#4f46e5">🤝 Etika Bermain</text>
+    <text x="18" y="46" font-size="11.5" fill="#475569">• Sesuai umur • Bahasa sopan • Jaga privasi</text>
+    <text x="18" y="63" font-size="11.5" fill="#475569">• Inklusif • Tidak menipu • Semangat kesukanan</text>
+  </g>
+  <g transform="translate(410, 350)" filter="url(#sh3a)">
+    <rect width="354" height="76" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="18" y="26" font-size="13" font-weight="800" fill="#059669">💪 Amalan Sihat</text>
+    <text x="18" y="46" font-size="11.5" fill="#475569">• Postur tegak • Had masa skrin • Rehat berkala</text>
+    <text x="18" y="63" font-size="11.5" fill="#475569">• Minum air cukup • Tidur cukup • Aktiviti fizikal</text>
+  </g>
+</svg>

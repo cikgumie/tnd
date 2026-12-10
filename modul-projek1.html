@@ -63,13 +63,14 @@
   .sp-code { display: inline-block; font-family: var(--mono); font-size: .78rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); margin-right: 4px; }
 
   /* Garis masa Langkah PdPc */
-  .pdpc-steps { list-style: none; padding: 0; margin: 0; counter-reset: pdpc; }
+  .pdpc-steps { list-style: none; padding: 0; margin: 0 0 14px; counter-reset: pdpc; }
+  .pdpc-steps:last-child { margin-bottom: 0; }
   .pdpc-steps li { counter-increment: pdpc; position: relative; padding: 10px 14px 10px 46px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); margin-bottom: 8px; }
   .pdpc-steps li:last-child { margin-bottom: 0; }
   .pdpc-steps li::before { content: counter(pdpc); position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .78rem; font-weight: 800; display: grid; place-items: center; }
   .time-pill { display: inline-block; font-family: var(--mono); font-size: .75rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); margin: 0 4px 0 2px; vertical-align: 1px; }
 
-  /* Kad Amali Bengkel */
+  /* Kad Amali Bengkel / Dapur */
   .amali-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr); gap: 20px; align-items: start; }
   @media (max-width: 880px) { .amali-grid { grid-template-columns: 1fr; } }
   .safety-strip { background: var(--bad-soft); border: 1px solid var(--bad-border); color: var(--text); border-radius: var(--radius-sm); padding: 10px 14px; font-size: .92rem; margin-bottom: 12px; }
@@ -415,7 +416,7 @@
 <li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Kumpulan bertukar pautan dan menguji borang rakan; semak ciri borang yang baik.</li>
 </ol>
 <p><strong>Minggu 4: Kajian lapangan dan analisis (60 minit)</strong></p>
-<ol>
+<ol class="pdpc-steps">
 <li><strong>Taklimat keselamatan</strong> <span class="time-pill">⏱ 5 min</span> kawasan yang dibenarkan, jangan sentuh peralatan rosak, ambil gambar sahaja.</li>
 <li><strong>Kajian lapangan</strong> <span class="time-pill">⏱ 25 min</span> Setiap kumpulan meninjau zon yang ditetapkan dan merekod sekurang-kurangnya <strong>tiga</strong> kerosakan (satu setiap bidang) dalam borang.</li>
 <li><strong>Analisis</strong> <span class="time-pill">⏱ 20 min</span> Pindahkan respons ke Google Sheets; bina dua carta. Rujuk <a href="projek1.html#analisis">Analisis Data</a> di laman web sebagai contoh.</li>
@@ -576,7 +577,7 @@
 <li><strong>Penutup</strong> <span class="time-pill">⏱ 5 min</span> Ikrar keselamatan bengkel kelas.</li>
 </ol>
 <p><strong>Minggu 7: Kompas Kemahiran dan Kit Alatan (60 minit)</strong></p>
-<ol>
+<ol class="pdpc-steps">
 <li><strong>Set induksi</strong> <span class="time-pill">⏱ 5 min</span> Tunjukkan lima alatan sebenar dan tanya nama serta fungsinya.</li>
 <li><strong>Jigsaw</strong> <span class="time-pill">⏱ 25 min</span> Kumpulan asal dipecahkan kepada tiga kumpulan pakar (elektrik, perpaipan, perabot). Setiap kumpulan pakar mengkaji kemahiran, bahan dan alatan bidangnya menggunakan BT dan <a href="projek1.html#alatan">Kit Alatan</a>, kemudian kembali mengajar kumpulan asal.</li>
 <li><strong>Demonstrasi guru</strong> <span class="time-pill">⏱ 15 min</span> Pena ujian dan penjalur wayar. Murid kemudian mencuba <a href="projek1.html#penaujian">Pena Ujian</a> maya.</li>
@@ -1038,7 +1039,7 @@
 <li><strong>Penutup</strong> <span class="time-pill">⏱ 3 min</span> Kumpulan merekod maklum balas untuk dimasukkan dalam laporan.</li>
 </ol>
 <p><strong>Minggu 14: Jejak dan Catat (60 minit)</strong></p>
-<ol>
+<ol class="pdpc-steps">
 <li><strong>Set induksi</strong> <span class="time-pill">⏱ 5 min</span> Paparkan contoh laporan BT hlm. 57. Murid mengenal pasti bahagian yang ada dan yang tiada berbanding senarai DK (contoh BT tiada cabaran dan cadangan inovasi).</li>
 <li><strong>Penulisan laporan</strong> <span class="time-pill">⏱ 40 min</span> Kumpulan menulis laporan dalam Google Docs atau Microsoft Word. Agihkan bahagian kepada ahli; gunakan gambar, jadual kos dan senarai semak daripada unit terdahulu. Rujuk <a href="projek1.html#laporan">penjana laporan</a> di laman web.</li>
 <li><strong>Semakan rakan</strong> <span class="time-pill">⏱ 10 min</span> Kumpulan bertukar laporan dan menyemak menggunakan senarai kandungan DK.</li>
